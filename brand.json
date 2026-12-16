@@ -6,8 +6,7 @@
   "versionName": "0.1.0",
   "versionCode": 1000000,
   "sloganZh": "随手丢料、AI 萃取",
-  "descriptionZh": "记录像随手往杯里丢灵感原料，不管顺序和排版；整理则是交给 AI 慢慢“萃取/冲煮”成干货。",
-  "sloganEn": "Jot it down. Let AI brew it.",
-  "descriptionEn": "Toss in ideas as they come, in any order. JotBrew lets AI brew them into clear, useful notes.",
-  "draftPendingUserConfirmation": ["vendor", "sloganEn", "descriptionEn"]
+  "descriptionZh": "轻萃是开源笔记 NoteGen 的鸿蒙移植。想到什么，就像往杯里丢原料一样随手记下，不管顺序，不管排版。整理交给 AI，慢慢萃取、冲煮，只留下干货。",
+  "sloganEn": "Toss it in. Let AI brew it.",
+  "descriptionEn": "JotBrew is a HarmonyOS port of the open-source NoteGen. Toss in your ideas like raw ingredients into a cup — no order, no formatting. When you're ready, AI slowly brews them into clear, useful notes."
 }
