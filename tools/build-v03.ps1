@@ -1,6 +1,7 @@
 # V-03: build Rust staticlib -> copy into the probe's cpp/libs -> hvigor assembleHap -> inspect HAP.
 # Usage: .\tools\build-v03.ps1 [-Profile release]
-param([string]$Profile = 'release')
+# -Mode release: 云调试只接受 release 包（「云调试 FAQ」）；-p buildMode 依据「搭建流水线」(API 26.0.0)
+param([string]$Profile = 'release', [ValidateSet('debug','release')][string]$Mode = 'debug')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
 $probe = "$root\probes\v03-napi"
@@ -21,7 +22,7 @@ Copy-Item $lib $dst -Force
 Push-Location $probe
 ohpm install
 if ($LASTEXITCODE -ne 0) { Pop-Location; throw "ohpm install failed" }
-hvigorw.bat assembleHap --mode module -p product=default -p module=entry@default --no-daemon
+hvigorw.bat assembleHap --mode module -p product=default -p module=entry@default -p buildMode=$Mode --no-daemon
 $code = $LASTEXITCODE
 Pop-Location
 if ($code -ne 0) { throw "hvigor failed ($code)" }

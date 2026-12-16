@@ -23,3 +23,4 @@ probes/**/oh_modules/
 probes/**/.hvigor/
 probes/**/oh-package-lock.json5
 samples/
+.signing/

@@ -16,14 +16,16 @@
 - **V-02 体积**：探针 so strip 后 10.1 MB（下载约 4.7 MB）；文档导入类 crate 占 .text 约 40%，建议放进 feature；opt=s 优于 z；panic=abort 暂不用
 - **V-11 准备**：电脑版 v0.40.1 样本已导出到 samples/desktop/（不入库），用户原设置已恢复并核对
 
+- **V-03 本机部分通过**：Rust staticlib 经 CMake 链成 libentry.so（SONAME、只依赖 libace_napi/libc++_shared/libc），release HAP 11.0 MB
+
 ## 在做
-- V-03：Rust staticlib → CMake libentry.so → HAP（本机构建部分；真机要签名与云调试）
+- 不依赖真机的项：V-04 主机单测、V-09 S1 主机侧、V-06 能力探测页、V-19 Tauri OHOS 对照
 
 ## 阻塞
-- 无
+- V-03 真机：等用户按 docs/SIGNING-STEPS.md 申请发布证书与 Profile（云调试只收 release 包）
 
 ## 需要用户（到那一步再叫）
-- V-03 真机：AppGallery Connect 应用与调试签名、登录云调试
+- V-03 真机：签名文件（docs/SIGNING-STEPS.md）；之后登录云调试
 
 ## 已知问题
 - 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise

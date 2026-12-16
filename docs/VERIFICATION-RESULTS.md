@@ -103,6 +103,24 @@
 
 ---
 
+## V-03 Rust → N-API → HAP → 真机 — 本机部分通过；真机部分等签名
+
+- 工程：`probes/v03-napi/`（独立探针工程，不动 `harmony/` 原型）。
+  - Rust：`probes/v03-napi/rust/`，crate `ng-v03`，**staticlib**，依赖 `core-v02`（完整 V-02 依赖集），导出 C ABI：`ng_ping`、`ng_selftest`（逐个调用 SQLite/ring/AEAD/Argon2/X25519/UUID/reqwest/zip/anydoc…，返回 JSON）、`ng_echo`（字节反转 + SHA-256）、`ng_slow_task`（**Rust 自建线程**里回调）、`ng_panic_test`（`catch_unwind` 能否接住 panic）。头文件 `entry/src/main/cpp/ng_core.h`。
+  - C++ N-API 薄壳：`entry/src/main/cpp/napi_init.cpp`，导出 `ping/selfTest/panicTest/echoBytes(ArrayBuffer)/slowTask(ms, cb)`；`slowTask` 用 `napi_threadsafe_function` 把 Rust 线程的回调送回 ArkTS 线程，回调里报告是否在 JS 线程上。
+  - CMake：`add_library(ngcore STATIC IMPORTED)` 导入 Rust 静态库，与薄壳链成 `libentry.so`；链接 `libace_napi.z.so ngcore unwind`（`unwind` 来自 `rustc --print native-static-libs` = `-lunwind -lc`）；加 `-Wl,--gc-sections -Wl,--exclude-libs,ALL`。
+  - ArkTS：`entry/src/main/ets/pages/Index.ets` 启动即跑全部检查，逐行显示 PASS/FAIL。
+- 本机结果（`tools/build-v03.ps1`，debug 与 `-Mode release` 都 `BUILD SUCCESSFUL`）：
+  - HAP（release，未签名）10,968,396 字节；`libs/arm64-v8a/libentry.so` 9,688,424 字节（不压缩存储，已被 hvigor strip）+ `libc++_shared.so` 1,262,504 字节。
+  - `libentry.so`：`SONAME libentry.so`（CMake 自动设置，满足官方预构建库 SONAME 要求）；`NEEDED` 只有 `libace_napi.z.so`、`libc++_shared.so`、`libc.so`；对外只导出模块注册函数（Rust 符号经 `--exclude-libs,ALL` 隐藏）。
+  - 不加 `--exclude-libs,ALL` 时 `libentry.so` 为 12.9 MB（Rust 的 `#[no_mangle]` 符号全被导出，GC 删不掉）。**核心正式版要这样链接**。
+  - ArkTS 编译通过 → `import nativeModule from 'libentry.so'` + `types/libentry/index.d.ts` 的写法被 hvigor 接受。
+- 未完成（需要真机）：加载、`ping`、`selfTest`、1 MB `echoBytes`、`slowTask` 回到 JS 线程、`panicTest`、前后台切换不崩。**阻塞在签名**：见 `docs/SIGNING-STEPS.md`。
+- 复现：`.\tools\build-v03.ps1 -Mode release`；签名 `.\tools\sign-hap.ps1 -InFile probes\v03-napi\entry\build\default\outputs\default\entry-default-unsigned.hap`。
+- 依据：use-napi-process、use-napi-thread-safety、use-napi-about-arraybuffer、napi-guidelines、build-with-ndk-ide、build-with-ndk-prebuilts、ide-hmos-hvigor-cpp、js-apis-load-native-module、module-configuration-file（均经官方知识 MCP，`docs/audit/mcp-docs/`）。
+
+---
+
 ## MCP 复核记录（2026-12-16）
 
 **渠道**：华为官方知识 MCP（服务器 `https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`，工具 `searchDocuments`/`getDocumentsById`）。本会话工具箱里看不到 `huawei-dev-knowledge` 工具，改用同一服务器的 HTTP 接口（公开，无需凭据）：`tools/hdk-mcp.ps1`（单查）、`tools/hdk-batch.ps1`（批量检索）、`tools/hdk-getdocs.ps1`（取整篇）。检索原始 JSON 存 `docs/audit/mcp-cache/`，整篇文档存 `docs/audit/mcp-docs/<ID>.md`（文件头写 uri 与取得时间）。
@@ -150,6 +168,13 @@
 | C9 | 同层渲染"未读正文，未验证" | 有文档：`enableNativeEmbedMode(true)` 开启，默认关闭〔web-same-layer〕 | 仍是备选，不进首版 |
 | C10 | （新）HAP 内 so 是否压缩 | `module.json5` 的 `compressNativeLibs` 打包 HAP 时缺省 **false**（不压缩）；HarmonyOS 7.0+ 支持"免解压"，从包内直接映射加载；应用市场会对上架包再压缩，下载大小两种配置基本持平〔module-configuration-file、best-practices/bpta-decrease-pakage-size〕 | 体积估算：HAP 增量 ≈ so 原始大小；下载增量 ≈ so 压缩后大小（见 V-02 体积） |
 | C11 | （新）SchemeHandler 只用于自定义 scheme | `setWebSchemeHandler('https', handler)` 也能拦截 https 请求〔web-scheme-handler〕 | `https://appassets.local` 可改用 SchemeHandler（能读 POST 体），不必另起自定义 scheme；行为待 V-05 真机确认 |
+
+### 追加更正（V-03 准备时发现）
+
+| # | 原结论 | MCP 文档所写 | 影响 |
+|---|---|---|---|
+| C12 | 云调试"支持已签名 debug/release 包"〔原引 agc-help-clouddebug-restriction，文档站缓存〕 | 云调试 FAQ："当前不支持上传debug版本的应用包"，须用发布证书、Build Mode 选 release〔AppGallery-connect-Guides/agc-clouddebug-faq-0000001058073610〕 | 两页官方说法不一致，按更严格的 FAQ 做：申请**发布证书 + 发布 Profile**，`-p buildMode=release` 构建（`docs/SIGNING-STEPS.md`）。不需要登记设备 UDID |
+| C13 | 云调试是否有 PC/2in1"需用户登录控制台确认"（V-20） | 云调试 FAQ："目前线上提供直屏手机、折叠屏手机和平板设备" | 云调试**没有 PC/2in1**；电脑形态验证本就暂缓，V-20 只需确认机型与系统版本 |
 
 ### MCP 未收录、保留原引用的页
 `agc-help-clouddebug-price-*`、`agc-help-clouddebug-restriction-*`、`agc-help-clouddebug-applyequip-*`、`agc-help-cloudtest-*`（性能/稳定性/UX/兼容性标准）、`agc-help-release-app-prepare`、`50104`（审核指南）：MCP 检索只返回 AGC 的 FAQ/简介页，未返回这些页。它们仍以 `docs/audit/docs-cache/`（官方文档站接口读取）为依据，未经 MCP 二次核对。

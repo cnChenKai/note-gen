@@ -18,3 +18,5 @@ set_target_properties(ngcore PROPERTIES
 add_library(entry SHARED napi_init.cpp)
 # `unwind` and `c`: what `rustc --print native-static-libs` reports for this target.
 target_link_libraries(entry PUBLIC libace_napi.z.so ngcore unwind)
+# Drop Rust code the N-API shell never reaches (rustc's own cdylib link does this by default).
+target_link_options(entry PRIVATE "-Wl,--gc-sections" "-Wl,--exclude-libs,ALL")

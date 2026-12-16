@@ -10,7 +10,7 @@
 - 记录：结论汇总写 `docs/VERIFICATION-RESULTS.md`；需要大量日志/截图的项另开 `docs/audit/verify/V-xx.md`（命令、日志、截图/数据、结论、日期、设备型号与系统版本）。
 - **暂缓规则（用户 2026-12-16）**：暂无实体平板，验证**以手机为主**。标「**暂缓**」的部分（平板、电脑/2in1 形态，实体键盘、悬浮键盘、手写笔）不阻塞其他项，不再向用户询问实体平板；平板的窗口宽度自适应只用云真机或窗口缩放做基础检查。用户手机能否接真机调试、型号与系统版本，到需要时再问。
 - **复核**：2026-12-16 已用官方知识 MCP 复核本计划全部 `[文档:…]` 引用，更正见 `docs/VERIFICATION-RESULTS.md`「MCP 复核记录」。
-- 云真机共性限制（官方）：免费 360 分钟/天，每次 ≤ 20 分钟（可延长到 40）；单机同账号最多同时 2 台；"一帧多屏" 2–4 台；不支持文件管理；仅支持已签名 debug/release 包。要先登录并上传已签名 HAP，**这些步骤需要用户操作**。
+- 云真机共性限制（官方）：免费 360 分钟/天，每次 ≤ 20 分钟（可延长到 40）；单机同账号最多同时 2 台；"一帧多屏" 2–4 台；不支持文件管理；**只收 release 签名的包**（云调试 FAQ，MCP 复核 C12；另一页限制说明写 debug/release 都可，按更严格的执行）；线上机型只有直屏手机、折叠屏、平板，**无 PC/2in1**（C13）。要先登录并上传已签名 HAP，**这些步骤需要用户操作**。
 
 ## 1. 总览（顺序与依赖）
 
@@ -59,7 +59,7 @@
 - **方法**：①在 `harmony/` 工程新增 native 模块（CMake 构建 [文档:build-with-ndk-cmake]），把 V-02 的 **staticlib**（`libcore_v02.a`，后续为 `libnotegen_core.a`）用 `add_library(... STATIC IMPORTED)` + `target_link_libraries(entry PUBLIC libace_napi.z.so …)` 链进 `libentry.so`（SONAME 由 CMake 设置）；`llvm-readelf -d` 检查 SONAME 与 NEEDED；②导出 `ping()`、`echoBytes(ArrayBuffer)`、`slowTask(ms)`（核心线程池 sleep 后用 `napi_threadsafe_function` 回调）；③`hvigorw assembleHap`，检查 HAP 内 `libs/arm64-v8a/` 是否含 `libentry.so`，记录 HAP 大小（`compressNativeLibs` 缺省 false，so 不压缩存储 [文档:module-configuration-file]〔C10〕）；④签名后经云调试安装到手机。
 - **通过标准**：真机上 `ping` 返回；`echoBytes` 1 MB 往返无拷贝崩溃；`slowTask` 回调到 JS 线程；应用退到后台再回来不崩；`Cpp Crash` 0。
 - **环境**：本机构建 + **云真机（手机，云调试）**。
-- **需要用户**：①应用在 AppGallery Connect 的创建与调试签名（证书/Profile）；②登录云调试并占用设备；③批准超出免费额度的费用（若发生）。
+- **需要用户**：①在华为开发者中心建应用、申请**发布证书与发布 Profile**（步骤见 `docs/SIGNING-STEPS.md`）；②登录云调试并占用设备；③批准超出免费额度的费用（若发生）。
 - **依赖**：V-01、V-02。
 
 ---
