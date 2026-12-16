@@ -174,7 +174,7 @@
 
 ## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — HAP 已构建、页面逻辑已在主机跑通；真机部分等签名
 
-- 工程：`probes/arkweb/`（独立探针，不动 `harmony/` 原型）。构建：`.\tools\build-arkweb.ps1 -Mode release -WithFrontend` → `BUILD SUCCESSFUL`，未签名 HAP 36,137,731 字节，`module.json` 里 `bundleName = com.cnchenkai.notehomo`。签名后同 V-03 走云调试。
+- 工程：`probes/arkweb/`（独立探针，不动 `harmony/` 原型）。构建：`.\tools\build-arkweb.ps1 -Mode release -WithFrontend` → `BUILD SUCCESSFUL`，未签名 HAP 36,137,731 字节，`module.json` 里 `bundleName = com.mubibai.jotbrew`。签名后同 V-03 走云调试。
 - 原生侧（`entry/src/main/ets/pages/Index.ets`，每个 API 的官方依据写在文件头）：
   - `onInterceptRequest`：`https://appassets.local/*` 从 `rawfile/web` 返回；`https://evil.local/probe/*` 当作"另一个来源"返回同一批文件；其它 http(s) 一律回 403 并记 `V05 EXTERNAL-BLOCKED`。声明了 `INTERNET` 权限，所以"零外联"是拦截层做到的，不是没权限。
   - `javaScriptProxy`：`call`/`echo` 放在 `methodList` 并返回 Promise（C3 的正确写法）；`permission` 对象级只放行 `https appassets.local`；另给 `denied` 方法单配 `evil.local`，按 webviewController 文档"方法级 ∩ 对象级"，它在哪里都应调不到。

@@ -1,1 +1,10 @@
-{"appNameZh":"笔记鸿蒙(占位)","appNameEn":"notehomo","bundleName":"com.cnchenkai.notehomo","vendor":"example","versionName":"0.1.0","versionCode":1000000}
+{
+  "appNameZh": "轻萃",
+  "appNameEn": "JotBrew",
+  "bundleName": "com.mubibai.jotbrew",
+  "vendor": "example",
+  "versionName": "0.1.0",
+  "versionCode": 1000000,
+  "sloganZh": "随手丢料、AI 萃取",
+  "descriptionZh": "记录像随手往杯里丢灵感原料，不管顺序和排版；整理则是交给 AI 慢慢“萃取/冲煮”成干货。"
+}

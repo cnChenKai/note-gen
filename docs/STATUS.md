@@ -20,7 +20,7 @@
 - **V-09 S1 主机侧通过**：bundled SQLite 3.46.0 功能全过；上游 DDL 在电脑版样本库上重放幂等；设备侧探测已打进 V-03 HAP
 - **V-04 通过（15/15）**：上游加解密原文件直接编译 + 纯函数原样复制（防漂移测试）；向量来自 Python/Node 独立实现；电脑版样本备份读取与解压逐字节一致；发现 Rust(Unicode 18) 与 JS(Unicode 17) 有 20 个字母大小写折叠不一致（影响 outbox.ts:716，建议改调核心）
 
-- **包名已定**：`com.cnchenkai.notehomo`，英文名 notehomo，中文名待定（占位）；`tools/apply-brand.ps1` 校验命名规则并同步到原型、所有探针、V-19 demo
+- **品牌已定**：轻萃 / JotBrew，包名 `com.mubibai.jotbrew`（取代 notehomo）；`brand.json` 是唯一来源，`tools/apply-brand.ps1` 校验包名与应用名并同步到原型、所有探针、V-19 demo；上架清单见 docs/PUBLISH.md
 - **V-05~V-08 ArkWeb 探针 HAP 已构建**（`probes/arkweb`，含真前端 36 MB）；页面逻辑已在主机无头 Chrome 跑通；设备部分等签名
 - 发现：HAP 内 rawfile 不压缩，带前端的包约 36 MB（前端压缩后 10.5 MB）；后手见 VERIFICATION-RESULTS V-05~V-08
 - **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现；官方 tauri-apps 分支自身编不过（tao 与 openharmony-ability 新版不匹配），NoteGen 后端接不上
@@ -29,7 +29,7 @@
 - 不需要真机的其它项：V-10 崩溃安全（主机侧）、V-12~V-18 的探针准备
 
 ## 阻塞
-- 真机项（V-03、V-05~V-09、V-19 设备部分）：等用户按 docs/SIGNING-STEPS.md 申请发布证书与 Profile（包名 com.cnchenkai.notehomo，建好不可改）
+- 真机项（V-03、V-05~V-09、V-19 设备部分）：等用户按 docs/SIGNING-STEPS.md 申请发布证书与 Profile（包名 com.mubibai.jotbrew，建好不可改；第 1 步本机密钥用户已做完）
 
 ## 需要用户（到那一步再叫）
 - V-03 真机：签名文件（docs/SIGNING-STEPS.md）；之后登录云调试

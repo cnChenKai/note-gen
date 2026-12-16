@@ -1,8 +1,8 @@
 {
-    "string":  [
-                   {
-                       "value":  "NoteHarmony (placeholder)",
-                       "name":  "app_name"
-                   }
-               ]
+  "string": [
+    {
+      "name": "app_name",
+      "value": "JotBrew"
+    }
+  ]
 }
