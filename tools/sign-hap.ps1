@@ -1,4 +1,4 @@
-# 用 .signing\ 里的密钥库、发布证书(.cer)、发布 Profile(.p7b) 给 HAP 签名。
+﻿# 用 .signing\ 里的密钥库、发布证书(.cer)、发布 Profile(.p7b) 给 HAP 签名。
 # 依据: 「搭建流水线」中 hap-sign-tool sign-app 写法
 #   https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hmos-command-line-building-app (API 26.0.0)
 # 云调试只接受 release 签名的包（「云调试 FAQ」：不支持上传 debug 版本应用包）

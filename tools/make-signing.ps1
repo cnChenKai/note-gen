@@ -1,4 +1,4 @@
-# 由用户本人运行一次：生成签名密钥库(.p12)和证书请求文件(.csr)。
+﻿# 由用户本人运行一次：生成签名密钥库(.p12)和证书请求文件(.csr)。
 # 依据: 「搭建流水线」中 hap-sign-tool generate-keypair / generate-csr 写法
 #   https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hmos-command-line-building-app (API 26.0.0)
 # 口令只在本机：用 Windows DPAPI 加密存到 .signing\keystore.pwd（只有当前 Windows 账号能解开），
