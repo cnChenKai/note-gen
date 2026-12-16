@@ -24,3 +24,5 @@ probes/**/.hvigor/
 probes/**/oh-package-lock.json5
 samples/
 .signing/
+probes/v19-tauri-ohos/
+probes/v09-sqlite/target/

@@ -121,6 +121,20 @@
 
 ---
 
+## V-09 SQLite 引擎一致性 — S1 主机侧通过；设备侧已打进 V-03 探针，等签名
+
+- 探针：`probes/v09-sqlite/`（rusqlite 0.32 → **libsqlite3-sys 0.30.1 bundled**，与 sqlx 0.8.6 链接的是同一份 SQLite C 源码）。主机运行：`cargo run --release -- ..\..\docs\audit\schema.sql <临时目录> <电脑版 note.db 副本>`，输出 `.toolchain/v09-host.json`。
+- 引擎：**SQLite 3.46.0**；编译选项含 `ENABLE_FTS5`、`ENABLE_RTREE`、`DEFAULT_FOREIGN_KEYS`（外键默认开）、`DEFAULT_SYNCHRONOUS=2`（FULL）、`TEMP_STORE=1`、`THREADSAFE=1`。
+- 功能探测全部通过：`json_each/json_extract/json_set/json_valid/jsonb`、`ON CONFLICT DO UPDATE`、`RETURNING`、窗口函数、`WITHOUT ROWID`、视图 + `INSTEAD OF` 触发器、外键级联删除、FTS5、R-Tree、`VACUUM INTO`、文件库切 WAL。
+- `lower()` 只转 ASCII：`lower('ÄÖÜ ÉCOLE Straße')` = `ÄÖÜ École straße`。Rust `to_lowercase` 与 JS `toLowerCase` 是完整 Unicode。→ 依赖大小写折叠的比较不要在 SQL 里做（已在 V-04 测试向量清单里）。
+- 上游 DDL 重放（`docs/audit/schema.sql`，133 条静态语句，另 12 条含 `${}` 插值跳过）：
+  - 空库：109 条成功；24 条"失败"中 22 条是 `duplicate column name`（上游本来就用 try/catch 包着的 `ALTER TABLE ADD COLUMN`），2 条是 `memories` 的索引引用了只在插值语句里加的列。静态重放不等于上游真实建库（真实建库由前端 TS 在启动时执行，含插值语句），这里只证明引擎接受这些 SQL。
+  - **电脑版 v0.40.1 样本库**（副本）：`quick_check = ok`、`foreign_key_check` 0 行；用 0.41.0 的 DDL 重放后新增 3 张表（`chat_schedules`、`wiki_pending_uploads`、`wiki_sync_identity`）+ 1 个索引 + 2 个触发器，`marks` 行数不变（1 → 1）；**第二次重放不再改变任何对象（幂等）**，失败项全是预期的 `duplicate column`。
+- 设备侧：`ng_sqlite_probe(filesDir)` 已加进 V-03 探针（同一份 Rust 代码在设备上跑功能探测 + DDL 重放，`Index.ets` 显示 JSON），一次云调试同时覆盖 V-03 与 V-09 S1。S2（系统 `relationalStore`）对照仍待做，需真机。
+- 依据：SQLite 行为来自 SQLite 自身与实测，非鸿蒙平台行为；设备上 `filesDir` 取法依据 app-sandbox-directory、js-apis-file-statvfs 示例（MCP）。
+
+---
+
 ## MCP 复核记录（2026-12-16）
 
 **渠道**：华为官方知识 MCP（服务器 `https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`，工具 `searchDocuments`/`getDocumentsById`）。本会话工具箱里看不到 `huawei-dev-knowledge` 工具，改用同一服务器的 HTTP 接口（公开，无需凭据）：`tools/hdk-mcp.ps1`（单查）、`tools/hdk-batch.ps1`（批量检索）、`tools/hdk-getdocs.ps1`（取整篇）。检索原始 JSON 存 `docs/audit/mcp-cache/`，整篇文档存 `docs/audit/mcp-docs/<ID>.md`（文件头写 uri 与取得时间）。

@@ -2,6 +2,9 @@
 // 依据: 「使用Node-API实现跨语言交互开发流程」 ArkTS 侧 import 'libentry.so' 写法 (API 26.0.0)
 // https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/use-napi-process
 import nativeModule from 'libentry.so';
+// 依据: 「应用沙箱目录」filesDir、「js-apis-file-statvfs」示例中 this.getUIContext().getHostContext() as common.UIAbilityContext (API 26.0.0)
+// https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/app-sandbox-directory
+import { common } from '@kit.AbilityKit';
 
 const MB: number = 1024 * 1024;
 
@@ -12,7 +15,10 @@ struct Index {
 
   private add(line: string): void {
     this.lines = this.lines.concat([line]);
-    console.info('[V03] ' + line);
+    // shortcut: log in 800-char pieces so long JSON survives the per-line log limit; use a file export if it grows.
+    for (let i = 0; i < line.length; i += 800) {
+      console.info('[V03] ' + (i / 800) + ' ' + line.substring(i, i + 800));
+    }
   }
 
   aboutToAppear(): void {
@@ -60,6 +66,14 @@ struct Index {
       this.add((ok ? 'PASS' : 'FAIL') + ' echoBytes 1MB avg ' + ms.toFixed(2) + 'ms sha256=' + res.sha256);
     } catch (e) {
       this.add('FAIL echoBytes threw ' + JSON.stringify(e));
+    }
+    try {
+      const ctx = this.getUIContext().getHostContext() as common.UIAbilityContext;
+      const t0: number = Date.now();
+      const r: string = nativeModule.sqliteProbe(ctx.filesDir);
+      this.add((r.indexOf('panic') < 0 ? 'INFO' : 'FAIL') + ' sqliteProbe ' + (Date.now() - t0) + 'ms ' + r);
+    } catch (e) {
+      this.add('FAIL sqliteProbe threw ' + JSON.stringify(e));
     }
     try {
       const t0: number = Date.now();

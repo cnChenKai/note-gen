@@ -13,6 +13,7 @@ crate-type = ["staticlib"]
 [dependencies]
 core-v02 = { path = "../../../core-v02" }
 ring = "0.17"
+v09-sqlite = { path = "../../v09-sqlite" }
 
 [profile.release]
 opt-level = "s"

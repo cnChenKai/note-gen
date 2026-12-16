@@ -43,6 +43,26 @@ static napi_value SelfTest(napi_env env, napi_callback_info info)
     return v;
 }
 
+// sqliteProbe(dir: string): string — V-09 S1 on the device; dir = an app sandbox path from ArkTS.
+static napi_value SqliteProbe(napi_env env, napi_callback_info info)
+{
+    size_t argc = 1;
+    napi_value args[1] = {nullptr};
+    napi_get_cb_info(env, info, &argc, args, nullptr, nullptr);
+    size_t len = 0;
+    if (argc < 1 || napi_get_value_string_utf8(env, args[0], nullptr, 0, &len) != napi_ok) {
+        napi_throw_type_error(env, nullptr, "sqliteProbe(dir: string)");
+        return nullptr;
+    }
+    std::string dir(len + 1, '\0');
+    napi_get_value_string_utf8(env, args[0], &dir[0], len + 1, &len);
+    dir.resize(len);
+    char *s = ng_sqlite_probe(dir.c_str());
+    napi_value v = MakeString(env, s ? s : "{\"error\":\"null\"}");
+    ng_string_free(s);
+    return v;
+}
+
 static napi_value PanicTest(napi_env env, napi_callback_info info)
 {
     napi_value v = nullptr;
@@ -161,6 +181,7 @@ static napi_value Init(napi_env env, napi_value exports)
         {"ping", nullptr, Ping, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"selfTest", nullptr, SelfTest, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"panicTest", nullptr, PanicTest, nullptr, nullptr, nullptr, napi_default, nullptr},
+        {"sqliteProbe", nullptr, SqliteProbe, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"echoBytes", nullptr, EchoBytes, nullptr, nullptr, nullptr, napi_default, nullptr},
         {"slowTask", nullptr, SlowTask, nullptr, nullptr, nullptr, napi_default, nullptr},
     };

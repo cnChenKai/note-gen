@@ -82,6 +82,14 @@ pub extern "C" fn ng_slow_task(ms: u32, cb: NgDoneCb, ud: *mut c_void) {
     });
 }
 
+/// V-09 S1 on the device: SQLite feature probes in `dir` + upstream DDL replay. JSON; free with ng_string_free.
+#[no_mangle]
+pub unsafe extern "C" fn ng_sqlite_probe(dir: *const c_char) -> *mut c_char {
+    let d = if dir.is_null() { String::from(".") } else { std::ffi::CStr::from_ptr(dir).to_string_lossy().into_owned() };
+    let r = catch_unwind(|| v09_sqlite::device_report(&d)).unwrap_or_else(|_| "{\"panic\":true}".to_string());
+    CString::new(r).map(CString::into_raw).unwrap_or(std::ptr::null_mut())
+}
+
 /// Returns 1 if a Rust panic is caught by catch_unwind on the device (unwinding works),
 /// which matters for deciding panic = "unwind" vs "abort" at the FFI boundary.
 #[no_mangle]

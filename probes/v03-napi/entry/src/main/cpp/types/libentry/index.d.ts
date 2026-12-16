@@ -7,5 +7,6 @@ export interface EchoResult {
 export const ping: () => number;
 export const selfTest: () => string;
 export const panicTest: () => number;
+export const sqliteProbe: (dir: string) => string;
 export const echoBytes: (buf: ArrayBuffer) => EchoResult;
 export const slowTask: (ms: number, cb: (code: number, msg: string, onJsThread: boolean) => void) => void;
