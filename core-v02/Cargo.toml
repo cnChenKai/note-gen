@@ -1,0 +1,72 @@
+# V-02 probe: NoteGen core crates (no tauri) cross-compiled to aarch64-unknown-linux-ohos.
+# Versions/features copied from upstream/src-tauri/Cargo.toml; Cargo.lock seeded from upstream.
+[package]
+name = "core-v02"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+# Size matrix for V-02 (arm64-v8a only). release = cargo defaults.
+[profile.upstream]          # = upstream/src-tauri [profile.release]
+inherits = "release"
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.min-s]
+inherits = "release"
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[profile.min-z]
+inherits = "min-s"
+opt-level = "z"
+
+[profile.min-z-abort]
+inherits = "min-z"
+panic = "abort"
+
+[profile.min-s-abort]
+inherits = "min-s"
+panic = "abort"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "=1", features = ["float_roundtrip"] }
+serde_json_canonicalizer = "0.3.2"
+serde_yaml = "0.9"
+urlencoding = "2.1.3"
+percent-encoding = "2.3.0"
+fuzzy-matcher = "0.3.7"
+rayon = "1.8.0"
+tokio = { version = "1", features = ["full"] }
+tokio-util = "0.7"
+# upstream does NOT set default-features=false (pulls native-tls/openssl); probe both: see V-02 notes
+reqwest = { version = "0.12", default-features = false, features = ["json", "multipart", "stream", "rustls-tls", "socks", "charset", "http2"] }
+reqwest-websocket = "0.4.4"
+futures-util = "0.3"
+url = "2.5"
+# reqwest_dav default feature = reqwest/default (native-tls -> openssl-sys, fails on ohos). Upstream Rust never calls reqwest_dav.
+reqwest_dav = { version = "=0.2.1", default-features = false, features = ["rustls-tls"] }
+uuid = { version = "1.10", features = ["v4", "v5"] }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+sha2 = "0.10"
+chacha20poly1305 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+argon2 = "0.5"
+hkdf = "0.12"
+rand_core = { version = "0.6", features = ["getrandom"] }
+sqlx = { version = "0.8.6", default-features = false, features = ["runtime-tokio", "sqlite"] }
+base64 = "0.22"
+anydoc = "=0.1.8"
+unicode-normalization = "0.1"
+ring = "0.17"
+semver = "1"
+regex = "1"
+rustix = { version = "1.0.8", features = ["fs"] }

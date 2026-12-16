@@ -1,18 +1,28 @@
 # STATUS
 
-更新：2026-12-16
+更新：2026-12-16（验证阶段）
 
 ## 已完成
-- 路线 b′ 已确认；docs/ARCHITECTURE.md（10 条逐条回答）与 docs/VERIFICATION-PLAN.md（V-01~V-21）完成
+- 路线 b′ 已确认；docs/ARCHITECTURE.md 与 docs/VERIFICATION-PLAN.md（V-01~V-21）完成
 - docs/audit/：Rust 依赖/模块审计、数据与同步审计、功能模块审计、命令白名单草案、官方文档缓存；脚本在 tools/audit/（可重跑）
-- tools/doc-search.ps1、tools/doc-fetch.ps1：读华为官方文档站（不需浏览器）
-- fork 分支 harmony/port 已推送；harmony/ 下为原型（不再扩展，含未核实项）
+- Rust 1.100.1 装在 `.toolchain/`（不改系统 PATH）；`tools/rust-ohos-env.ps1` 进程内设置
+- **V-01 通过**：Windows 主机交叉编译到 aarch64-unknown-linux-ohos
+- **V-02 通过（编译）**：上游 31 个非 tauri 依赖一起编到 ohos；须关掉 reqwest / reqwest_dav 默认 TLS（否则 openssl-sys 失败）
+- **官方知识 MCP 复核**：全部 `[文档:…]` 引用已核；11 处更正（C1–C11）已回写 ARCHITECTURE / VERIFICATION-PLAN；记录见 docs/VERIFICATION-RESULTS.md
+- MCP 客户端：tools/hdk-mcp.ps1、hdk-batch.ps1、hdk-getdocs.ps1（工具箱看不到 huawei-dev-knowledge 工具时用）
+- AGENTS.md、.kiro/steering/harmony-docs-first.md：核验渠道改为首选 huawei-dev-knowledge MCP
+- VERIFICATION-PLAN：平板、电脑形态、实体键盘/手写笔相关项标「暂缓」（用户答复：暂无实体平板，先手机）
 
 ## 在做
-- 等用户对 ARCHITECTURE §13 的决策
+- V-02 体积矩阵（release / upstream / min-s / min-z / panic=abort），cargo-bloat 最大依赖
+- 下一步 V-03：Rust staticlib → CMake libentry.so → HAP（本机构建部分）
 
 ## 阻塞
 - 无
 
-## 需要用户
-- 批准安装 Rust 工具链；云真机登录与签名；桌面黄金样本；是否做 V-19；新开会话确认官方知识 MCP
+## 需要用户（到那一步再叫）
+- V-03 真机：AppGallery Connect 应用与调试签名、登录云调试
+- V-11：桌面版导出黄金样本（操作步骤另发）
+
+## 已知问题
+- 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise

@@ -13,13 +13,13 @@
   - `[SDK]`：本机 SDK 26.0.1 的 `.d.ts` 中接口存在（只证明签名存在，行为以文档为准）。
   - `[外部]`：GitHub、rustc book 等非华为来源，读取日期 2026-12-16。
   - **`未验证`**：没有当前版本官方文档依据，或需要真机；**不得当作事实使用**，对应验证项见 `docs/VERIFICATION-PLAN.md`（编号 V-xx）。
-- 官方知识 MCP 本次会话未启动（启动失败），一律走文档站接口读取。
+- 初稿时官方知识 MCP 未启动，一律走文档站接口读取。**2026-12-16 已用官方知识 MCP 复核全部 `[文档:…]` 引用**，一致项、更正项（C1–C11）与 MCP 未收录项见 `docs/VERIFICATION-RESULTS.md`「MCP 复核记录」；MCP 取得的整篇文档在 `docs/audit/mcp-docs/`。正文中被更正处标「〔MCP 复核 Cn〕」。
 
 ## 1. 结论一页纸
 
 | 问题 | 结论 | 把握 |
 |---|---|---|
-| Rust 后端保留吗 | **保留业务逻辑，丢弃 Tauri 外壳和大部分 tauri 插件。** 抽出与 `tauri::` 无关的纯逻辑成 `notegen-core`（加密、检索、备份、同步辅助、数据库与键值的唯一写入口），交叉编译到 `aarch64-unknown-linux-ohos`，经 N-API 供 ArkTS 调用 | 中（只做了源码审计，**未真编译**，V-01/V-02） |
+| Rust 后端保留吗 | **保留业务逻辑，丢弃 Tauri 外壳和大部分 tauri 插件。** 抽出与 `tauri::` 无关的纯逻辑成 `notegen-core`（加密、检索、备份、同步辅助、数据库与键值的唯一写入口），交叉编译到 `aarch64-unknown-linux-ohos`，经 N-API 供 ArkTS 调用 | 中高（V-01、V-02 已在 Windows 主机实编通过：依赖闭包可编到 ohos，需关掉 reqwest/reqwest_dav 的默认 TLS；真机加载待 V-03） |
 | Tauri OHOS 分支 vs 自建宿主 | **自建宿主（ArkTS + ArkWeb + N-API + Rust 核心）为主线**；Tauri OHOS 分支只做 2 天限时对照，不作依赖 | 中高（分支状态已核实，见条目 2） |
 | 离线 | 前端 34 MB 静态产物打进 HAP，经 `onInterceptRequest`/`SchemeHandler` 本地提供；启动期 3 处联网（统计、配置中心、更新清单）要断开 | 中（自定义 origin 下 Worker/`crypto.subtle` 等 **未验证**，V-05/V-06） |
 | 持久化 | 单一写入权威放在 Rust 核心：自带编译的 SQLite（与桌面同族）+ 原子写键值/文件；`localStorage` 只留 UI 偏好，2 处业务数据迁出 | 中 |
@@ -29,7 +29,7 @@
 | 首版范围 | 以上游移动入口 `lib.rs` 为边界，再减去 Skills 脚本/MCP stdio/插件市场等 | 高（来自上游代码） |
 
 **最大 3 个风险**（全表见 §12）：
-1. **Rust → 鸿蒙的构建与封装链没有任何华为官方文档覆盖**：华为文档里没有 Rust 条目（目录检索无结果），只有 rustc book 的 ohos 目标页；Windows 主机交叉编译、链接进 HAP、`libs/` 目录与 ABI 都 `未验证`。
+1. **Rust → 鸿蒙：编译已通，封装进 HAP 只有间接的官方依据**：华为把 Rust 列为"社区提供语言运行时"，没有 Rust 构建文档 [文档:programming-language1-0000002593254720]〔MCP 复核 C1〕；Windows 主机交叉编译已实测通过（V-01/V-02）。打进 HAP 走官方「在NDK工程中使用预构建库」，但该文档要求 so 由 NDK 工具链生成且设 SONAME [文档:build-with-ndk-prebuilts]〔MCP 复核 C2〕；Rust 代码经 NDK CMake 链接后能否在真机正常加载 `未验证`（V-03）。
 2. **ArkWeb 在本地自定义 origin 下的真机行为未知**：module Worker、WASM、`crypto.subtle`、IME 组合态与选区、软键盘避让；且官方写明**每个 Web 组件约占 200 MB 内存**，多实例设计会超预算。
 3. **数据互通与长期同步成本**：note.db 位置上游自己就不一致、无 schema 版本号、`store.json` 非原子写；前端 28 万行 + Rust 2.9 万行都要持续跟上游，补丁面必须压到最小。
 
@@ -37,7 +37,7 @@
 
 - API 26.0.0（SemVer）；`compatibleSdkVersion`/`targetSdkVersion` 写 `"26.0.0"` [文档:ide-hvigor-build-profile-app]。HarmonyOS 7.0 默认 Chromium **M144**（可选 M132）[文档:web-component-overview]。
 - 本机命令行工具带 SDK 26.0.1（官方称增量版、仅供尝鲜）[文档:overview-2601]；已能构建 .hap（`tools/build-hap.ps1`）。
-- 本机**未装 Rust/cargo**；`browser` 工具需要用户在 Chrome 点"允许远程调试"，本报告全部改走文档站接口，不依赖它。
+- Rust 1.100.1 已装在工作区 `.toolchain/`（2026-12-16，用户批准；不改系统 PATH）。`browser` 工具需要用户在 Chrome 点"允许远程调试"，本报告改走文档站接口与官方知识 MCP，不依赖它。
 - 云真机（云调试）：免费 360 分钟/天（仅"优惠机型"），免费时每次最长 20 分钟、可延长一次到 40 分钟；超出 1 元/分钟；单机调试同一账号最多同时占 2 台；"一帧多屏"一次 2–4 台，折叠屏/平板这类大屏每种最多 1 台 [文档:agc-help-clouddebug-price-0000002255019568、agc-help-clouddebug-applyequip-multidevice-0000002578270131、agc-help-clouddebug-restriction-0000002289516741]。
 
 ---
@@ -63,7 +63,9 @@ Rust 官方对 OpenHarmony 的目标：`aarch64-unknown-linux-ohos`、`armv7-unk
 
 ### 1.3 逐个依赖的判定（摘要；74 条依赖声明逐行依据见 `docs/audit/rust-crates.md`）
 
-| 判定 | 数量 | 代表 crate 与依据（均为源码阅读，**无真编译**） |
+> **V-02 实编结果（2026-12-16）**：下表"可直接交叉编译"与"需补丁"两类里与 tauri 无关的 31 个直接依赖，已在 `core-v02/` 一起编到 `aarch64-unknown-linux-ohos` 并链接成 so（只依赖 `libc.so`）。源码阅读的一处判断被推翻：`reqwest_dav 0.2.1` 默认特性是 `reqwest/default`，会拉入 native-tls → openssl-sys 并**构建失败**；上游 Rust 未调用它，核心里删除或关默认特性。详见 `docs/VERIFICATION-RESULTS.md` V-02。
+
+| 判定 | 数量 | 代表 crate 与依据（源码阅读；V-02 已实编覆盖前两类的非 tauri 依赖） |
 |---|---|---|
 | 可直接交叉编译 | 35 | 纯 Rust：serde 系、sha2/hkdf/argon2/chacha20poly1305/x25519-dalek、rayon、fuzzy-matcher、zip（flate2 → zlib-rs，无 C）、anydoc 整个依赖闭包（无 `*-sys`、无平台分支 build.rs）、reqwest-websocket、tokio（mio/socket2/libc 均含 ohos 分支）。需 SDK clang 编 C/汇编：**ring 0.17.14**（build.rs 把 `linux` 归入汇编目标，ohos 命中；用预生成汇编，不需 perl/nasm）、**sqlx → libsqlite3-sys 0.30.1 bundled**（cc 1.2.29 已识别 `*-unknown-linux-ohos`）、freetype-sys/font-kit 0.14.3 含 ohos 分支 |
 | 需补丁/改配置 | 9 | reqwest：没关 `default-features`，native-tls → openssl-sys 也被编入，ohos 需 `OPENSSL_DIR` 或 vendored（openssl-src 300.5.1 已认 ohos，但构建需宿主 perl/make）→ **改成只用 rustls+ring**；tauri-plugin-store/fs/sql/http/os/shell（随 Tauri 方案）；machine-uid（读 `/etc/machine-id`）→ 走移动端设备 ID 分支，且不放临时目录 |
@@ -83,9 +85,11 @@ Rust 官方对 OpenHarmony 的目标：`aarch64-unknown-linux-ohos`、`armv7-unk
 ### 1.5 必须做的 Rust 工程改造
 1. **Cargo 门控改成 feature**，而不是堆 cfg：`desktop` 特性把 xcap/portable-pty/trash/updater/global-shortcut/machine-uid 等设为 `optional = true`；不要依赖 `not(any(android,ios))` 排除（它对 ohos 为真）[审计:rust-modules.md §7 末尾]。
 2. **拆 crate**：`notegen-crypto`、`notegen-search`、`notegen-backup`、`notegen-sync`、`notegen-ai-client`、`notegen-plugin-host`、`notegen-mcp-proto`；`notegen-tauri-glue`（桌面）与 `notegen-ohos-glue`（鸿蒙 C ABI）是两个薄胶水 [审计:rust-modules.md §7 表]。
-3. **TLS 只留 rustls + ring**；根证书来源（内置 webpki-roots 还是系统信任库）`未验证`，列入 V-02。
+3. **TLS 只留 rustls + ring**：`reqwest` 与 `reqwest_dav` 都要 `default-features = false`（V-02 实测，否则 openssl-sys 构建失败）。根证书：reqwest 0.12 的 `rustls-tls` 即 `rustls-tls-webpki-roots`，用**内置 Mozilla 根证书**，不读系统信任库（V-02，crate 特性表）。用户自建 WebDAV/S3 的自签证书因此不会被信任，需要时另加"用户导入证书"。
 4. **线程与句柄预算**：云测试稳定性标准要求线程数 < 512、打开文件句柄 < 1024 [文档:agc-help-cloudtest-stabilitytest-0000002254933876]，tokio/rayon 线程池必须设上限。
-5. **Windows 主机交叉编译**：rustc book 示例是 Linux 上的 shell 包装脚本；本机 SDK 带 Windows 版 `native/llvm/bin/clang.exe`（已核对存在）。Windows 下写 `.cmd` 包装并设 `CC_aarch64_unknown_linux_ohos`/`CARGO_TARGET_AARCH64_UNKNOWN_LINUX_OHOS_LINKER` 是否可行：**未验证（V-01）**。华为 NDK 文档讲的是 C/C++ 的 CMake 路径 [文档:ndk-development-overview、build-with-ndk-cmake]，**没有 Rust 条目**。
+5. **Windows 主机交叉编译**：rustc book 示例是 Linux 上的 shell 包装脚本；Windows 下用 `.cmd` 包装 SDK 的 `clang.exe` 并设 `CC_aarch64_unknown_linux_ohos`/`CARGO_TARGET_AARCH64_UNKNOWN_LINUX_OHOS_LINKER` **已实测可行（V-01）**，脚本 `tools/rust-ohos-env.ps1`、`tools/ohos-cc/`。华为 NDK 文档讲的是 C/C++ 的 CMake 路径 [文档:ndk-development-overview、build-with-ndk-cmake]，没有 Rust 构建条目〔MCP 复核 C1〕。
+6. **打进 HAP 的方式**〔MCP 复核 C2〕：官方「在NDK工程中使用预构建库」要求 so 由 NDK 编译工具链生成、依赖也一并导入、且**设置 SONAME** [文档:build-with-ndk-prebuilts]。因此 Rust 出 **staticlib**，由模块 `CMakeLists.txt`（NDK 工具链）与 N-API 薄壳一起链成 `libentry.so`，SONAME 由 CMake 自动设；不直接把 Rust cdylib 当预构建 so 放进 `libs/`（V-01 的 cdylib 没有 SONAME）。rustc 生成的目标代码经 NDK 链接后是否满足"须由 NDK 工具链编译生成"，文档没写到这一层 → `未验证`，V-03 真机确认。
+7. **HAP 内 so 存储**〔MCP 复核 C10〕：`compressNativeLibs` 打包 HAP 时缺省 false（不压缩），HarmonyOS 7.0+ 免解压直接加载；应用市场对上架包再压缩 [文档:module-configuration-file、bpta-decrease-pakage-size]。所以 HAP 增量 ≈ so 原始大小，下载增量 ≈ so 压缩后大小（实测见 V-02）。
 
 ---
 
@@ -129,7 +133,7 @@ Rust 官方对 OpenHarmony 的目标：`aarch64-unknown-linux-ohos`、`armv7-unk
 ### 3.1 方案
 - 前端产物 = `pnpm build` 的 Next 静态导出：816 个文件、34.3 MB（页面如 `core/main.html`，另有 60 个 RSC 载荷 `*.txt`，无动态路由、无 API 路由）[审计:feature-modules.md §1.4]。放入 `resources/rawfile/web/`；**单个 HAP 在手机/平板/PC 上 ≤ 4 GB** [文档:agc-help-release-app-prepare]，不构成约束。
 - 加载：Next 导出用根路径 `/_next/...`，与 `resource://rawfile/...` 的页面基址不兼容。官方给出两条路径：`onInterceptRequest` 返回自定义响应 [文档:web-resource-interception-request-mgmt]；`SchemeHandler`（可拿 POST 数据；**自定义 scheme 必须在 Web 内核初始化前注册**，否则失败）[文档:web-scheme-handler]。自定义响应里的 JS 可加 `ResponseDataID` 响应头让内核生成 CodeCache（响应数据长度需 ≥ 1024 字节）[文档:web-resource-interception-request-mgmt]。
-- 推荐：`https://appassets.local/`（站点不联网，仅作 origin）+ `onInterceptRequest` 起步；需要读 POST 数据或更严格 origin 时切 `SchemeHandler` + `customizeSchemes`。在该 origin 下能否运行 module Worker/WASM/`crypto.subtle`/`getUserMedia`：**官方文档未写，未验证（V-05/V-06）**。
+- 推荐：`https://appassets.local/`（站点不联网，仅作 origin）+ `onInterceptRequest` 起步；需要读 POST 数据时切 `SchemeHandler`。`setWebSchemeHandler('https', handler)` 也能拦截 https [文档:web-scheme-handler]〔MCP 复核 C11〕，所以不必为此另起自定义 scheme（自定义 scheme 才需 `customizeSchemes` 在内核初始化前注册）。在该 origin 下能否运行 module Worker/WASM/`crypto.subtle`/`getUserMedia`：**官方文档未写，未验证（V-05/V-06）**。
 
 ### 3.2 上游的联网点（`tools/audit/scan-out-hosts.mjs` 扫导出产物 + 读源码；明细 `docs/audit/out-hosts.md`）
 扫到 81 个外部主机名，绝大多数是文案、文档链接或默认示例值（出现 ≠ 请求）。会影响"基础笔记离线可用"的，读源码确认如下：
@@ -156,7 +160,7 @@ Rust 官方对 OpenHarmony 的目标：`aarch64-unknown-linux-ohos`、`armv7-unk
 | 笔记 Markdown 与附件 | 应用沙箱 `filesDir` 下工作区（默认 `<appData>/article`，上游 `workspace.ts:44-47`） | Rust 核心（`fs` 命令） | 临时文件 → `fsync` → `rename` 覆盖 |
 | `note.db`、`bm25.db` | 同一目录（**config 与 data 目录必须指向同处**，见 4.3） | Rust 核心内嵌 SQLite | SQLite 事务 + WAL（见 4.4） |
 | `store.json` 等键值文件（20 个文件、293 个键） | 同目录 | Rust 核心 | 上游 plugin-store 是"截断重写、无 fsync、无临时文件"（`store.rs`，[审计:data-and-sync.md §0-5]），我们改**原子写**，文件格式不变 |
-| 同步凭据、令牌、AI Key | 系统安全存储（ArkTS，Asset Store Kit / HUKS，**官方文档待核**） | ArkTS | — |
+| 同步凭据、令牌、AI Key | 系统安全存储：Asset Store Kit（官方定位为密码、Token 等短敏感数据，AES256-GCM，在可信执行环境里加解密 [文档:asset-store-kit-overview]〔MCP 复核 C8〕） | ArkTS | — |
 | `localStorage`（语言、侧栏等 UI 偏好） | ArkWeb Local Storage：保存在应用目录 [文档:web-cookie-and-data-storage-mgmt 第 117 行]，需 `domStorageAccess(true)` | Web | 可丢失，不得放业务数据 |
 
 ### 4.2 `localStorage`/`indexedDB` 现状
@@ -241,7 +245,8 @@ Rust 官方对 OpenHarmony 的目标：`aarch64-unknown-linux-ohos`、`armv7-unk
 **① Web 契约（L3a ↔ L2）**
 - 形式：页面里存在 `window.__TAURI_INTERNALS__ = { invoke, transformCallback, unregisterCallback, convertFileSrc, metadata }` 与 `window.__TAURI_OS_PLUGIN_INTERNALS__`。依据：`node_modules/@tauri-apps/api/core.js` 第 201–202 行 `invoke` 仅转发到该对象，各插件的 JS 只是 `invoke('plugin:xxx|…')` [审计:feature-modules.md §1.1]。373 个用到 Tauri 的前端文件因此**不需要改**。
 - 命令名沿用上游（`plugin:fs|read_file`、`ai_chat_completion_stream`…）；**新增能力放 `ohos:` 命名空间**，不污染上游命名。
-- 传输：JS→原生用 `javaScriptProxy`（方法可返回 Promise，文档有 `.then` 示例；`permission` 白名单见条目 9）[文档:web-in-page-app-function-invoking]；二进制与流式用 `createWebMessagePorts`，消息类型仅 string 与 ArrayBuffer（对象需 JSON 字符串化）[文档:web-app-page-data-channel]。当前原型用的 `asyncMethodList` 写法**文档示例里没有**，标 `未验证`，定稿前按文档示例改。
+- 传输：JS→原生用 `javaScriptProxy`（同步方法可返回 Promise；参数/返回值支持 string/number/boolean、Dictionary/Array（≤10 层、每层 ≤1 万项），**不含 ArrayBuffer**；`permission` 白名单见条目 9）[文档:web-in-page-app-function-invoking、arkts-apis-webview-webviewcontroller]；二进制与流式用 `createWebMessagePorts`，消息类型仅 string 与 ArrayBuffer（对象需 JSON 字符串化）[文档:web-app-page-data-channel]。
+- **`asyncMethodList` 不能用于 `invoke`**〔MCP 复核 C3〕：文档写明异步方法"无法返回值，且任务执行的顺序无法保证" [文档:arkts-apis-webview-webviewcontroller]。原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放进 `asyncMethodList`、而垫片期待它返回 Promise，与文档不符；定稿把 `call` 放进 `methodList`，返回 Promise。异步方法只适合"发出即忘"的通知类调用。
 - 事件 host→web：`runJavaScript` 调 `window.__OHOS__.emit(event, payload)`，或经 MessagePort。
 
 **② UI 契约（L3b ↔ L2）**：ArkUI 页面直接调用 `HostPorts`（TypeScript 接口，ArkTS 实现），与 Web 走**同一个 CommandRouter**，白名单、校验、审计只有一份。数据形状见条目 7.2。
@@ -288,7 +293,7 @@ ng_set_event_callback(ng_event_cb cb, void* ud)                     // 核心→
 - **Web 实例复用**：离线 Web 组件可预创建并在 `NodeContainer` 间挂载/移除，用于预渲染提速 [文档:web-offline-mode]；是否适合"导航壳切页保活"`未验证`（V-14）。
 - **输入法与焦点交接**：ArkUI `TextInput` 与 Web 内 `contenteditable` 之间的焦点切换、软键盘避让冲突。ArkWeb 软键盘避让有 Resize 与 Offset 两类模式，嵌套滚动场景官方建议不要用 `RESIZE_VISUAL/RESIZE_CONTENT` [文档:web-docking-softkeyboard 第 96–97、208 行]；上游手机端依赖宿主事件 `notegen:android-ime`/`notegen:ios-floating-keyboard`（`mobile-viewport.tsx`）。→ V-12。
 - **返回栈集成**：Web 内部路由（`next/navigation`）与 ArkUI `Navigation` 栈要统一；系统返回键如何转发给页面 `未验证`（V-13）。
-- **同层渲染**（把原生组件嵌进 Web）官方目录有 `same-layer-rendering` 章节，**本报告未读正文，`未验证`**，仅作备选。
+- **同层渲染**（把原生组件嵌进 Web）：有官方文档，`enableNativeEmbedMode(true)` 开启，默认关闭 [文档:web-same-layer]〔MCP 复核 C9〕；仅作备选，首版不用。
 - **两套状态一致性**：只允许 ArkUI 经 CommandRouter 读写，Web 订阅 `db-changed`/`fs-changed`；否则双写与脏读（条目 6 规则 3、4）。
 
 ### 7.4 推进阶段（每阶段独立可发布）
@@ -328,7 +333,7 @@ ng_set_event_callback(ng_event_cb cb, void* ud)                     // 核心→
 
 | 维度 | 指标定义 | 手机 | 平板 | 电脑（自由窗口） | 测量方法 |
 |---|---|---|---|---|---|
-| 冷启动到可输入 | 点击图标 → 编辑器获得焦点且可输入（含 Web 首帧） | 草案 ≤ 2.0 s | ≤ 2.0 s | ≤ 2.5 s | 宿主：`HiAppEvent` 启动耗时事件 [文档:hiappevent-watcher-app-launch-event]；Web：`onFirstContentfulPaint`/`onLargestContentfulPaint`（[SDK] 接口存在，**语义文档待读**）+ 页内 `performance.now()` 打点 |
+| 冷启动到可输入 | 点击图标 → 编辑器获得焦点且可输入（含 Web 首帧） | 草案 ≤ 2.0 s | ≤ 2.0 s | ≤ 2.5 s | 宿主：`HiAppEvent` 启动耗时事件 [文档:hiappevent-watcher-app-launch-event]；Web：页内 `performance.now()` 打点为主。`onFirstContentfulPaint`/`onLargestContentfulPaint` 官方写"仅支持在线非PDF网页，不支持本地网页" [文档:web-event-sequence]〔MCP 复核 C6〕，对拦截提供的页面是否触发 `未验证`，只作参考 |
 | 稳定内存 | 打开 1 篇 10 万字笔记 + 文件树 1 万项，前台 5 分钟后的内存 | 草案 ≤ 600 MB | ≤ 800 MB | ≤ 1000 MB | DevEco Profiler（含 ArkWeb 分析 [文档:ide-profiler-arkweb]）；云测试性能页的前台/后台峰值（官方上限见 8.1） |
 | 输入法 | 拼音连续输入 200 字：无丢字/重复、候选窗位置正确、光标不跳；英文、粘贴、撤销；外接键盘常用快捷键 | 全通过 | 全通过（含悬浮键盘） | 全通过（外接键盘为主） | 手工清单 + 页内记录 `compositionstart/update/end`、`beforeinput` 事件序列 |
 | 输入时延 | 按键 → DOM 更新（Event Timing，`PerformanceObserver('event')`） | p95 ≤ 100 ms（草案；官方应用内点击响应上限 250 ms） | 同 | 同 | 页内采集，导出日志 |
@@ -352,8 +357,9 @@ ng_set_event_callback(ng_event_cb cb, void* ud)                     // 核心→
 
 ### 9.2 来源校验（多层，缺一不可）
 1. **只服务本地 origin**：Web 只加载 `https://appassets.local/...`；`onInterceptRequest` 对该 origin 返回本地资源；其它 origin 的子资源按策略放行（图片）或拒绝并记日志 [文档:web-resource-interception-request-mgmt]。
-2. **导航拦截**：用 `onLoadIntercept`（[SDK] 接口存在，**语义文档待读 → 未验证**）阻止主框架跳到非本地 origin；外链一律交给宿主 `ohos:openExternal`，只允许 `https:`/`mailto:`。
-3. **JS 代理的 URL 权限白名单**：`javaScriptProxy` 的 `permission` 支持对象级与方法级 URL 白名单（scheme/host 精确匹配，port/path 前缀匹配）[文档:web-in-page-app-function-invoking]。只放行 `https://appassets.local`，方法级再收紧。**子框架（插件沙箱 iframe）能否调用代理、`permission` 匹配的是顶层还是当前框架 URL，文档未写 → 未验证（V-07）**；退路是桥对象不注入子框架，由顶层页面转发。
+2. **导航拦截**：用 `onLoadIntercept` 阻止跳到非本地 origin——它在加载 url 前**同步**触发，返回 `true` 阻止；回调里不得直接 `loadUrl`/`refresh`，要 `setTimeout` 延后 [文档:arkts-basic-components-web-events、web-event-sequence]〔MCP 复核 C7〕。是否对 iframe 内导航也触发，文档未写 → `未验证`（V-07）。外链一律交给宿主 `ohos:openExternal`，只允许 `https:`/`mailto:`。
+3. **JS 代理的 URL 权限白名单**：`javaScriptProxy` 的 `permission` 支持对象级与方法级 URL 白名单：scheme、host **精确匹配**（不能为空，host 不支持通配符），**port 精确匹配（空=不检查）**，path 前缀匹配；方法最终白名单 = 对象级 ∩ 方法级 [文档:web-in-page-app-function-invoking、arkts-apis-webview-webviewcontroller]〔MCP 复核 C5〕。只放行 `https://appassets.local`，方法级再收紧。
+   - **代理对象会注入所有 frame，包括所有 iframe** [文档:arkts-basic-components-web-attributes]〔MCP 复核 C4〕。原稿"桥对象不注入子框架"的退路不存在。插件沙箱 iframe（`srcdoc`/`blob:`）能否通过 `permission`，取决于它匹配的是 iframe 自己的 URL 还是顶层 URL——文档未写 → `未验证`（V-07 必测）。在得到结论前，CommandRouter 自己再做一层：插件相关命令只接受来自顶层页面转发的调用，不信任直接调用。
 4. **文件与媒体访问**：`fileAccess(false)`；不使用 `file://` 页面；本地图片经 `convertFileSrc` 生成的 `https://appassets.local/__asset__/<编码路径>`，由拦截函数校验"路径在沙箱根或用户已授权目录内、不含 `..`、拒绝 `.notegen-sync-credentials`"（与上游 `tauri.conf.json` 的 assetProtocol 拒绝规则一致）。
 5. **调试开关**：`setWebDebuggingAccess` 仅 debug 构建开启（用法需先按文档核对）。
 6. **审计日志**：CommandRouter 对每次调用记录"命令、来源 URL、参数摘要（脱敏）、结果码"写 `hilog`；V-07 要求负例全被拒绝且有日志。
@@ -465,7 +471,7 @@ ng_set_event_callback(ng_event_cb cb, void* ud)                     // 核心→
 
 | # | 风险 | 影响 | 缓解 / 验证 |
 |---|---|---|---|
-| R1 | Rust→ohos 构建与封装链无官方华为文档；Windows 主机交叉编译、链接进 HAP、ABI 与 `libs` 目录、`sqlx` bundled 与 ring 实编 | 路线 B 的核心假设 | V-01~V-03 先做；失败则评估 A，或把核心退回 TS/ArkTS（性能与兼容代价大） |
+| R1 | Rust→ohos：交叉编译与依赖闭包已实测通过（V-01/V-02）；剩下的是封装进 HAP 后在真机加载与调用（官方预构建库文档要求 NDK 工具链生成 + SONAME，Rust 目标代码是否满足未写明） | 路线 B 的核心假设 | V-03 真机先做；失败则评估 A，或把核心退回 TS/ArkTS（性能与兼容代价大） |
 | R2 | ArkWeb 在本地自定义 origin 下的行为（Worker/WASM/`crypto.subtle`/媒体）与 IME；单 Web 约 200 MB | 编辑体验与内存 | V-05/V-06/V-12/V-14；单 Web 实例；真机验证 |
 | R3 | 数据互通：位置不一致、无 schema 版本、非原子写、向量 BLOB/JSON 并存、`syncedFileShas` 键 | 数据损坏/同步错乱 | 条目 4/5 规则；黄金样本 V-09/V-11 |
 | R4 | 上游同步成本：前端 28 万行、Rust 2.9 万行；Rust 拆 crate 后与上游分叉 | 长期维护 | 补丁面清单（§10）、audit 脚本对账、尽量保持文件布局可 diff |
@@ -479,5 +485,5 @@ ng_set_event_callback(ng_event_cb cb, void* ud)                     // 核心→
 3. **是否批准 Tauri OHOS 分支 2 天限时对照（V-19）**：不批准则只走路线 B。
 4. **桌面版黄金样本**：用户在官方 NoteGen 桌面版上做一次"导出备份 + 触发各类同步"生成样本（V-11 给出操作清单）。
 5. **平板界面与首版范围**：以 §11 为默认；若要改（例如首版就要自托管同步或平板双栏），请告知。
-6. **官方知识 MCP**：本会话不可见（启动前的会话）；请在新会话里确认它可用，之后我会用它复核本报告所有 `[文档:…]` 引用。
-7. **实体设备**：手写笔、外接键盘、真实功耗与 IME 的完整验收云真机覆盖不了；是否能借用/采购一台平板或手机，请用户决定。
+6. ~~官方知识 MCP~~：已于 2026-12-16 复核完毕（`docs/VERIFICATION-RESULTS.md`「MCP 复核记录」）。
+7. **实体设备**：用户答复（2026-12-16）：暂无实体平板，先以手机为主；平板、电脑形态与实体键盘/手写笔相关验证**暂缓**，平板窗口宽度自适应用云真机或窗口缩放做基础检查。

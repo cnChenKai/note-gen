@@ -10,7 +10,7 @@
 4. 与文档不符时**以文档为准**。文档没写清的行为，标注 `UNVERIFIED` 并在真机/云真机上验证后再去掉。
 
 核验渠道（按优先级）：
-- 华为官方知识 MCP：`https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`（装上后有对应工具就用它）。
+- **首选：华为官方知识 MCP `huawei-dev-knowledge`**（服务器 `https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`，工具 `searchDocuments` 检索、`getDocumentsById` 取整篇）。所有 HarmonyOS/ArkTS/ArkUI/ArkWeb/N-API/NDK/hvigor 结论先用它查。工具箱里看不到该服务器的工具时，用同一服务器的 HTTP 客户端：`tools/hdk-mcp.ps1`（单查）、`tools/hdk-batch.ps1`（批量）、`tools/hdk-getdocs.ps1`（整篇存 `docs/audit/mcp-docs/`）。引用写 `[文档:<ID>]`，ID 为 MCP 返回 parent 的末段。
 - 官方文档站 `https://developer.huawei.com/consumer/cn/doc/`。该站是前端渲染，`web_fetch` 取不到正文，用 `browser` 工具：`navigate` → `wait_for` → `js` 读 `document.body.innerText`。
 - 本机 SDK 里的 `.d.ts`（`C:\Users\yxxck\HarmonyOS\command-line-tools\sdk\default\...`）是官方发布物，可作 API 签名依据，但行为语义仍以文档为准。
 
