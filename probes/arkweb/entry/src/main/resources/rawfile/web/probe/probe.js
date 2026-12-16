@@ -100,6 +100,8 @@
         });
       }],
       ['wasm.instantiate', function () { return WebAssembly.instantiate(ADD_WASM).then(function (m) { return m.instance.exports.add(2, 3); }); }],
+      // Run 3: streaming still failed after setResponseHeader('Content-Type'); show what the page actually sees.
+      ['wasm.fetch content-type', function () { return fetch('/probe/add.wasm').then(function (r) { return r.headers.get('content-type'); }); }],
       ['wasm.instantiateStreaming', function () {
         return WebAssembly.instantiateStreaming(fetch('/probe/add.wasm')).then(function (m) { return m.instance.exports.add(4, 5); });
       }],

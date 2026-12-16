@@ -72,9 +72,81 @@ class ProbeBridge {
   // Same shape the harmony/ shim expects: call(cmd, argsJson) -> Promise<'{"ok":..}' | '{"err":..}'>.
   call(cmd: string, argsJson: string): Promise<string> {
     CALLS.set(cmd, (CALLS.get(cmd) ?? 0) + 1);
+    const ok = stubReply(cmd, argsJson);
+    if (ok !== undefined) {
+      return Promise.resolve('{"ok":' + ok + '}');
+    }
     return Promise.resolve('{"err":' + JSON.stringify('probe: ' + cmd + ' not implemented') + '}');
   }
 }
+
+// Run 3: every call failed, so the frontend stopped at its app-lock gate (upstream src/lib/app-lock.ts:
+// Store.load -> fs exists -> store.get('credential')) with "无法读取或保存密码锁设置". This probe-only in-memory
+// plugin-store answers "no lock" so the editor renders for the V-12 IME smoke test. Reply shapes follow
+// harmony/entry/src/main/ets/bridge/StoreService.ets (load -> rid number, get -> [value, exists]).
+// shortcut: not persisted, keys/entries ignore what was set; the app uses the real StoreService.
+const STORE_RIDS: Map<string, number> = new Map<string, number>();
+const STORE_VALUES: Map<string, string> = new Map<string, string>();
+
+function stubReply(cmd: string, argsJson: string): string | undefined {
+  if (!cmd.startsWith('plugin:store|') && cmd !== 'plugin:fs|exists') {
+    return undefined;
+  }
+  const a = JSON.parse(argsJson) as Record<string, Object | null>;
+  const k = String(a['rid']) + '|' + String(a['key']);
+  switch (cmd) {
+    case 'plugin:store|load':
+    case 'plugin:store|get_store': {
+      const p = String(a['path']);
+      let rid = STORE_RIDS.get(p);
+      if (rid === undefined) {
+        rid = STORE_RIDS.size + 1;
+        STORE_RIDS.set(p, rid);
+      }
+      return String(rid);
+    }
+    case 'plugin:store|get': {
+      const v = STORE_VALUES.get(k);
+      return v === undefined ? '[null,false]' : '[' + v + ',true]';
+    }
+    case 'plugin:store|has':
+      return STORE_VALUES.has(k) ? 'true' : 'false';
+    case 'plugin:store|set':
+      STORE_VALUES.set(k, JSON.stringify(a['value'] ?? null));
+      return 'null';
+    case 'plugin:store|delete':
+      return STORE_VALUES.delete(k) ? 'true' : 'false';
+    case 'plugin:store|keys':
+    case 'plugin:store|values':
+    case 'plugin:store|entries':
+      return '[]';
+    case 'plugin:store|length':
+      return '0';
+    case 'plugin:fs|exists':
+      return 'false';
+    default:
+      return 'null'; // save, reload, clear, reset
+  }
+}
+
+// V-12 smoke: record what the IME sends to the page (composition/beforeinput/input/selectionchange) and the
+// visual viewport height, so one tap on "IME 报告" shows the sequence after typing by hand.
+// Web standard events; soft keyboard handling left at the Web default (web-docking-softkeyboard, API 26.0.0).
+const IME_HOOK: string = '(function(){if(window.__ime)return "already";var L=window.__ime={n:{},seq:[],vv:[]};' +
+  'function rec(e){L.n[e.type]=(L.n[e.type]||0)+1;if(e.type==="selectionchange")return;' +
+  'L.seq.push(e.type.replace("composition","c").replace("beforeinput","bi")+":"+(e.inputType||"")+":"+(e.data==null?"":e.data));' +
+  'if(L.seq.length>60)L.seq.shift();}' +
+  '["compositionstart","compositionupdate","compositionend","beforeinput","input","keydown","focusin","selectionchange"]' +
+  '.forEach(function(t){document.addEventListener(t,rec,true);});' +
+  'if(window.visualViewport)visualViewport.addEventListener("resize",function(){L.vv.push(Math.round(visualViewport.height));' +
+  'if(L.vv.length>10)L.vv.shift();});return "ok";})()';
+const IME_REPORT: string = '(function(){var L=window.__ime;if(!L)return "no hook";var a=document.activeElement;' +
+  'var s=getSelection(),c=null;if(s&&s.rangeCount){var r=s.getRangeAt(0).getBoundingClientRect();' +
+  'c={top:Math.round(r.top),bottom:Math.round(r.bottom)};}' +
+  'return JSON.stringify({n:L.n,seq:L.seq.slice(-30),vv:L.vv,innerH:innerHeight,' +
+  'vvH:window.visualViewport?Math.round(visualViewport.height):null,caret:c,' +
+  'active:a?(a.tagName+"."+String(a.className||"").slice(0,40)):null,' +
+  'text:a?String(a.innerText||a.value||"").slice(0,80):null});})()';
 
 function mimeOf(path: string): string {
   const i = path.lastIndexOf('.');
@@ -366,12 +438,24 @@ struct Index {
       this.add('V05 frontend served=' + this.served + ' notFound=' + JSON.stringify(this.notFound.slice(0, 30)) +
         ' external=' + JSON.stringify(this.external) + ' bridgeCalls=' + JSON.stringify(calls));
       this.add('ALL DONE ' + (Date.now() - this.phaseStart) + 'ms');
+      this.runAndLog('V12 ime-hook', IME_HOOK);
+    });
+  }
+
+  // runJavaScript after the page has loaded (onPageEnd has fired by now): arkweb-kit-troubleshooting-0007,
+  // arkts-apis-webview-webviewcontroller runJavaScript (API 26.0.0).
+  private runAndLog(label: string, js: string): void {
+    this.controller.runJavaScript(js).then((r: string) => {
+      this.add(label + ' ' + r);
+    }).catch((e: Error) => {
+      this.add(label + ' FAIL ' + JSON.stringify(e));
     });
   }
 
   // V-07 (b) main frame: let one navigation reach evil.local and see whether the bridge is reachable there.
   private startEvil(): void {
     this.phase = 'evil';
+    this.phaseStart = Date.now(); // run 3 measured evil PAGE-END from app start (68 s, incl. the 60 s stream test)
     this.allowEvilMain = true;
     try {
       this.controller.loadUrl(EVIL + '/probe/evil.html?main=1');
@@ -421,13 +505,20 @@ struct Index {
         })
         .width('100%')
         .height('55%')
+      // ArkUI Button (ts-basic-components-button, API 26.0.0): read the V-12 IME record after typing by hand.
+      Button('IME 报告')
+        .height(32)
+        .margin(2)
+        .onClick(() => {
+          this.runAndLog('V12 ime', IME_REPORT);
+        })
       Scroll() {
         Text(this.lines.join('\n'))
           .fontSize(10)
           .width('100%')
       }
       .width('100%')
-      .height('45%')
+      .layoutWeight(1)
       .backgroundColor('#FFFFEE')
     }
     .width('100%')
