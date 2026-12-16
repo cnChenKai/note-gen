@@ -1,0 +1,27 @@
+{
+  // 依据: 「module.json5配置文件」 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/module-configuration-file (API 26.0.0)
+  // compressNativeLibs 缺省 false（不压缩存储 so，HarmonyOS 7.0+ 免解压加载），此处不写，用缺省值。
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": ["phone"],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:module_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:app_name",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [{ "entities": ["entity.system.home"], "actions": ["action.system.home"] }]
+      }
+    ]
+  }
+}

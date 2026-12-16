@@ -1,0 +1,40 @@
+# V-03: build Rust staticlib -> copy into the probe's cpp/libs -> hvigor assembleHap -> inspect HAP.
+# Usage: .\tools\build-v03.ps1 [-Profile release]
+param([string]$Profile = 'release')
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot
+$probe = "$root\probes\v03-napi"
+
+. "$PSScriptRoot\rust-ohos-env.ps1"
+Push-Location "$probe\rust"
+cargo build --target aarch64-unknown-linux-ohos --profile $Profile
+if ($LASTEXITCODE -ne 0) { Pop-Location; throw "cargo build failed" }
+Pop-Location
+$dir = if ($Profile -eq 'dev') { 'debug' } else { $Profile }
+$lib = "$probe\rust\target\aarch64-unknown-linux-ohos\$dir\libng_v03.a"
+$dst = "$probe\entry\src\main\cpp\libs\arm64-v8a"
+New-Item -ItemType Directory -Force $dst | Out-Null
+Copy-Item $lib $dst -Force
+"staticlib: {0:N0} bytes" -f (Get-Item $lib).Length
+
+. "$PSScriptRoot\env.ps1"
+Push-Location $probe
+ohpm install
+if ($LASTEXITCODE -ne 0) { Pop-Location; throw "ohpm install failed" }
+hvigorw.bat assembleHap --mode module -p product=default -p module=entry@default --no-daemon
+$code = $LASTEXITCODE
+Pop-Location
+if ($code -ne 0) { throw "hvigor failed ($code)" }
+
+$hap = Get-ChildItem "$probe\entry\build" -Recurse -Filter *.hap | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+"HAP: $($hap.FullName) {0:N0} bytes" -f $hap.Length
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$z = [IO.Compression.ZipFile]::OpenRead($hap.FullName)
+$z.Entries | Where-Object { $_.FullName -like 'libs/*' } | ForEach-Object { "  {0}  stored={1:N0}  size={2:N0}" -f $_.FullName, $_.CompressedLength, $_.Length }
+$z.Dispose()
+$so = Get-ChildItem "$probe\entry\build" -Recurse -Filter libentry.so | Where-Object { $_.FullName -match 'arm64-v8a' } | Select-Object -First 1
+if ($so) {
+  $re = "$env:DEVECO_SDK_HOME\default\openharmony\native\llvm\bin\llvm-readelf.exe"
+  "libentry.so: $($so.FullName) {0:N0} bytes" -f $so.Length
+  & $re -d $so.FullName | Select-String 'SONAME|NEEDED'
+}

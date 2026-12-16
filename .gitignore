@@ -16,3 +16,10 @@ harmony/entry/src/main/resources/rawfile/
 .toolchain/
 core-probe/target/
 core-v02/target/
+probes/v03-napi/rust/target/
+probes/v03-napi/entry/src/main/cpp/libs/
+probes/**/build/
+probes/**/oh_modules/
+probes/**/.hvigor/
+probes/**/oh-package-lock.json5
+samples/
