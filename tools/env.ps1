@@ -1,4 +1,4 @@
-# 只在当前 PowerShell 进程内设置，不改系统环境变量。用法: . .\tools\env.ps1
+﻿# 只在当前 PowerShell 进程内设置，不改系统环境变量。用法: . .\tools\env.ps1
 $h = 'C:\Users\yxxck\HarmonyOS\command-line-tools'
 $env:DEVECO_SDK_HOME = "$h\sdk"
 $env:NODE_HOME = "$h\tool\node"

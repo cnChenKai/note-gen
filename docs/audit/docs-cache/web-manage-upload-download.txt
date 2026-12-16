@@ -1,0 +1,6 @@
+# objectId=web-manage-upload-download catalog=harmonyos-guides title=管理网页文件上传与下载 version=V257 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/web-manage-upload-download
+管理网页文件上传与下载
+
+   使用Web组件上传文件
+
+ 使用Web组件的下载能力

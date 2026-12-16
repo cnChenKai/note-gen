@@ -1,4 +1,4 @@
-# 把上游前端产物 (upstream/out) 与 shim 复制进鸿蒙工程 rawfile。用法: .\tools\sync-web.ps1 [-Minimal]
+﻿# 把上游前端产物 (upstream/out) 与 shim 复制进鸿蒙工程 rawfile。用法: .\tools\sync-web.ps1 [-Minimal]
 # -Minimal: 只放诊断页，不放真前端 (用于验证 ArkWeb 能力)
 param([switch]$Minimal)
 $root = Resolve-Path "$PSScriptRoot\.."

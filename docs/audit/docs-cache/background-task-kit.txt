@@ -1,0 +1,18 @@
+# objectId=background-task-kit catalog=harmonyos-guides title=Background Tasks Kit（后台任务开发服务） version=V257 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/background-task-kit
+Background Tasks Kit（后台任务开发服务）
+
+   Background Tasks Kit简介
+
+ 短时任务(ArkTS)
+
+ 短时任务(C/C++)
+
+ 长时任务(ArkTS)
+
+ 延迟任务(ArkTS)
+
+ 代理提醒(ArkTS)
+
+ Background Tasks Kit接入规范
+
+ Background Tasks Kit术语

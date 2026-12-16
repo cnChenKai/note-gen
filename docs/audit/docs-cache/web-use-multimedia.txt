@@ -1,0 +1,10 @@
+# objectId=web-use-multimedia catalog=harmonyos-guides title=使用网页多媒体 version=V257 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/web-use-multimedia
+使用网页多媒体
+
+   在Web中打开摄像头和麦克风
+
+ 托管网页中的媒体播放
+
+ Web组件支持画中画
+
+ Web组件支持视频沉浸式全屏播放

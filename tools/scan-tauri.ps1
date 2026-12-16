@@ -1,4 +1,4 @@
-Set-Location C:\Users\yxxck\Workspaces\NoteGen-Harmony\upstream
+﻿Set-Location C:\Users\yxxck\Workspaces\NoteGen-Harmony\upstream
 $files = Get-ChildItem src -Recurse -Include *.ts,*.tsx
 $imp = @{}; $cmds = @{}; $n = 0
 foreach ($f in $files) {

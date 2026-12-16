@@ -1,0 +1,24 @@
+# objectId=ime-kit catalog=harmonyos-guides title=IME Kit（输入法开发服务） version=V258 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ime-kit
+IME Kit（输入法开发服务）
+
+   IME Kit简介
+
+ 实现一个输入法应用
+
+ 在自绘编辑框中使用输入法
+
+ 切换输入法应用
+
+ 输入法子类型开发指南
+
+ 输入法安全模式介绍
+
+ 在自绘编辑框中使用输入法开发指导 (C/C++)
+
+ 输入法应用沉浸模式
+
+ Ime工具
+
+ 不可获焦窗口中输入框与输入法交互指南
+
+ 输入法开发服务术语

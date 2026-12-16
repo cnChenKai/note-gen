@@ -1,0 +1,8 @@
+# objectId=startup-duration-events catalog=harmonyos-guides title=启动耗时事件 version=V218 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/startup-duration-events
+启动耗时事件
+
+   启动耗时事件介绍
+
+ 订阅启动耗时事件（ArkTS）
+
+ 订阅启动耗时事件（C/C++）

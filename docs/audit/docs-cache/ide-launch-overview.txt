@@ -1,0 +1,6 @@
+# objectId=ide-launch-overview catalog=harmonyos-guides title=冷启动：Launch分析 version=V122 updated=2026-10-10 11:15:48 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-launch-overview
+冷启动：Launch分析
+
+   Launch模板基本操作
+
+ 案例：应用冷启动首帧完成时延问题分析

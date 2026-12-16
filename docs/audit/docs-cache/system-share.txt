@@ -1,0 +1,10 @@
+# objectId=system-share catalog=harmonyos-guides title=系统分享 version=V259 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/system-share
+系统分享
+
+   概述
+
+ 宿主应用发起分享
+
+ 目标应用处理分享内容
+
+ 常见分享场景
