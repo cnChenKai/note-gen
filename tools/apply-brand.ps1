@@ -27,13 +27,13 @@ $app = @{ app = [ordered]@{ bundleName = $b.bundleName; vendor = $b.vendor; vers
 function S($v) { (@{ string = @([ordered]@{ name = 'app_name'; value = $v }) } | ConvertTo-Json -Depth 5) }
 
 # 原型、探针、V-19 对照工程用同一包名（同一套签名文件能签所有包）与同一应用名。
-# 探针的 app.json5 只替换 bundleName 的值，其余不动；AppScope 下的 app_name 三份资源整份写入。
+# 探针的 app.json5 只替换 bundleName / vendor 的值，其余不动；AppScope 下的 app_name 三份资源整份写入。
 $name = $b.bundleName
 foreach ($p in @("$root\harmony", "$root\probes\v03-napi", "$root\probes\arkweb", "$root\probes\v19-tauri-ohos\src-tauri\gen\ohos")) {
   if (-not (Test-Path "$p\AppScope\app.json5")) { continue }
   if ($p -ne "$root\harmony") {
     $f = "$p\AppScope\app.json5"
-    $t = [IO.File]::ReadAllText($f) -replace '("bundleName"\s*:\s*")[^"]*(")', "`${1}$name`${2}"
+    $t = [IO.File]::ReadAllText($f) -replace '("bundleName"\s*:\s*")[^"]*(")', "`${1}$name`${2}" -replace '("vendor"\s*:\s*")[^"]*(")', "`${1}$($b.vendor)`${2}"
     [IO.File]::WriteAllText($f, $t, $enc)
   }
   foreach ($d in @(@('base', $b.appNameEn), @('zh_CN', $b.appNameZh), @('en_US', $b.appNameEn))) {
