@@ -11,9 +11,9 @@
 | 包名 bundleName | `com.mubibai.jotbrew` | 已定；AppGallery Connect 建应用后不可改 |
 | 一句话（中文） | 随手丢料、AI 萃取 | 已定 |
 | 简介（中文） | 记录像随手往杯里丢灵感原料，不管顺序和排版；整理则是交给 AI 慢慢“萃取/冲煮”成干货。 | 已定 |
-| 一句话（英文） | Jot it down. Let AI brew it. | 已定（2026-12-16） |
-| 简介（英文） | Toss in ideas as they come, in any order. JotBrew lets AI brew them into clear, useful notes. | 已定（2026-12-16） |
-| vendor（app.json5 厂商描述） | `mubibai` | 已定（2026-12-16） |
+| 一句话（英文） | Jot it down. Let AI brew it. | **草稿，待用户确认** |
+| 简介（英文） | Toss in ideas as they come, in any order. JotBrew lets AI brew them into clear, useful notes. | **草稿，待用户确认** |
+| vendor（app.json5 厂商描述） | `mubibai` | **草稿，待用户确认** |
 | 版本 | 0.1.0（versionCode 1000000） | 开发中 |
 | 图标 | 占位图 | 待做 |
 

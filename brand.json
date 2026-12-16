@@ -8,5 +8,6 @@
   "sloganZh": "随手丢料、AI 萃取",
   "descriptionZh": "记录像随手往杯里丢灵感原料，不管顺序和排版；整理则是交给 AI 慢慢“萃取/冲煮”成干货。",
   "sloganEn": "Jot it down. Let AI brew it.",
-  "descriptionEn": "Toss in ideas as they come, in any order. JotBrew lets AI brew them into clear, useful notes."
+  "descriptionEn": "Toss in ideas as they come, in any order. JotBrew lets AI brew them into clear, useful notes.",
+  "draftPendingUserConfirmation": ["vendor", "sloganEn", "descriptionEn"]
 }
