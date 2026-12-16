@@ -27,3 +27,4 @@ samples/
 probes/v19-tauri-ohos/
 probes/v09-sqlite/target/
 probes/**/.cxx/
+core-v04/target/

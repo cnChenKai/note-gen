@@ -135,6 +135,43 @@
 
 ---
 
+## V-04 核心宿主侧单元测试与黄金向量 — 通过（15/15；发现 1 处 Unicode 版本差）
+
+- 工程：`core-v04/`。复现：`cd core-v04; cargo test --release -- --nocapture`（Windows 本机，Rust 1.100.1）；`cargo test --release --target aarch64-unknown-linux-ohos --no-run` 也能编出 ohos 测试可执行文件（设备上跑需 hdc shell，未做）。
+- 上游代码怎么进来的（不是重写）：
+  - `self_hosted_crypto.rs` **原文件直接编译**（`#[path]` 指向 `upstream/src-tauri/src/`）；`#[tauri::command]` 由 `core-v04/tauri-shim/`（一个什么都不做的同名过程宏）吃掉。上游改了自动跟上。
+  - `self_hosted_files.rs`、`vector_search.rs`、`backup_manager.rs`、`backup.rs` 还连着 `AppHandle`/sqlx/store 插件，整文件编不了；把**纯函数原样复制**到 `src/portable_path.rs`、`src/vector_codec.rs`、`src/backup_read.rs`，再用 `upstream_text_unchanged` 测试逐段比对上游原文（16 段），上游一改测试就红。
+- 黄金向量来自**独立实现**，不是用被测代码自己生成：
+  - `tests/gen_vectors.py`（Python）：hashlib SHA-256、PyNaCl（libsodium）XChaCha20-Poly1305、argon2-cffi Argon2id、cryptography X25519+HKDF 包裹、`uuid.uuid5`、`unicodedata` NFC、`str.lower`。
+  - `tests/gen_js.mjs`（Node 22.23.2，Unicode 17.0，ICU 78.2）：前端那一侧 JS 自己算的值。
+- 结果：
+
+| 测试 | 对照 | 结果 |
+|---|---|---|
+| sha256 | hashlib | 一致 |
+| 解密 / packed 解密 / 改 1 字节 AAD 必须失败 | libsodium | 一致 |
+| 加密往返、hash 字段长度、nonce 随机 | 自身 | 通过 |
+| Argon2id 派生 | argon2-cffi | 一致 |
+| 工作区密钥解包；自己包的能解 | cryptography | 一致 |
+| 导入对象 ID、结构化对象 ID（UUIDv5） | Python uuid5 | 一致 |
+| 路径规范化（NFC、`\`→`/`）；拒绝不可移植路径 | Python | 一致；大小写折叠 Rust vs Python 0 差异 |
+| outbox.ts:716 的 JS 折叠式 vs Rust `caseFolded` | Node | 8 条路径一致（含 NFD、ß、Σ、İ、`a//b/./C`） |
+| **全部 Unicode 标量的 `to_lowercase` vs JS `toLowerCase`** | Node | 见下 |
+| 向量 JSON（`JSON.stringify`）→ f64 小端 BLOB，3549 个值（含随机位模式、次正规数、最大值） | Node Float64Array | 逐字节一致 |
+| 余弦相似度（1536 维） | Node，同运算顺序 | **逐位一致** |
+| 读电脑版 v0.40.1 样本 `.ngbackup` 的 manifest；解压 14 个文件 | Python zipfile 解压结果 | manifest 相同；14 个文件逐字节相同 |
+| 恶意备份：`../`、`workspace/../../`、`/abs`、`C:/` 条目 | — | 全部拒绝，没写出目录外文件 |
+| 备份里的同步凭据（大小写不敏感）、BM25 缓存 | — | 全部跳过 |
+
+- **发现：Rust 与 JS 的 Unicode 版本不同时，大小写折叠会不一致。** Rust 1.100 用 Unicode 18.0，Node 22 用 17.0。Unicode 18 新增的 20 个大小写对（U+A7DD、U+A7E2、U+AB6C、U+AB6D、U+1DF40–U+1DF7E 一段），Rust 转小写、JS 不转；除此之外没有"两边都转但转得不同"的字符，Final Sigma（词尾 ς）规则两边一致。
+  - 影响：`outbox.ts:716` 用 JS 折叠路径去比 Rust 算出的 `path_casefold`。文件名里有这 20 个罕见字母（音标扩展字母）时，"被隔离冲突挡住的路径"可能对不上。电脑版也有同样问题（WebView2 的版本和编译用的 Rust 版本不同），不是鸿蒙移植引入的。
+  - 建议：移植时这一处改为调用核心的 `portable_path` 而不在 JS 里折叠（一处改动）；ArkWeb 的 Unicode 版本在 V-06 能力探针里测（把同一张表的哈希算出来与 Node 对照）。
+- 顺带确认：JS `JSON.stringify(-0)` 得 `"0"`，所以前端传来的向量里 −0 会变成 +0（余弦不受影响）；上游 `serde_json` 开了 `float_roundtrip`，JSON → f64 无损（上面 3549 个值验证）。
+- 没测：`backup_manager` 的建备份（`create_managed_backup`，要 sqlx 快照 + `AppHandle`）与恢复流程；`vector_search` 的 SQL 部分（旧 JSON 行迁移到 BLOB）。这两块等核心拆出 `AppHandle` 依赖后在 V-10/V-11 里做。
+- 依据：本项均为 Rust/JS 语言与库行为，不涉及鸿蒙平台行为；Unicode 版本来自 `char::UNICODE_VERSION` 与 `process.versions.unicode` 实测。
+
+---
+
 ## MCP 复核记录（2026-12-16）
 
 **渠道**：华为官方知识 MCP（服务器 `https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`，工具 `searchDocuments`/`getDocumentsById`）。本会话工具箱里看不到 `huawei-dev-knowledge` 工具，改用同一服务器的 HTTP 接口（公开，无需凭据）：`tools/hdk-mcp.ps1`（单查）、`tools/hdk-batch.ps1`（批量检索）、`tools/hdk-getdocs.ps1`（取整篇）。检索原始 JSON 存 `docs/audit/mcp-cache/`，整篇文档存 `docs/audit/mcp-docs/<ID>.md`（文件头写 uri 与取得时间）。

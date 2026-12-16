@@ -17,9 +17,12 @@
 - **V-11 准备**：电脑版 v0.40.1 样本已导出到 samples/desktop/（不入库），用户原设置已恢复并核对
 
 - **V-03 本机部分通过**：Rust staticlib 经 CMake 链成 libentry.so（SONAME、只依赖 libace_napi/libc++_shared/libc），release HAP 11.0 MB
+- **V-09 S1 主机侧通过**：bundled SQLite 3.46.0 功能全过；上游 DDL 在电脑版样本库上重放幂等；设备侧探测已打进 V-03 HAP
+- **V-04 通过（15/15）**：上游加解密原文件直接编译 + 纯函数原样复制（防漂移测试）；向量来自 Python/Node 独立实现；电脑版样本备份读取与解压逐字节一致；发现 Rust(Unicode 18) 与 JS(Unicode 17) 有 20 个字母大小写折叠不一致（影响 outbox.ts:716，建议改调核心）
 
 ## 在做
-- 不依赖真机的项：V-04 主机单测、V-09 S1 主机侧、V-06 能力探测页、V-19 Tauri OHOS 对照
+- V-19 Tauri OHOS 对照：tauri-cli（feat/open-harmony 分支）与 ohrs 已装进 .toolchain/cargo/bin；下一步编 demo
+- V-05~V-08 ArkWeb 探针 HAP（不依赖签名即可本机构建）
 
 ## 阻塞
 - V-03 真机：等用户按 docs/SIGNING-STEPS.md 申请发布证书与 Profile（云调试只收 release 包）
