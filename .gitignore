@@ -8,3 +8,7 @@ harmony/local.properties
 *.p7b
 *.cer
 *.csr
+.emulator/
+
+harmony/entry/src/main/resources/rawfile/
+

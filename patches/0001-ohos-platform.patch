@@ -1,0 +1,13 @@
+diff --git a/src/lib/check.ts b/src/lib/check.ts
+index 9b2ad75..32be698 100644
+--- a/src/lib/check.ts
++++ b/src/lib/check.ts
+@@ -13,7 +13,7 @@ export function isMobileDevice() {
+ 
+   try {
+     const platformName = platform();
+-    cachedResult = platformName === 'android' || platformName === 'ios';
++    cachedResult = platformName === 'android' || platformName === 'ios' || (platformName as string) === 'ohos';
+     return cachedResult;
+   } catch (error) {
+     console.error('Error detecting platform:', error);
