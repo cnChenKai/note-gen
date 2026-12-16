@@ -33,3 +33,4 @@ probes/arkweb/entry/src/main/resources/rawfile/shim/
 probes/arkweb/entry/src/main/resources/rawfile/web/*
 !probes/arkweb/entry/src/main/resources/rawfile/web/probe/
 probes/v10-crash/target/
+probes/arkweb/entry/src/main/resources/rawfile/web.zip

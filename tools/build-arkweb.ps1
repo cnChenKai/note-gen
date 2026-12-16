@@ -14,11 +14,14 @@ New-Item -ItemType Directory -Force "$raw\shim" | Out-Null
 Copy-Item "$root\harmony\shim\tauri-shim.js" "$raw\shim\tauri-shim.js" -Force
 # Remove a previous frontend copy (everything in rawfile/web except the committed probe/ folder).
 Get-ChildItem "$raw\web" -Force | Where-Object { $_.Name -ne 'probe' } | Remove-Item -Recurse -Force
+Remove-Item "$raw\web.zip" -Force -ErrorAction SilentlyContinue
 if ($WithFrontend) {
   if (-not (Test-Path "$root\upstream\out\index.html")) { throw "upstream/out missing: run pnpm build in upstream first" }
-  robocopy "$root\upstream\out" "$raw\web" /E /XF *.map /XD probe /NFL /NDL /NJH /NJS /NP | Out-Null
-  if ($LASTEXITCODE -ge 8) { throw "robocopy failed $LASTEXITCODE" }
-  $global:LASTEXITCODE = 0
+  # rawfile is stored uncompressed in the HAP (packing-tool: files outside --lib-path are not compressed), so
+  # ship one deflated zip; the app unpacks it with zlib.decompressFile (core-file-kit-faq-0003, js-apis-zlib).
+  # Entry names use "/" and never contain "../" (js-apis-zlib: such entries fail with 900003).
+  python "$PSScriptRoot\zip-dir.py" "$root\upstream\out" "$raw\web.zip" --exclude .map
+  if ($LASTEXITCODE -ne 0) { throw "zip failed" }
 }
 "rawfile files: {0}" -f (Get-ChildItem $raw -Recurse -File | Measure-Object).Count
 

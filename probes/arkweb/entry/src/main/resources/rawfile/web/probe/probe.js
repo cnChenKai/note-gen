@@ -257,6 +257,10 @@
   }
 
   // ---------------------------------------------------------------- run
+  document.getElementById('copy').addEventListener('click', function () {
+    attempt(function () { return navigator.clipboard.writeText('probe-gesture').then(function () { return 'ok'; }); })
+      .then(function (r) { report('V06 clipboard.writeText(gesture)', r); });
+  });
   report('START', { t: new Date().toISOString() });
   v06().then(v07).then(proxyBench).then(portBench).then(streamTest).then(function () {
     report('DONE', 'probe');

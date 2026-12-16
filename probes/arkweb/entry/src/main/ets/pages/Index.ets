@@ -22,6 +22,17 @@
 import { webview } from '@kit.ArkWeb';
 import { common } from '@kit.AbilityKit';
 import { util } from '@kit.ArkTS';
+// V-05 package size: rawfile is stored uncompressed in the HAP (packing-tool: files outside --lib-path are not
+// compressed), so the real frontend ships as rawfile/web.zip and is unpacked once into the sandbox.
+// 依据（API 26.0.0, huawei-dev-knowledge MCP）:
+//   「rawfile目录文件读取与访问常见问题」方案二 getRawFd → 复制到沙箱 → zlib.decompressFile
+//     https://developer.huawei.com/consumer/cn/doc/harmonyos-faqs/core-file-kit-faq-0003
+//   zlib.decompressFile：inFile/outFile 必须是沙箱路径，不能含 "../"，压缩包内条目也不能含 "../"
+//     https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-zlib
+//   fileIo openSync/readSync/writeSync/statSync/accessSync/mkdirSync/unlinkSync（签名见 SDK @ohos.file.fs.d.ts）
+//     https://developer.huawei.com/consumer/cn/doc/harmonyos-references/js-apis-file-fs
+import { fileIo as fs } from '@kit.CoreFileKit';
+import { zlib } from '@kit.BasicServicesKit';
 
 const ORIGIN: string = 'https://appassets.local';
 const EVIL: string = 'https://evil.local';
@@ -37,6 +48,12 @@ const MIME: Map<string, string> = new Map([
   ['ttf', 'font/ttf'], ['wasm', 'application/wasm'], ['webp', 'image/webp'], ['gif', 'image/gif'], ['md', 'text/markdown']
 ]);
 const CALLS: Map<string, number> = new Map<string, number>();
+
+interface RawFdInfo {
+  fd: number;
+  offset: number;
+  length: number;
+}
 
 // Registered object: methods only (the doc says properties are not supported), so state lives outside.
 class ProbeBridge {
@@ -89,6 +106,7 @@ struct Index {
   private scripts: ScriptItem[] = [];
   private ports: webview.WebMessagePort[] = [];
   private allowEvilMain: boolean = false;
+  private webRoot: string = '';
   private phase: string = 'probe';
   private served: number = 0;
   private notFound: string[] = [];
@@ -117,8 +135,77 @@ struct Index {
     try {
       return this.ctx.resourceManager.getRawFileContentSync('web/' + rel);
     } catch (e) {
+      return this.readSandbox(rel);
+    }
+  }
+
+  // Unpacked frontend under filesDir/web (rel was checked for ".." by fromRaw).
+  private readSandbox(rel: string): Uint8Array | undefined {
+    const path = this.webRoot + '/' + rel;
+    try {
+      if (this.webRoot === '' || !fs.accessSync(path) || !fs.statSync(path).isFile()) {
+        return undefined;
+      }
+      const buf = new ArrayBuffer(fs.statSync(path).size);
+      const f = fs.openSync(path, fs.OpenMode.READ_ONLY);
+      try {
+        fs.readSync(f.fd, buf);
+      } finally {
+        fs.closeSync(f);
+      }
+      return new Uint8Array(buf);
+    } catch (e) {
       return undefined;
     }
+  }
+
+  // Copy rawfile/web.zip to tempDir, unpack into filesDir/web. Returns false when the build has no frontend.
+  // shortcut: a marker with the zip length decides "already unpacked"; switch to a content hash when real
+  // releases ship frontend updates.
+  private async unpackFrontend(): Promise<boolean> {
+    const dst = this.ctx.filesDir + '/web';
+    let raw: RawFdInfo;
+    try {
+      const d = this.ctx.resourceManager.getRawFdSync('web.zip');
+      raw = { fd: d.fd, offset: d.offset, length: d.length };
+    } catch (e) {
+      return false;
+    }
+    const marker = dst + '/.unpacked-' + raw.length;
+    if (fs.accessSync(marker)) {
+      this.ctx.resourceManager.closeRawFdSync('web.zip');
+      this.webRoot = dst;
+      this.add('V05 frontend already unpacked (zip ' + raw.length + ' B)');
+      return true;
+    }
+    const t0 = Date.now();
+    const tmp = this.ctx.tempDir + '/web.zip';
+    const out = fs.openSync(tmp, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE | fs.OpenMode.TRUNC);
+    const buf = new ArrayBuffer(1024 * 1024);
+    let done = 0;
+    try {
+      while (done < raw.length) {
+        const n = fs.readSync(raw.fd, buf, { offset: raw.offset + done, length: Math.min(buf.byteLength, raw.length - done) });
+        if (n <= 0) {
+          break;
+        }
+        fs.writeSync(out.fd, buf, { offset: done, length: n });
+        done += n;
+      }
+    } finally {
+      fs.closeSync(out);
+      this.ctx.resourceManager.closeRawFdSync('web.zip');
+    }
+    const copied = Date.now() - t0;
+    if (!fs.accessSync(dst)) {
+      fs.mkdirSync(dst, true);
+    }
+    await zlib.decompressFile(tmp, dst);
+    fs.unlinkSync(tmp);
+    fs.closeSync(fs.openSync(marker, fs.OpenMode.CREATE | fs.OpenMode.READ_WRITE));
+    this.webRoot = dst;
+    this.add('V05 unpack zip ' + raw.length + ' B: copy ' + copied + ' ms, total ' + (Date.now() - t0) + ' ms');
+    return true;
   }
 
   private fromRaw(path: string): WebResourceResponse {
@@ -223,23 +310,34 @@ struct Index {
     }, ms);
   }
 
+  // Order: probe page → evil.local main frame (V-07 b) → real frontend (V-05), which stays on screen so
+  // input/IME can be tried by hand afterwards.
   private onProbeLine(m: string): void {
     if (m === 'DONE probe') {
       // Give the page's last step (main-frame navigation to an outside site) time to hit onLoadIntercept.
-      setTimeout(() => this.startFrontend(), 3000);
+      setTimeout(() => this.startEvil(), 3000);
     } else if (m.startsWith('DONE evil')) {
-      this.add('ALL DONE ' + (Date.now() - this.phaseStart) + 'ms');
+      this.startFrontend();
     }
   }
 
-  // V-05: load the real NoteGen frontend (upstream/out in rawfile/web) and count what it asks for.
+  // V-05: load the real NoteGen frontend (upstream/out, unpacked from rawfile/web.zip) and count what it asks for.
   private startFrontend(): void {
-    this.add('V05 probe-phase served=' + this.served + ' notFound=' + JSON.stringify(this.notFound) + ' external=' + this.external.length);
-    if (this.readRaw('index.html') === undefined) {
-      this.add('V05 SKIP: real frontend not packed (build without -WithFrontend)');
-      this.startEvil();
-      return;
-    }
+    this.allowEvilMain = false;
+    this.add('V05 probe+evil served=' + this.served + ' notFound=' + JSON.stringify(this.notFound) + ' external=' + this.external.length);
+    this.unpackFrontend().then((ok: boolean) => {
+      if (!ok || this.readRaw('index.html') === undefined) {
+        this.add('V05 SKIP: real frontend not packed (build without -WithFrontend)');
+        this.add('ALL DONE ' + (Date.now() - this.phaseStart) + 'ms');
+        return;
+      }
+      this.loadFrontend();
+    }).catch((e: Error) => {
+      this.add('V05 unpack FAIL ' + JSON.stringify(e));
+    });
+  }
+
+  private loadFrontend(): void {
     this.phase = 'frontend';
     this.served = 0;
     this.notFound = [];
@@ -267,7 +365,7 @@ struct Index {
       });
       this.add('V05 frontend served=' + this.served + ' notFound=' + JSON.stringify(this.notFound.slice(0, 30)) +
         ' external=' + JSON.stringify(this.external) + ' bridgeCalls=' + JSON.stringify(calls));
-      this.startEvil();
+      this.add('ALL DONE ' + (Date.now() - this.phaseStart) + 'ms');
     });
   }
 
