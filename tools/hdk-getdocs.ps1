@@ -5,7 +5,7 @@ param([Parameter(Mandatory, ValueFromRemainingArguments)][string[]]$Ids)
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $dir = Join-Path (Split-Path $PSScriptRoot) 'docs\audit\mcp-docs'
 New-Item -ItemType Directory -Force $dir | Out-Null
-$names = $Ids | ForEach-Object { if ($_ -like 'alliance/*') { $_ } else { "alliance/document/cn/$_" } }
+$names = @($Ids | ForEach-Object { if ($_ -like 'alliance/*') { $_ } else { "alliance/document/cn/$_" } })
 for ($i = 0; $i -lt $names.Count; $i += 10) {
   $chunk = $names[$i..([Math]::Min($i + 9, $names.Count - 1))]
   $txt = & "$PSScriptRoot\hdk-mcp.ps1" -Op get -Arg $chunk -Raw

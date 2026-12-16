@@ -1,0 +1,30 @@
+{
+  // 依据: 「module.json5配置文件」 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/module-configuration-file (API 26.0.0)
+  // requestPermissions: 「声明权限」 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/declare-permissions
+  //   INTERNET is declared on purpose: V-05 must show that the probe's own interceptor (not a missing permission)
+  //   is what keeps the page off the network. system_grant, so reason/usedScene are optional.
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": ["phone"],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "requestPermissions": [{ "name": "ohos.permission.INTERNET" }],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:module_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:app_name",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "skills": [{ "entities": ["entity.system.home"], "actions": ["action.system.home"] }]
+      }
+    ]
+  }
+}

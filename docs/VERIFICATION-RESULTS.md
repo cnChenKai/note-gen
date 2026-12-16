@@ -172,9 +172,44 @@
 
 ---
 
+## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — HAP 已构建、页面逻辑已在主机跑通；真机部分等签名
+
+- 工程：`probes/arkweb/`（独立探针，不动 `harmony/` 原型）。构建：`.\tools\build-arkweb.ps1 -Mode release -WithFrontend` → `BUILD SUCCESSFUL`，未签名 HAP 36,137,731 字节，`module.json` 里 `bundleName = com.cnchenkai.notehomo`。签名后同 V-03 走云调试。
+- 原生侧（`entry/src/main/ets/pages/Index.ets`，每个 API 的官方依据写在文件头）：
+  - `onInterceptRequest`：`https://appassets.local/*` 从 `rawfile/web` 返回；`https://evil.local/probe/*` 当作"另一个来源"返回同一批文件；其它 http(s) 一律回 403 并记 `V05 EXTERNAL-BLOCKED`。声明了 `INTERNET` 权限，所以"零外联"是拦截层做到的，不是没权限。
+  - `javaScriptProxy`：`call`/`echo` 放在 `methodList` 并返回 Promise（C3 的正确写法）；`permission` 对象级只放行 `https appassets.local`；另给 `denied` 方法单配 `evil.local`，按 webviewController 文档"方法级 ∩ 对象级"，它在哪里都应调不到。
+  - `onLoadIntercept`：主框架只放行本源；iframe 放行 `evil.local/probe/`；每次都记 `V07 NAV allow/BLOCK main=… gesture=…`（回答"iframe 导航是否触发"）。
+  - `MessagePort`：`onPageEnd` 时建端口对、发给页面；原生端回显 string/ArrayBuffer；`stream:10:6000` 时每 10 ms 推 1 个约 200 B 的块，共 60 s。
+  - 顺序：探针页 → 3 s 后加载真前端（`upstream/out`，V-05）→ 15 s 后读 DOM 统计和前端调用过的桥命令 → 主框架跳到 `evil.local`（V-07 b）→ `ALL DONE`。结果同时显示在屏幕下半部分和 hilog（前缀 `[PROBE]`）。
+- 页面侧（`rawfile/web/probe/probe.js`）：V-06 能力表（安全上下文、`crypto.subtle` 摘要/AES-GCM/Ed25519、`randomUUID`、localStorage 重启计数、sessionStorage、IndexedDB、WASM 同步与流式、module Worker 带 import、经典 Worker 内嵌 WASM、剪贴板、MediaRecorder 支持的格式、CSS `:has`/`color-mix`/`dvh`/`@layer`、Unicode 小写表大小）；V-07 自身/srcdoc/沙箱 srcdoc/blob/evil 跨源 iframe 各自能否看到并调用桥、主框架跳外站；V-08 代理与端口各 64 B/4 KB/1 MB/10 MB 往返 p50/p95、60 s 流式丢包/乱序/最大间隔/长任务。
+- 主机冒烟（不是设备结果）：`tools/probe-smoke.mjs` 用无头 Chrome 159 跑探针页，整条流程跑到 `DONE probe`；顺带修了 2 个页面脚本错误（桥不存在时同步抛错会中断后续测试；srcdoc 的来源要用 `self.origin`）。Chrome 下 Unicode 小写表大小 1488（与 Node 22 相同），可作设备对照。
+- **新发现：HAP 内 rawfile 不压缩。** 打包工具文档写明"`--lib-path` 指定目录外的文件不会进行压缩"（packing-tool，MCP）。实测 824 个前端文件 35,950,030 字节全部按原样存入 HAP，所以带前端的 HAP 约 36 MB，而前端压缩后只有 10.5 MB。应用市场下载时是否再压缩**未验证**。后手：前端打成一个压缩包放 rawfile，首次启动解到沙箱再由拦截层读取；或按需下载。记入上架清单待定项。
+- 未做（需真机）：全部设备结果；飞行模式能否在云设备上开（不能就以拦截层日志代替，计划里已写）。
+
+---
+
+## V-19 Tauri OHOS 分支对照 — 进行中（Windows 能构建 demo；NoteGen 后端接入在试）
+
+- 工具：`cargo install tauri-cli --git https://github.com/tauri-apps/tauri --branch feat/open-harmony --locked` 与 `cargo install ohrs` 在 Windows 上装成功（`cargo-tauri.exe` tauri-cli 2.11.4 @ e3bf6eb1，`ohrs` 1.5.0，装在 `.toolchain/cargo/bin`）。
+- demo（`richerfu/tauri-demo` @ 9f74069，`compatibleSdkVersion`/`targetSdkVersion` 改成 `"26.0.0"`，包名走 `brand.json`）：
+  - `cargo tauri ohos build --ci --target aarch64`：前端与 Rust 编译成功（5 分 57 秒）；**组装 HAP 这一步在 Windows 上失败**（tauri-cli 调 `ohpm` 不带 `.bat`，报"系统找不到指定的文件 (os error 2)"）。按 demo README 的后手直接 `ohpm install` + `hvigorw assembleHap` → `BUILD SUCCESSFUL`，未签名 HAP 7,566,300 字节（`libtauri_demo_lib.so` 6,148,560 字节）。脚本：`tools/v19-build.ps1`。
+  - 已加设备探针 `src/v19-probe.ts`：页面顶部和 console 显示 origin、`isSecureContext`、`crypto.subtle`、localStorage/IndexedDB、`invoke` 1 KB/1 MB 往返、srcdoc iframe 里能否看到 IPC 对象。等签名后上云真机。
+- 读源码得到的结论（文档依据见各条；设备行为**未验证**）：
+  1. **localStorage 很可能用不了。** 实际打进 HAP 的 `@ohos-rs/ability` 0.4.0-beta.5 的 `DefaultWebview.ets` 没有设 `domStorageAccess`；官方文档：不显式调用时默认不开启 DOM Storage（web-attributes）。NoteGen 前端有 13 个文件用 localStorage。要用就得改这个库。
+  2. **IPC 没有 URL 白名单。** wry 的 OHOS 后端用 ArkWeb NDK 注册 `ipc.postMessage`，`ohos-web-binding` 0.1.1 调的是不带 `permission` 参数的 `registerJavaScriptProxy`；官方文档：代理对象注入所有 frame（C4）。所以任何 iframe 都能发 IPC。NoteGen 插件沙箱 iframe 依赖不到桥这一点。
+  3. **自定义协议没有 SECURE 选项。** `openharmony-ability-derive` 注册 scheme 时用 `STANDARD|CORS_ENABLED|CSP_BYPASSING|FETCH_ENABLED|CODE_CACHE_ENABLED`，没有 `ARKWEB_SCHEME_OPTION_SECURE`（文档：设了才按 https 的安全规则处理，capi-arkweb-scheme-handler-h）。页面是否算安全上下文、`crypto.subtle` 能否用，要真机看；且 `CSP_BYPASSING` 让该 scheme 绕过 CSP。
+  4. **插件的原生侧调用没实现。** tauri 分支 `plugin/mobile.rs` 里 OHOS 的 `run_command` 是 `// TODO` 空函数；只能用纯 Rust 命令的插件，dialog/通知/剪贴板这类要原生侧的插件走不通标准路径。
+  5. wry OHOS 后端里 `set_bounds`、`go_back/forward`、`cookies()`、`set_cookie`、devtools 开关都是空实现；`platform_webview_version` 固定返回 `"1.0.0"`。
+- NoteGen 后端接入（`probes/v19-notegen/`，上游 `src-tauri` 副本，只把 tauri 系 crate 指到分支）：
+  - 第一次：去掉上游 lock 让 cargo 重新解析 → 选中了 crates.io 的 tauri 2.13.1，分支补丁全部"未使用"，结果在 ohos 目标上去编 gtk/webkit2gtk/dbus/wayland/pipewire/openssl（ohos 目标的 `target_os` 也是 `linux`），17 个 crate 失败。原因：分支是 tauri 2.11.5，上游锁定 `=2.11.6`，新版插件要更新的 tauri。
+  - 第二次：用上游 lock + 把 tauri 钉到 `=2.11.5`，分支补丁生效（tauri/tauri-runtime-wry/tao 都来自分支）；在跑，结果见下次更新。
+- 依据：DOM Storage 默认值 arkts-basic-components-web-attributes；scheme 选项 capi-arkweb-scheme-handler-h；JS 代理注入所有 frame arkts-basic-components-web-attributes；均经官方知识 MCP（API 26.0.0）。
+
+---
+
 ## MCP 复核记录（2026-12-16）
 
-**渠道**：华为官方知识 MCP（服务器 `https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`，工具 `searchDocuments`/`getDocumentsById`）。本会话工具箱里看不到 `huawei-dev-knowledge` 工具，改用同一服务器的 HTTP 接口（公开，无需凭据）：`tools/hdk-mcp.ps1`（单查）、`tools/hdk-batch.ps1`（批量检索）、`tools/hdk-getdocs.ps1`（取整篇）。检索原始 JSON 存 `docs/audit/mcp-cache/`，整篇文档存 `docs/audit/mcp-docs/<ID>.md`（文件头写 uri 与取得时间）。
+**渠道**：华为官方知识 MCP（服务器 `https://connect-api.cloud.huawei.com/api/developerknowledge/mcp`，工具 `searchDocuments`/`getDocumentsById`）。起初本会话工具箱里看不到 `huawei-dev-knowledge` 工具（会话重载后已能直接调用，之后的检索都直接用工具，整篇存档仍用脚本写文件），改用同一服务器的 HTTP 接口（公开，无需凭据）：`tools/hdk-mcp.ps1`（单查）、`tools/hdk-batch.ps1`（批量检索）、`tools/hdk-getdocs.ps1`（取整篇）。检索原始 JSON 存 `docs/audit/mcp-cache/`，整篇文档存 `docs/audit/mcp-docs/<ID>.md`（文件头写 uri 与取得时间）。
 
 **范围**：`docs/ARCHITECTURE.md`、`docs/VERIFICATION-PLAN.md` 中的 `[文档:…]` 引用（约 60 处、45 个文档），以及标"未验证"的鸿蒙平台结论；重点是 API 版本、ArkWeb 本地 origin、N-API/NDK、Rust→HAP 打包。
 
@@ -226,6 +261,12 @@
 |---|---|---|---|
 | C12 | 云调试"支持已签名 debug/release 包"〔原引 agc-help-clouddebug-restriction，文档站缓存〕 | 云调试 FAQ："当前不支持上传debug版本的应用包"，须用发布证书、Build Mode 选 release〔AppGallery-connect-Guides/agc-clouddebug-faq-0000001058073610〕 | 两页官方说法不一致，按更严格的 FAQ 做：申请**发布证书 + 发布 Profile**，`-p buildMode=release` 构建（`docs/SIGNING-STEPS.md`）。不需要登记设备 UDID |
 | C13 | 云调试是否有 PC/2in1"需用户登录控制台确认"（V-20） | 云调试 FAQ："目前线上提供直屏手机、折叠屏手机和平板设备" | 云调试**没有 PC/2in1**；电脑形态验证本就暂缓，V-20 只需确认机型与系统版本 |
+
+### 补充核对（V-05~V-08 探针编写时）
+
+- C5 再核：指南 web-in-page-app-function-invoking 的示例注释写"Object 级权限如果匹配，所有 Method 都授权"；参考文档 arkts-apis-webview-webviewcontroller 的 `permission` 说明更具体：只配对象级时对所有方法生效；某方法自己配了方法级列表时，最终白名单是两者**交集**。以参考文档为准，C5 不变；探针里的 `denied` 方法专门在真机上验证这一点。
+- bundleName 命名规则（app-configuration-file）：点号分隔至少三段，每段只含字母/数字/下划线，首段字母开头，每段以字母或数字结尾，7~128 字节。`tools/apply-brand.ps1` 已按此校验。
+- HAP 里 rawfile 不压缩（packing-tool：`--lib-path` 外的文件不压缩），见 V-05~V-08 一节。
 
 ### MCP 未收录、保留原引用的页
 `agc-help-clouddebug-price-*`、`agc-help-clouddebug-restriction-*`、`agc-help-clouddebug-applyequip-*`、`agc-help-cloudtest-*`（性能/稳定性/UX/兼容性标准）、`agc-help-release-app-prepare`、`50104`（审核指南）：MCP 检索只返回 AGC 的 FAQ/简介页，未返回这些页。它们仍以 `docs/audit/docs-cache/`（官方文档站接口读取）为依据，未经 MCP 二次核对。

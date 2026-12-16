@@ -28,3 +28,7 @@ probes/v19-tauri-ohos/
 probes/v09-sqlite/target/
 probes/**/.cxx/
 core-v04/target/
+probes/v19-notegen/
+probes/arkweb/entry/src/main/resources/rawfile/shim/
+probes/arkweb/entry/src/main/resources/rawfile/web/*
+!probes/arkweb/entry/src/main/resources/rawfile/web/probe/

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArkWeb probe</title>
+  <style>
+    body { font: 12px/1.4 sans-serif; margin: 6px; }
+    #out { white-space: pre-wrap; font-size: 11px; }
+    .has-test:has(span) { color: color-mix(in srgb, red 50%, blue); }
+  </style>
+</head>
+<body>
+  <p>V-05 ~ V-08 probe. Results also go to the native panel below and hilog ([PROBE]).</p>
+  <div class="has-test"><span id="has"></span></div>
+  <pre id="out"></pre>
+  <script src="probe.js"></script>
+</body>
+</html>
