@@ -28,7 +28,78 @@
 
 ### V-02 体积（仅 arm64-v8a）
 
-（构建矩阵进行中，结果见下一次提交。）
+探针 `core-v02` 的 `libcore_v02.so`，6 种配置（`core-v02/Cargo.toml` 的 `[profile.*]`，脚本 `core-v02/size-matrix.ps1`）。"strip 后"用 SDK `llvm-strip --strip-all`；"压缩后"为单文件 deflate（Optimal），近似应用市场下载增量。
+
+| 配置 | opt | LTO | cgu | panic | 原始 | strip 后 | 压缩后 |
+|---|---|---|---|---|---:|---:|---:|
+| release（cargo 默认） | 3 | 关 | 16 | unwind | 17.35 MB | 12.61 MB | 5.87 MB |
+| upstream（=上游 `[profile.release]`，strip=symbols） | s | thin | 1 | unwind | 10.14 MB | 10.14 MB | 4.73 MB |
+| min-s（strip=true） | s | fat | 1 | unwind | 10.14 MB | 10.14 MB | 4.73 MB |
+| min-z | z | fat | 1 | unwind | 9.86 MB | 9.85 MB | 4.88 MB |
+| min-s-abort | s | fat | 1 | **abort** | 9.16 MB | 9.16 MB | **4.31 MB** |
+| min-z-abort | z | fat | 1 | **abort** | 8.91 MB | 8.91 MB | 4.44 MB |
+
+读法：
+- `lto="fat"` 与 `thin` 在 `codegen-units=1` 时几乎无差（10.14 vs 10.14 MB）。
+- `opt-level="z"` 原始小 3%，但**压缩后反而大 3%**（4.88 vs 4.73 MB）。下载看压缩后，`s` 更合适。
+- `panic="abort"` 省约 1 MB（-10%）。代价：FFI 边界上 Rust panic 不能再被 `catch_unwind` 接住转成 JS 错误，会直接让应用进程崩溃（计入云测试 Cpp Crash）。**暂不启用**；V-03 探针里的 `ng_panic_test` 先在真机确认 unwind 能用，再定。
+- hvigor 打包时默认会 strip native 库（`nativeLib.debugSymbol.strip` 缺省 true [文档:ide-hmos-hvigor-cpp]），所以 HAP 里看的是"strip 后"列。
+- **HAP 增量估计（下限）**：≈ 10.1 MB（`compressNativeLibs` 缺省 false，so 不压缩存储）；**下载增量**：≈ 4.7 MB（应用市场再压缩）[文档:module-configuration-file、bpta-decrease-pakage-size]。
+
+最大的依赖（`cargo bloat --crates`，release 配置，.text 共 8.3 MiB；cargo-bloat 自称"估算"）：
+
+| crate | .text | 占比 |
+|---|---:|---:|
+| pdf_inspector | 1.6 MiB | 19.3% |
+| [Unknown]（主要是 C：SQLite、ring 汇编等） | 1.4 MiB | 16.8% |
+| lopdf | 830 KiB | 9.8% |
+| anydoc | 779 KiB | 9.2% |
+| std | 668 KiB | 7.9% |
+| rustls | 407 KiB | 4.8% |
+| regex_automata + regex_syntax | 495 KiB | 5.8% |
+| sqlx_sqlite | 262 KiB | 3.1% |
+| reqwest | 187 KiB | 2.2% |
+| tokio | 150 KiB | 1.8% |
+| ring | 149 KiB | 1.8% |
+| calamine | 122 KiB | 1.4% |
+
+**文档导入（anydoc + pdf_inspector + lopdf + calamine）约占 .text 的 40%**。首版范围里 Notion/docx/pdf 导入是"可延后"（ARCHITECTURE §11），建议核心把 `anydoc` 放在 `doc-import` feature 后面，首版不编入，可省约 3.3 MiB .text。
+
+对比：上游前端构建产物 `upstream/out`（Next 静态导出）**35.93 MB 原始，816 个文件，zip 压缩后 10.53 MB**。Rust 核心（下限）约为前端的 28%（原始）/ 45%（压缩后）。
+
+复现：`pwsh -File core-v02\size-matrix.ps1`（6 个配置约 26 分钟）；`cargo bloat` 需要把 `[lib] crate-type` 临时改成只有 `cdylib`（cargo-bloat 0.12.1 不接受多 crate-type），命令 `cargo bloat --target aarch64-unknown-linux-ohos --release --lib --crates -n 20`。
+
+---
+
+## V-11 准备：电脑版样本（2026-12-16，代用户经 Computer Use 导出）
+
+- 电脑版：**NoteGen v0.40.1**（设置 → 关于；备份 `manifest.json` 的 `appVersion` 也是 0.40.1）。注意上游克隆是 0.41.0，两者有版本差。
+- 样本位置（只在本机，`samples/` 已被 git 忽略，不提交）：
+  - `samples/desktop/NoteGen备份/NoteGen-backup-1797399942482.ngbackup`（281,369 字节，"含工作区"）
+  - `samples/desktop/NoteGen测试/`（测试工作区原件）
+  - `samples/desktop/original-settings.md`（改动前从界面读到的原设置）
+- 备份内容：`manifest.json`（`format: notegen-backup`、`version: 1`、`workspaceIncluded: true`、`workspaceWasCustom: true`）、`plugin-user-data.json`、`app-data/note.db`（507,904 字节）、`app-data/store.json`（127 个键，3.7 MB，其中 `githubReleasesCache` 占 2.9 MB）、`workspace/` 10 个文件。**不含 bm25.db**。
+- 工作区文件（`tools/v11-inspect.py` 摘要，`.toolchain/v11-summary.json`）：
+
+| 文件 | 谁生成 | 要点 |
+|---|---|---|
+| `Untitled.md` | NoteGen（新建笔记 + 输入；源码模式写表格/公式/图片链接） | 238 字节，含 `✈️`（U+2708 U+FE0F 保留） |
+| `Untitled (1).md` | NoteGen（第二次新建，0 字节） | 重名时的命名规则样本 |
+| `旅行✈️.md` | 脚本 | 文件名含 emoji（FE0F 保留） |
+| `A/Readme.md`、`B/README.md` | 脚本 | 仅大小写不同（不同目录） |
+| `café-nfc.md`、`café-nfd.md` | 脚本 | 同名不同 Unicode 规范化（NFC / NFD），NoteGen 文件树两个都显示 |
+| `bom-crlf.md` | 脚本 | UTF-8 BOM + CRLF |
+| `子目录/嵌套/深层笔记.md` | 脚本 | 中文多级目录 + 相对链接 |
+| `assets/test-image.png` | 脚本 | 被 `Untitled.md` 引用的图片 |
+
+- note.db：45 张表、66 个索引、32 个触发器；`user_version = 0`（**无 schema 版本号**，与审计一致）；备份里的副本 `journal_mode = delete`。非空表：`marks` 1、`tags` 1（用户原有的那 1 条记录和标签）、`activity_events` 2、`wiki_meta` 12 等。与上游 0.41.0 源码抽出的 `docs/audit/schema.sql` 比：共同 44 张；源码多 8 张（`bodies/chunks/postings/sources` 属 bm25.db，`chat_schedules`、`wiki_pending_uploads`、`wiki_sync_identity`、`workspaces` 为 0.41 新增）。→ 互通测试要覆盖"旧版库 → 新版建库代码重放"的迁移。
+- **没做的步骤**（会写进用户真实数据库，按边界跳过）：新建记录、标签、画布、AI 对话。所以本样本的 note.db 只有用户原有的 1 条记录；记录/标签/画布/对话的黄金样本需另行在独立环境生成（例如 V-11 后续用一个干净的 NoteGen 数据目录）。
+- **副作用与恢复**（全部已核对界面）：
+  - 工作区：改到测试目录 → 已"重置为默认路径"，并从"历史路径"删掉测试目录；界面显示"本地工作区: 默认工作区"，下拉里只剩"选择工作区目录"（与改动前一致）。
+  - 备份目录：设到 `NoteGen备份` → 已"清除"，界面回到"尚未选择备份目录 / 还没有成功备份 / 自动备份 关闭 / 保留 10 份"（与改动前一致）。
+  - **一次误操作**：第一次在文件夹对话框里按回车，误把 `C:\Users\yxxck\Documents` 选成了工作区（约 1 分钟）。随即重置为默认并删掉这条历史。检查 Documents 根目录修改时间仍为 12-03，15 分钟内没有 NoteGen 新建的文件。
+  - 留下的小痕迹：首页"活跃度"里 12-16 多了 1 次写作活动（`activity_events` +1）；AI 对话面板的"关联文件"显示 `Untitled (1).md`（只是界面状态）。用户原有记录、标签、同步（本地存储）、AI 模型、账号都没动。
+- 安全：`store.json` 与 `.ngbackup` 可能含明文 token/apiKey（上游设计，见 ARCHITECTURE §4.5-6）。样本不入库；V-11 用完建议删除 `samples/desktop/`。
 
 ---
 

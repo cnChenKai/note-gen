@@ -13,16 +13,17 @@
 - AGENTS.md、.kiro/steering/harmony-docs-first.md：核验渠道改为首选 huawei-dev-knowledge MCP
 - VERIFICATION-PLAN：平板、电脑形态、实体键盘/手写笔相关项标「暂缓」（用户答复：暂无实体平板，先手机）
 
+- **V-02 体积**：探针 so strip 后 10.1 MB（下载约 4.7 MB）；文档导入类 crate 占 .text 约 40%，建议放进 feature；opt=s 优于 z；panic=abort 暂不用
+- **V-11 准备**：电脑版 v0.40.1 样本已导出到 samples/desktop/（不入库），用户原设置已恢复并核对
+
 ## 在做
-- V-02 体积矩阵（release / upstream / min-s / min-z / panic=abort），cargo-bloat 最大依赖
-- 下一步 V-03：Rust staticlib → CMake libentry.so → HAP（本机构建部分）
+- V-03：Rust staticlib → CMake libentry.so → HAP（本机构建部分；真机要签名与云调试）
 
 ## 阻塞
 - 无
 
 ## 需要用户（到那一步再叫）
 - V-03 真机：AppGallery Connect 应用与调试签名、登录云调试
-- V-11：桌面版导出黄金样本（操作步骤另发）
 
 ## 已知问题
 - 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise

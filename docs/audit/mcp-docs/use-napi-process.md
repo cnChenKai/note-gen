@@ -1,4 +1,4 @@
-<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/use-napi-process; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/use-napi-process; fetched: 2026-12-16T13:09:20.5067189+08:00 -->
+<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/use-napi-process; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/use-napi-process; fetched: 2026-12-16T13:20:45.3464853+08:00 -->
 # 使用Node-API实现跨语言交互开发流程
 
 # 使用Node-API实现跨语言交互开发流程
