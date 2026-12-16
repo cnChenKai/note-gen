@@ -3,16 +3,21 @@
 更新：2026-12-16
 
 ## 已完成
-- 克隆上游到 `upstream/`（不入库）
-- `docs/PLAN.md`：技术栈、许可证、路线选择、Rust 能力替代表
-- `harmony/`：空 Stage 工程，`tools/build-hap.ps1` 构建成功，产出未签名 .hap
+- 上游克隆 + fork 到 cnChenKai/note-gen，分支 `harmony/port`（已推 fork，上游 push 已禁用）
+- 版本核实：HarmonyOS 7.0 = API 26.0.0；工程 `compatibleSdkVersion`/`targetSdkVersion` = `"26.0.0"`，构建通过（依据见 docs/PLAN.md §4）
+- AGENTS.md 与 .kiro/steering/harmony-docs-first.md（文档优先硬约束）
+- brand.json + tools/apply-brand.ps1（占位名/包名集中配置）
+- PLAN.md 第 2 版：路线对比按官方文档补强
+- 原型（路线未定，不再扩展）：ArkWeb 壳、Tauri shim、fs/store 桥；上游前端 pnpm build 通过
 
 ## 在做
-- M1：构建上游前端并装入 ArkWeb 壳
+- 等用户确认路线（见 PLAN §7）
 
 ## 阻塞
 - 无
 
 ## 需要用户
-- 确认目标最低系统版本、GPL 公开与名称授权（见 PLAN §10）
-- 模拟器系统镜像尚未获得
+- 讨论并确定路线；官方知识 MCP 装好后我会改用它核验
+
+## 复现上游前端构建（pnpm 11）
+在 upstream/ 建 pnpm-workspace.yaml（不入库）：allowBuilds 里 esbuild、sharp 为 true，overrides 里 '@lezer/common': 1.5.2；然后 pnpm install --frozen-lockfile、pnpm build（走代理 127.0.0.1:10808 仅限进程环境变量）。

@@ -1,118 +1,138 @@
 # NoteGen → HarmonyOS 客户端移植计划
 
-日期：2026-12-16　状态：调研完成，空 Stage 工程已构建出 .hap
+更新：2026-12-16（第 2 版：版本已按官方文档核实，路线对比已补强，路线**尚未锁定**）
 
-## 1. 结论（先看这里）
+## 1. 结论
 
 | 项 | 结论 |
 |---|---|
-| 技术路线 | **(b) ArkWeb 内嵌上游 Web 前端 + ArkTS 原生壳 + 桥接层**，后续按需把热点能力换成原生 |
-| 许可证 | 上游 **GPL-3.0**。可以移植、可以上架，但本移植版必须同样以 GPL-3.0 开源并附源码获取方式。上架条款是否冲突要用户确认（见 §3） |
-| 工具链 | 命令行工具能构建空 Stage 工程，产出 .hap（未签名，15 KB）。已实测 |
-| 模拟器 | 模拟器程序在，但**没有系统镜像**，需下载（见 §6） |
-| 版本 | 本机 SDK 是 HarmonyOS 26.0.1（API 26）。"HarmonyOS 7"在本机 SDK 里对应的版本号体系是 26.x（见 §4） |
+| 系统/SDK 基线 | HarmonyOS 7.0 = API 版本 **26.0.0**（Release，2026/08/29）。`compatibleSdkVersion`、`targetSdkVersion` 写 `"26.0.0"`（字符串）。用户的怀疑成立，我上一版把 26.0.1 当 HarmonyOS 7 是不准确的。 |
+| 本机工具 | Command Line Tools 自带 SDK 26.0.1（官方称其为 26.0.0 的增量版，仅供尝鲜）。用它编译、`compatibleSdkVersion` 设为 26.0.0，已实测能构建出 .hap。 |
+| ArkWeb 内核 | HarmonyOS 7.0 默认 Chromium **M144**（可选 M132）。Next 15 / Tailwind 4 / Tiptap 3 要求的浏览器能力（Chrome ≥111）不是问题。 |
+| 许可证 | 上游 GPL-3.0。用户已同意移植版同样 GPL-3.0 公开。名称/图标可换，开发期用占位。 |
+| 路线 | 推荐 **(b′) ArkWeb 承载编辑与 AI 界面 + 原生壳，并逐步把列表/设置/系统能力原生化**。**未锁定，等用户讨论**（见 §6、§7）。 |
 
-## 2. 上游技术栈（以仓库为准，克隆于 `upstream/`，提交 5247db2，应用版本 0.41.0）
+## 2. 上游技术栈（仓库为准，`upstream/` 克隆，提交 5247db2，应用版本 0.41.0）
 
-- 外壳：**Tauri 2**（Rust 后端），前端 **Next.js 15（`output: "export"` 静态导出）+ React 19 + Tailwind 4 + shadcn/Radix**。
-- 编辑器：Tiptap 3（富文本）+ CodeMirror 6（源码）+ Yjs；Markdown 为核心格式。
-- 图表/展示：mermaid、KaTeX、@xyflow、cytoscape、recharts。
-- AI：openai SDK + 自带 Rust 的流式调用（`ai_chat_completion_stream` 等）；MCP、Skills、插件系统（QuickJS 沙箱）。
-- 本地存储：文件系统（Markdown 文件在 `$APPDATA/article`）+ SQLite（sqlx / plugin-sql）+ plugin-store（键值）。
-- 同步：WebDAV、S3 类、Git 类、自托管（含 XChaCha20/X25519/Argon2 端到端加密，Rust 实现）、云盘文件夹同步。
-- 已有移动端：Tauri 已支持 iOS/Android，前端有独立移动界面 `src/app/mobile/`（canvas、chat、record、setting、writing）。这是最大利好：手机 UI 已存在。
-- 规模：前端 1239 个 ts/tsx 文件；其中 373 个用到 Tauri API。
+- 外壳 Tauri 2（Rust）；前端 Next.js 15 静态导出（`output: "export"`）+ React 19 + Tailwind 4 + shadcn/Radix。
+- 编辑器 Tiptap 3 + CodeMirror 6 + Yjs；Markdown 为核心格式。图表 mermaid / KaTeX / xyflow / cytoscape / recharts。
+- AI：openai SDK + Rust 流式调用；MCP、Skills、插件系统（QuickJS 沙箱）。
+- 存储：文件系统（`$APPDATA/article`）+ SQLite（sqlx/plugin-sql）+ plugin-store 键值。
+- 同步：WebDAV、S3 类、Git 类、自托管（XChaCha20/X25519/Argon2 端到端加密）、云盘文件夹。
+- 已有移动端：Tauri 支持 iOS/Android，前端有移动界面 `src/app/mobile/`（canvas、chat、record、setting、writing）。
+- 功能：记录（文字/图片/截图/录音/链接/文件）→ AI 整理为 Markdown；编辑；文件树/标签/搜索（模糊、BM25、向量）；AI 对话/写作；知识库 RAG；画布；OCR；多语言；同步/备份；插件/MCP/Skills；网页剪藏。桌面专属：托盘、全局快捷键、截图、悬浮窗、更新器、终端。
 
-### 功能清单（来自仓库目录与 README）
-记录（文字/图片/截图/录音/链接/文件）→ AI 整理成 Markdown 笔记；Markdown 编辑（Tiptap/源码）；文件树/标签/搜索（模糊、BM25、向量）；AI 对话与写作；知识库/RAG；画布；OCR；多语言（next-intl）；同步与备份；插件/MCP/Skills；网页剪藏；桌面专属：托盘、全局快捷键、截图、悬浮记录窗、自动更新、终端。
+### 规模计量（用于估原生重写工作量，来自 `tools/` 之外的一次统计）
+| 部分 | 行数 |
+|---|---|
+| 前端 TS/TSX 合计 | 约 280,000 |
+| 其中 `src/app/core`（桌面界面） | 约 108,600 |
+| 其中 `src/app/mobile`（手机界面） | 约 10,200 |
+| 同步 `src/lib/sync` + `self-hosted-sync` | 约 42,000 |
+| Agent/AI/RAG/Wiki/Skills/MCP/插件 | 约 45,000 |
+| Rust 后端（不含 vendor） | 约 28,500，154 个自定义命令，22 类 Tauri 插件 |
+| 用到 Tauri API 的前端文件 | 373 / 1239 |
 
 ## 3. 许可证与上架义务
+- 上游 LICENSE：GPL v3，版权 "2025 codexu"。上游 README/LICENSE 未见商标条款；名称与图标归上游，**故移植版换名换图标**（用户已同意），在"关于"页注明基于 NoteGen 并给出上游与本仓库链接。
+- 义务：整个衍生作品（含 ArkTS 壳、桥接层）GPL-3.0 发布、保留版权与许可证文本、标明修改、提供对应源码、不加额外限制。
+- 风险：华为应用市场的分发协议与 GPL 是否冲突，我登录前核实不了，上架前列入 PUBLISH.md 让用户确认。
+- README 中赞助商图片/链接不随应用分发。
 
-- `LICENSE`：GNU GPL v3，版权 "2025 codexu"。README 写明 "released under GPL v3.0"。
-- 在上游 README 与 LICENSE 中**未发现商标条款**。但"NoteGen"名称、图标、官网 notegen.top 归上游作者。上架用同名同图标，建议先征得作者同意；否则改名并换图标（我会在 PUBLISH.md 里标为待办）。
-- 义务：①整个衍生作品（含 ArkTS 壳、桥接层）按 GPL-3.0 发布；②保留版权声明与许可证文本；③标明修改；④向用户提供对应源码（公开仓库 + 应用内"关于"页链接）；⑤不得附加更严格的限制。
-- **风险（需用户知情）**：华为应用市场的分发协议/开发者协议有无"附加限制"与 GPL 冲突，我无法在登录前核实。同类先例是 GPL 软件上 Apple App Store 的争议。缓解：公开源码 + 作者书面授权（作者可对自己的代码另行授权）。上游官网有 "business" 商业合作页，可作联系入口。
-- 第三方依赖：多为 MIT/Apache；移植时用脚本导出依赖许可证清单（待办）。
-- README 中的赞助商图片/链接不随应用分发。
+## 4. 版本核实（官方文档依据）
 
-## 4. HarmonyOS 版本与工程模型（本机实测）
+| 事实 | 依据 |
+|---|---|
+| 26.0.0 Release 配套：API 26.0.0，SDK "HarmonyOS SDK 26.0.0 Release"（基于 OpenHarmony SDK 26.0.0.105），DevEco Studio 26.0.0.821/851/865；该版本把 ArkWeb 的 Chromium 从 132 升到 144 | [26.0.0 版本概览](https://developer.huawei.com/consumer/cn/doc/doccenter-release-notes/overview-2600)（更新 2026-11-23） |
+| 26.0.1 是 26.0.0 的增量版本，"仅供对新增特性有需求的开发者尝鲜"；SDK 26.0.1.130，DevEco 26.0.1.450 | [26.0.1 版本概览](https://developer.huawei.com/consumer/cn/doc/doccenter-release-notes/overview-2601)（更新 2026-12-08） |
+| 自 API 26.0.0 起版本号采用 SemVer X.Y.Z；此前为 X.Y.Z(N) | [版本号格式调整说明](https://developer.huawei.com/consumer/cn/doc/doccenter-release-notes/version-number-26) |
+| `compatibleSdkVersion`/`targetSdkVersion` 自 API 26.0.0 起 HarmonyOS 与 OpenHarmony 统一，字符串，如 `"26.0.0"`；之前 HarmonyOS 写法如 `"6.1.1(24)"` | [app 级 build-profile.json5](https://developer.huawei.com/consumer/cn/doc/doccenter-deveco-studio/ide-hvigor-build-profile-app) |
+| HarmonyOS 7.0 → Chromium M144（默认，推荐）/ M132（可选）；6.0 → M132；4.1–5.1 → M114 | [ArkWeb简介](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-component-overview)（更新 2026-11-13） |
+| 本机模拟器镜像列表写作 "HarmonyOS 7.0.0(26.0.1)" | `Emulator -imageList` 输出（工具自带，仅作旁证） |
 
-- Command Line Tools 26.0.1.450；hvigor 6.26.22；ohpm 26.0.1.220；codelinter 6.0.240；SDK `HarmonyOS 26.0.1`，**apiVersion 26**。自带 Node 22 与 JRE，不需另装。
-- 版本说明：华为在新一代把版本号改为与 API 对齐（26.x）。用户说的 "HarmonyOS 7" 我按"本机 SDK 能构建的最新版"理解；`compatibleSdkVersion` 先设 `6.0.0(20)`，以便覆盖 6.x 设备，后续按目标机型再调。**待用户确认目标最低系统版本**。
-- 应用模型：**Stage 模型**（UIAbility + ArkTS）。设备类型 `phone`、`tablet`（后续可加 `2in1`）。
-- 构建命令（已通）：见 `tools/env.ps1`、`tools/build-hap.ps1`。环境变量只设在当前进程。
-- 本机 SDK 已含：ArkWeb（`@ohos.web.webview`：`WebSchemeHandler`、`createWebMessagePorts`、`registerJavaScriptProxy`）、关系型库 `@ohos.data.relationalStore`（SQLite）、HUKS 密钥库、HMS 文字识别 `textRecognition`、可信 HTTP（`@ohos.net.http`）。
+**推断说明**：没有找到一页明文写"HarmonyOS 7 = API 26.0.0"。链条是：ArkWeb 文档把 HarmonyOS 7.0 对应 M144；26.0.0 版本概览说 26.0.0 把 Chromium 升到 144；模拟器镜像名也是 "HarmonyOS 7.0.0(26.0.x)"。三者一致，结论可信，但最终以真机"设置 > 关于本机"显示的 API 版本为准。
 
-## 5. 路线对比
+已落实：`harmony/build-profile.json5` 写 `"26.0.0"`，`hvigorw assembleHap` 构建通过。
 
-评分 1–5，越高越好。
+## 5. 工程模型与工具链（本机实测）
+- Command Line Tools 26.0.1.450（hvigor 6.26.22、ohpm 26.0.1.220、codelinter 6.0.240），自带 Node 22 与 JRE。Stage 模型，UIAbility + ArkTS。已构建出空工程与带 Web 组件的原型 .hap（未签名，约 94 KB，不含前端）。
+- 构建：`tools/env.ps1` + `tools/build-hap.ps1`（环境变量只在进程内）。
+- 上游前端已在本机构建通过（`pnpm build` → `upstream/out`，816 个文件，约 36 MB）。pnpm 11 需要在 `upstream/pnpm-workspace.yaml` 里放 overrides 与 allowBuilds（该文件不入库，步骤见 STATUS）。
 
-| 维度 | (a) ArkTS 原生重写 | (b) ArkWeb + ArkTS 壳 + 桥接 | (c) Tauri/Rust 直接编到鸿蒙 |
+## 6. 路线对比（按官方文档补强）
+
+### 6.1 ArkWeb 对第三方前端的支持（文档依据）
+| 项 | 文档结论 | 依据 |
+|---|---|---|
+| 内核 | HarmonyOS 7 默认 M144，现代 CSS/JS 无障碍 | [ArkWeb简介](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-component-overview) |
+| 加载本地页面 | 放 `resources/rawfile`，用 `$rawfile()` 或 `resource://rawfile/xxx` 加载；沙箱文件用 `file://` 且需 `fileAccess(true)` | [使用Web组件加载页面](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-page-loading-with-web-components) |
+| 本地加载与 Next 导出的冲突 | Next 导出页用根路径 `/_next/...`，`resource://rawfile` 下会找不到。文档给出的解法：`onInterceptRequest` 自定义响应，或 `SchemeHandler`（可拿 POST 数据；自定义 scheme 须在 Web 初始化前注册） | [自定义页面请求响应](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-resource-interception-request-mgmt)、[拦截网络请求](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-scheme-handler) |
+| JS 调原生 | `javaScriptProxy()` / `registerJavaScriptProxy()`，对象方法列表 `methodList`；方法可返回 Promise，前端 `.then`；可用 `permission` JSON 限定哪些 URL 可调哪些方法（安全上必须配） | [前端页面调用应用侧函数](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-in-page-app-function-invoking) |
+| 原生与网页数据通道 | `createWebMessagePorts()`，支持 string 与 **ArrayBuffer**（适合文件/图片），对象需 JSON 字符串化 | [建立应用侧与前端页面数据通道](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-app-page-data-channel) |
+| 性能 | 自定义响应的 JS 可在响应头加 `ResponseDataID` 生成 CodeCache 加速；另有离线 Web 组件、预加载等 | 同上"自定义页面请求响应"、[使用离线Web组件](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-offline-mode)（未细读） |
+| 调试 | DevTools、白屏定位、Hypium 自动化 | [ArkWeb简介](https://developer.huawei.com/consumer/cn/doc/doccenter-capabilities/web-component-overview) |
+
+我现有原型里 `asyncMethodList` + 返回 Promise 的写法**文档未明确**（文档示例是 `methodList` 里的方法返回 Promise），标为 UNVERIFIED，路线定后改成文档示例的写法。`@ohos.web.webview.d.ts` 只说明异步方法列表"不能与同步列表同时为空"。
+
+### 6.2 上架审核风险（纯壳应用）
+[华为应用市场审核指南](https://developer.huawei.com/consumer/cn/doc/doccenter-submission/50104)（更新 2026-11-27）3.5 条："应用需具备实用价值，能为用户提供实质功能/服务……不得是简单打包的网站页面或套用模板、内容聚合、罗列链接……"。
+- 风险判断：NoteGen 是本地优先的笔记应用，有本地存储、同步、AI，不属于"打包网站"。但如果只是一个 WebView 加载本地页面，审核人员看不出原生价值。
+- 缓解：原生壳承担真实功能（本地文件/数据库、系统分享、相册/文件选择、通知、快捷入口、分栏/多窗口），并逐步把导航、列表、设置原生化。
+- 其它：隐私政策（§7）、权限说明、测试账号等见 PUBLISH.md。我没有找到审核指南里禁止 WebView 的条文，该判断是对 3.5 条的解读，**需要真正提审才能确认**。
+
+### 6.3 原生重写工作量计量
+- 手机界面 `src/app/mobile` 约 1 万行；但它依赖 `src/lib` 下 10+ 万行共用逻辑（同步、AI/Agent、RAG、Wiki、Skills、MCP、插件）。ArkTS 没有现成的 Tiptap/CodeMirror/mermaid/KaTeX 等价物，富文本编辑器（ArkUI `RichEditor`）要自己做 Markdown 的双向转换。
+- 粗估：只做"手机核心集"（记录、编辑、列表搜索、AI 对话、WebDAV 同步、设置）约 3–5 万行 ArkTS；做到上游同等功能需 15 万行以上。人月规模 6–12+，且每次上游更新都要手工回灌。该估算是代码行数推算，不是排期承诺。
+
+### 6.4 对比表（1–5，越高越好）
+| 维度 | (a) ArkTS 原生重写 | (b) ArkWeb 套 Web 前端 + 桥接 | (b′) 推荐：(b) + 渐进原生化 | (c) 把 Tauri/Rust 直接移植到鸿蒙 |
+|---|---|---|---|---|
+| 可上架 | 5 | 3（3.5 条风险） | 4 | 2（Tauri 无官方鸿蒙目标，需自维护运行时） |
+| 性能 | 5 | 3–4（M144，大文档要实测） | 4 | 3 |
+| 维护成本 | 1 | 4 | 3 | 1 |
+| 手机/平板适配 | 5 | 4（上游已有移动界面，平板靠断点） | 4–5 | 3 |
+| 跟上游同步 | 1 | 5（补丁很小） | 4 | 4 |
+| 首个可用版本 | 数月 | 数周 | 数周 + 持续迭代 | 不确定 |
+
+### 6.5 Tauri/Rust 能力在鸿蒙上的替代（与路线无关，(a)(b) 都要）
+| 能力 | 上游实现 | 鸿蒙替代（API 依据待逐项核验，见 AGENTS.md） | 优先级 |
 |---|---|---|---|
-| 可上架 | 5 | 4（WebView 套壳需有实质原生能力，审核可接受；离线内置前端资源） | 2（Tauri 无官方鸿蒙目标，社区方案未验证） |
-| 性能 | 5 | 3–4（编辑器大文档需测） | 3 |
-| 维护成本 | 1（1200 个文件、Tiptap/CodeMirror/mermaid 全要重写） | **4** | 2（要自己维护 Tauri 运行时移植） |
-| 手机/平板适配 | 5 | 4（上游已有移动 UI；平板分栏用 CSS 断点 + 原生窗口事件注入） | 3 |
-| 跟上游同步 | 1 | **5**（补丁小，可 rebase） | 4 |
-| 工期 | 数月 | **数周** | 不确定 |
+| 文件读写、路径 | plugin-fs / path | `@ohos.file.fs`（`fileIo`）+ 应用沙箱目录 | 高 |
+| 键值设置 | plugin-store | 沙箱 JSON（保持格式兼容）或 `preferences` | 高 |
+| SQLite | sqlx / plugin-sql | `@ohos.data.relationalStore` | 高 |
+| HTTP/AI 流式 | reqwest、plugin-http | `@ohos.net.http`（流式）或网页内 `fetch` | 高 |
+| 搜索 | fuzzy/BM25/向量（Rust） | TS 重写，向量先暴力余弦 | 中 |
+| 加密（`self_hosted_*`） | chacha20poly1305/x25519/argon2 | WebCrypto + 纯 JS，或 Rust→`.so`（NAPI）；须与上游格式字节兼容 | 中 |
+| 安全存储 | keyring / android secure value | HUKS | 中 |
+| 同步 | reqwest_dav、云盘文件夹 | TS WebDAV；文件夹用文件选择器授权 | 中 |
+| OCR | ios_ocr / android_ocr | HMS 文字识别 | 低 |
+| 文档解析/导入 | anydoc、Notion 导入 | JS 库或 NAPI | 低 |
+| 对话框/分享/剪贴板/通知 | 对应插件 | `picker`、`share`、`pasteboard`、`notificationManager` | 中 |
+| MCP stdio、终端、技能脚本 | 子进程 | 鸿蒙无子进程，不做；保留 HTTP 型 MCP | 不做 |
+| 托盘、全局快捷键、截图、悬浮记录窗、更新器 | 桌面专属 | 不做 | 不做 |
 
-**选定 (b)**。理由：编辑器、渲染、AI 对话 UI 体量巨大，重写不现实；上游已有手机界面；Web 层可跟上游同步。原生部分只做：壳、文件/数据库/安全存储/网络桥、窗口与分屏、系统能力（分享、剪贴板、OCR、通知）。
-后续混合：编辑体验若不达标，仅把"笔记列表/文件树/设置"换成 ArkUI 原生，编辑器仍留在 ArkWeb。
+## 7. 推荐与待用户讨论的点
+推荐 **(b′)**：先用 (b) 在数周内得到可用版本并验证真机表现，同时把"原生壳 + 真实系统能力"作为上架卖点，按审核反馈和性能数据决定是否继续把列表/设置/记录页原生化。理由：重写 28 万行 TS 不现实；(b) 的补丁小，能跟上游；3.5 条风险可用原生能力缓解。
 
-### 桥接设计
-Tauri 前端通过 `window.__TAURI_INTERNALS__.invoke(cmd, args)` 与插件 IPC 调后端。做法：
-1. 在页面加载前注入 `tauri-shim.js`，实现 `invoke`、`transformCallback`、事件 `listen/emit`，以及 `plugin:fs|*`、`plugin:store|*`、`plugin:sql|*`、`plugin:http|*`、`plugin:dialog|*`、`plugin:os|*`、`plugin:opener|*`、`plugin:clipboard-manager|*` 等。
-2. 通道：ArkWeb `WebMessagePort`（双向、可传二进制）；大文件走 `WebSchemeHandler` 自定义协议（替代 Tauri 的 asset 协议，`protocol-asset` 用于图片显示）。
-3. ArkTS 侧按命令名分发到各 Service。不改上游 1200 个文件，只加 shim 和少量补丁（平台判断 `isOhos`）。
-4. 前端静态资源打进 `rawfile/`，用自定义 `https://appassets.local/` 一类的 scheme 加载，避免 file:// 限制。
+需要用户讨论：
+1. 是否接受 (b′)；还是要为上架确定性直接走更多原生（工期显著增加）。
+2. 平板：用上游桌面三栏界面（`core`，功能全但触控未优化）还是手机界面放大。
+3. 先上架"精简版"（记录/编辑/AI/WebDAV）还是对齐全部功能。
 
-## 6. Rust 后端能力在鸿蒙上的替代
-
-上游共 154 个 `invoke` 命令、22 类 Tauri 插件。按优先级：
-
-| 能力 | 上游实现 | 鸿蒙替代 | 阶段 |
-|---|---|---|---|
-| 文件读写、路径 | plugin-fs / path（135+58 处用到） | `@ohos.file.fs` + 应用沙箱目录；shim 实现 | M1 |
-| 键值设置 | plugin-store（187 处） | 沙箱内 JSON 文件（保持格式兼容）或 `preferences` | M1 |
-| SQLite | sqlx / plugin-sql | `relationalStore`；SQL 方言兼容需逐条验证 | M1 |
-| HTTP/AI 流式 | reqwest + `ai_*` 命令、plugin-http | `@ohos.net.http`（流式用 `requestInStream`）或 WebView 内直接 `fetch`（需跨域放行） | M2 |
-| 模糊/BM25/向量检索 | Rust（fuzzy-matcher、bm25_index、vector_search） | TS 重写（数据量不大）；向量先暴力余弦 | M2 |
-| 端到端加密、哈希（`self_hosted_*`） | chacha20poly1305/x25519/argon2 | WebCrypto + 纯 JS（`@noble/*`）；或后期 Rust→`.so`（NAPI）。**注意与上游格式字节兼容** | M3 |
-| 安全存储 | keyring / android secure value | HUKS + 加密偏好 | M3 |
-| WebDAV/云盘文件夹同步 | reqwest_dav、cloud_folder_sync | TS 版 WebDAV（net.http）；文件夹用文件选择器授权 | M3 |
-| 文档解析（anydoc）、Notion 导入、zip | Rust | JS 库（zip.js/mammoth 等）或 NAPI；优先级低 | M4 |
-| OCR | ios_ocr/android_ocr | HMS `textRecognition` | M4 |
-| 对话框/分享/剪贴板/通知 | 对应插件 | `picker`、`share`、`pasteboard`、`notificationManager` | M2 |
-| 窗口/状态栏 | `set_mobile_system_bars` | `window` API（沉浸式、避让区） | M1 |
-| MCP stdio、终端、技能脚本运行 | 子进程 | **鸿蒙不支持起子进程，砍掉**；仅保留 HTTP 型 MCP | 不做 |
-| 托盘、全局快捷键、截图、悬浮记录窗、更新器、自启 | 桌面专属 | 不做；更新走应用市场 | 不做 |
-
-## 7. 手机/平板适配要点
-
-- 断点：用窗口宽度 `<600vp` 手机、`600–840` 中、`≥840` 平板分栏。原生壳监听 `windowSizeChange` 把宽度发给 Web，前端切换到上游的移动/桌面布局；平板用上游桌面三栏的精简版（待验证）。
-- 分屏/悬浮窗：`module.json5` 设 `resizeable`；`orientation: auto_rotation_unspecified`；窗口大小变化不重建 Web 页。
-- 输入：外接键盘快捷键（hotkeys-js 已用）、手写笔（`perfect-freehand` 画布）、软键盘避让（`avoidArea` → CSS 变量）。
-- 深色模式：监听系统颜色模式，同步 `next-themes`。
-
-## 8. 里程碑
-
-- **M0（完成）**：调研、PLAN、空 Stage 工程出 .hap。
-- **M1**：构建上游前端（pnpm build → `out/`）打进 rawfile；ArkWeb 壳 + shim（fs/store/sql/path/os）跑通首页与本地笔记创建；codelinter 过。
-- **M2**：HTTP/AI 流式对话、搜索、对话框/分享/剪贴板、手机/平板布局。
-- **M3**：加密与同步（WebDAV、自托管）、安全存储。
-- **M4**：OCR、导入、打磨、性能；上架材料（PUBLISH.md）。
+## 8. 里程碑（路线未定前只做与路线无关的部分）
+- M0 完成：调研、版本核实、空工程构建、fork、约束文件。
+- M1（等路线）：前端载入 ArkWeb、桥接 fs/store/sql/path/os；真机/云真机验证内核能力与首屏。
+- M2：AI 流式、搜索、系统能力、手机/平板布局。
+- M3：加密与同步。
+- M4：OCR/导入/打磨、上架材料。
 
 ## 9. 风险
+1. ArkWeb 实际表现（首屏、大文档、软键盘）需真机验证；云真机登录由用户操作。
+2. 审核 3.5 条（§6.2）。
+3. GPL 与应用市场条款。
+4. 上游迭代快，桥接层要对账新增命令（未实现命令统一报错并记录）。
+5. 现有原型代码有若干 UNVERIFIED 平台行为（asyncMethodList、文件 API 细节、ArkTS 严格语法已由编译器验证但语义未验证），路线定后逐项补文档依据。
 
-1. ArkWeb 的 Chromium 版本是否满足 Next 15 / Tiptap 3 构建目标（需真机或模拟器验证）。
-2. 本机无模拟器镜像，也未验证虚拟化。不能运行就只能靠云真机。
-3. `pnpm install` 需要走代理下载依赖，体积较大（上游 1200+ 文件，node_modules 预计数百 MB，低于 2 GB）。
-4. GPL 与应用市场条款（见 §3）。
-5. 上游迭代很快（版本 0.41.0），shim 要覆盖新增命令；用"未实现命令统一报错并记录"的方式控制。
-
-## 10. 需要用户的事
-
-1. 确认目标最低系统版本与"HarmonyOS 7"对应的设备（SDK 为 API 26）。
-2. 同意移植版按 GPL-3.0 公开，并决定是否联系上游作者取得"NoteGen"名称/图标授权，或改名。
-3. 模拟器：需下载系统镜像（预计数 GB，若超过 2 GB 我会先报告再下）。
-4. 后续上架需用户的华为开发者账号（见 PUBLISH.md，M4 写）。
+## 10. 需要用户
+- 路线讨论（§7）。
+- 之后：云真机登录（到那一步再叫）；上架账号相关见 PUBLISH.md。
