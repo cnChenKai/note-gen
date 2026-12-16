@@ -1,0 +1,10 @@
+upstream/
+harmony/**/build/
+harmony/.hvigor/
+harmony/oh_modules/
+harmony/**/oh_modules/
+harmony/local.properties
+*.p12
+*.p7b
+*.cer
+*.csr
