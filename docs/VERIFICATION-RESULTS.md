@@ -188,7 +188,7 @@
 
 ---
 
-## V-19 Tauri OHOS 分支对照 — 进行中（Windows 能构建 demo；NoteGen 后端接入在试）
+## V-19 Tauri OHOS 分支对照 — 构建部分完成：demo 能编；NoteGen 后端接不上分支；真机部分等签名
 
 - 工具：`cargo install tauri-cli --git https://github.com/tauri-apps/tauri --branch feat/open-harmony --locked` 与 `cargo install ohrs` 在 Windows 上装成功（`cargo-tauri.exe` tauri-cli 2.11.4 @ e3bf6eb1，`ohrs` 1.5.0，装在 `.toolchain/cargo/bin`）。
 - demo（`richerfu/tauri-demo` @ 9f74069，`compatibleSdkVersion`/`targetSdkVersion` 改成 `"26.0.0"`，包名走 `brand.json`）：
@@ -202,7 +202,11 @@
   5. wry OHOS 后端里 `set_bounds`、`go_back/forward`、`cookies()`、`set_cookie`、devtools 开关都是空实现；`platform_webview_version` 固定返回 `"1.0.0"`。
 - NoteGen 后端接入（`probes/v19-notegen/`，上游 `src-tauri` 副本，只把 tauri 系 crate 指到分支）：
   - 第一次：去掉上游 lock 让 cargo 重新解析 → 选中了 crates.io 的 tauri 2.13.1，分支补丁全部"未使用"，结果在 ohos 目标上去编 gtk/webkit2gtk/dbus/wayland/pipewire/openssl（ohos 目标的 `target_os` 也是 `linux`），17 个 crate 失败。原因：分支是 tauri 2.11.5，上游锁定 `=2.11.6`，新版插件要更新的 tauri。
-  - 第二次：用上游 lock + 把 tauri 钉到 `=2.11.5`，分支补丁生效（tauri/tauri-runtime-wry/tao 都来自分支）；在跑，结果见下次更新。
+  - 第二次：用上游 lock + 把 tauri 钉到 `=2.11.5`，tauri/tauri-runtime-wry/tao 来自分支。NoteGen 自己的代码 0 个错误，但依赖失败 17 处：
+    - **分支本身编不过**：tao 分支（813572f）在 `platform_impl/ohos/mod.rs` 报 8 个错（`InputEvent::TouchEvent/KeyEvent/ImeEvent` 不存在、`MainEvent::WindowResize` 形状变了）。原因：tao 与 wry 分支都依赖 `openharmony-ability` 的 git 最新版（1.0.0-beta.8），它的 API 已改，且已删掉 wry 要的 `webview` 特性。想钉回 demo 用的 295a276（0.3.0）也不行：分支要求 `^1.0.0-beta`，版本冲突。
+    - **wry 混进了 crates.io 的 0.56.1**（比分支的 0.56.0 新），它在 ohos 目标上走 Linux 分支，拉进 gtk/webkit2gtk/soup3/javascriptcore 一整套。
+    - **NoteGen 的桌面依赖**：openssl-sys（reqwest、reqwest_dav、reqwest-websocket、tauri-plugin-http、updater 默认 TLS）、pipewire/libspa 与 wayland（xcap 截图、clipboard-manager）、nix（keyring、notification、opener、single-instance）。要上鸿蒙得逐个加 cfg 排除或换掉。
+  - 结论（构建这一问）：**官方 tauri-apps 分支目前自身不一致，NoteGen 后端接不上。** 只有 demo 用的 richerfu 分支组合（tauri 2.8.5，钉死版本）能编；NoteGen 锁的是 tauri 2.11.6，要退到 2.8 并改掉一批桌面插件，工作量不比路线 B 的核心拆分小。V-19 在构建上到此为止（限时内），剩下用 demo 包在真机上回答"能否运行、IPC 是否通、localStorage/安全上下文"，等签名。
 - 依据：DOM Storage 默认值 arkts-basic-components-web-attributes；scheme 选项 capi-arkweb-scheme-handler-h；JS 代理注入所有 frame arkts-basic-components-web-attributes；均经官方知识 MCP（API 26.0.0）。
 
 ---

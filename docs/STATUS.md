@@ -23,10 +23,9 @@
 - **包名已定**：`com.cnchenkai.notehomo`，英文名 notehomo，中文名待定（占位）；`tools/apply-brand.ps1` 校验命名规则并同步到原型、所有探针、V-19 demo
 - **V-05~V-08 ArkWeb 探针 HAP 已构建**（`probes/arkweb`，含真前端 36 MB）；页面逻辑已在主机无头 Chrome 跑通；设备部分等签名
 - 发现：HAP 内 rawfile 不压缩，带前端的包约 36 MB（前端压缩后 10.5 MB）；后手见 VERIFICATION-RESULTS V-05~V-08
-- **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现
+- **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现；官方 tauri-apps 分支自身编不过（tao 与 openharmony-ability 新版不匹配），NoteGen 后端接不上
 
 ## 在做
-- V-19：NoteGen 后端接入 Tauri OHOS 分支（tauri 钉到 2.11.5）的 ohos 编译检查
 - 不需要真机的其它项：V-10 崩溃安全（主机侧）、V-12~V-18 的探针准备
 
 ## 阻塞
