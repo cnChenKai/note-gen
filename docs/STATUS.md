@@ -21,18 +21,23 @@
 - **V-04 通过（15/15）**：上游加解密原文件直接编译 + 纯函数原样复制（防漂移测试）；向量来自 Python/Node 独立实现；电脑版样本备份读取与解压逐字节一致；发现 Rust(Unicode 18) 与 JS(Unicode 17) 有 20 个字母大小写折叠不一致（影响 outbox.ts:716，建议改调核心）
 
 - **品牌已定**：轻萃 / JotBrew，包名 `com.mubibai.jotbrew`（取代 notehomo）；`brand.json` 是唯一来源，`tools/apply-brand.ps1` 校验包名与应用名并同步到原型、所有探针、V-19 demo；上架清单见 docs/PUBLISH.md
-- **V-05~V-08 ArkWeb 探针 HAP 已构建**（`probes/arkweb`，含真前端 36 MB）；页面逻辑已在主机无头 Chrome 跑通；设备部分等签名
-- 发现：HAP 内 rawfile 不压缩，带前端的包约 36 MB（前端压缩后 10.5 MB）；后手见 VERIFICATION-RESULTS V-05~V-08
+- **签名与云调试已通**：发布证书与 Profile 已申请；`tools/sign-hap.ps1` 签 release 包；云调试已跑 3 次有效会话（Mate 90 一次，OSTA O1 Pro 两次）
+- **V-03 真机通过**（Mate 90，HarmonyOS 7.0.0.130，API 26）
+- **V-05~V-08 两台真机已测**：桥只在本页可调（iframe 看得到对象但调不动）；大数据走 MessagePort（1 MB 约 19 ms）；手势触发的剪贴板写入可用；WASM 流式加载仍失败（现前端用不到）
+- **包体积已解决**：前端以 rawfile/web.zip 携带，首次启动解到沙箱（真机 249 ms），HAP 从 36 MB 降到 10.5 MB
+- **V-05 真前端在真机上加载成功**（47 个资源全命中、0 外部请求），停在启动密码锁页：正式移植必须先实现 plugin-store 与 fs exists
+- **V-10 主机侧通过**：原子写（临时文件 + fsync + 改名）1000 次杀进程 0 损坏；直接写会坏笔记/设置；SQLite WAL 0 损坏
 - **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现；官方 tauri-apps 分支自身编不过（tao 与 openharmony-ability 新版不匹配），NoteGen 后端接不上
 
 ## 在做
-- 不需要真机的其它项：V-10 崩溃安全（主机侧）、V-12~V-18 的探针准备
+- 云调试第 4 次：装 probe5（1000006，带内存版 store 和 IME 记录），做冷启动复测（localStorage 计数、"已解包"）、V-12 IME 冒烟、V-19 demo（1000005）装机
+- 之后：V-10 设备侧、V-12~V-18、V-20、V-21（按免费额度）
 
 ## 阻塞
-- 真机项（V-03、V-05~V-09、V-19 设备部分）：等用户按 docs/SIGNING-STEPS.md 申请发布证书与 Profile（包名 com.mubibai.jotbrew，建好不可改；第 1 步本机密钥用户已做完）
+- 云调试上传 HAP 要用户在浏览器工具的确认卡片上点同意；第 4 次会话两张卡片都过期，20 分钟会话已用掉（免费额度剩 280 分钟）
 
 ## 需要用户（到那一步再叫）
-- V-03 真机：签名文件（docs/SIGNING-STEPS.md）；之后登录云调试
+- 云调试上传文件时点同意确认卡片
 
 ## 已知问题
 - 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise

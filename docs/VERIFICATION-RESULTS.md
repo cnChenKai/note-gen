@@ -181,7 +181,7 @@
 
 ---
 
-## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — V-06/07/08 真机已测（大部分通过，3 处问题）；V-05 真前端未测（包太大）
+## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — 两台真机已测；V-05 真前端能从沙箱加载（停在启动密码锁页，缺 store 实现）；WASM 流式加载仍失败
 
 - **真机结果（Mate 90，HarmonyOS 7.0.0.130；UA `OpenHarmony 7.0 … Chrome/144.0.0.0 … ArkWeb/7.0.0.117 Mobile`；截图 `docs/audit/device/run-01/10~15`）**。用的是不带真前端的探针包（87 KB）：带前端的 36 MB 包超过浏览器工具 25 MiB 的上传上限，V-05 真前端部分留到下次。
 
@@ -212,6 +212,29 @@
   1. 代理返回的 Promise 上直接链 `.then` 时，循环只跑了 1 轮（每个尺寸 n=1）。已改为先 `Promise.resolve(...)` 包一层。
   2. WASM 流式编译要真正的 `Content-Type` 响应头：已加 `setResponseHeader([{headerKey:'Content-Type', …}])`（UNVERIFIED，下次看）。
   3. 剪贴板写入被拒：需要查官方文档里 Web 剪贴板的权限/手势要求（web-clipboard），再决定用 ArkTS 剪贴板接口代替。
+- **真机第 2 台（OSTA O1 Pro ACO-AL00，ArkWeb/7.0.0.114；probe4，HAP 10,500,320 B；截图与日志转写 `docs/audit/device/run-02/`）**：
+
+| 项 | 结果 |
+|---|---|
+| V-05 解包 | rawfile/web.zip 10,408,999 B → 沙箱 `filesDir/web`：复制 9 ms，共 249 ms（首次运行） |
+| V-05 真前端加载 | `PAGE-END` 309 ms；47 个资源全部命中，0 个 404，**0 个外部请求**；DOM 83 个节点，`isSecureContext=true` |
+| V-05 前端调了哪些原生命令 | `close_developer_tools`×1、`plugin:store\|load`×2、`plugin:store\|get`×2、`plugin:fs\|exists`×1 |
+| V-05 画面 | 停在「启动密码锁」页，提示「无法读取或保存密码锁设置，请重试」：探针对所有命令回错误，前端读锁设置失败后按设计锁住（upstream `src/lib/app-lock.ts`，读不到就不放行） |
+| 修复复核：代理循环 | 已修好，每个尺寸跑满 n=200/200/20/3 |
+| 修复复核：剪贴板 | 用户点按钮后 `clipboard.writeText` **成功**（手势触发即可，不需要换 ArkTS 剪贴板接口） |
+| 修复复核：WASM 流式 | **仍失败**，报同样的 MIME 错误；加 `setResponseHeader('Content-Type')` 没用 |
+| V-07 | 与 Mate 90 一致：所有 frame 都看得到桥对象，只有本页能调；外站主框架导航被拦 |
+| V-08 代理往返（p50 / p95，ms） | 64 B 1.1 / 1.8（n=200）；4 KB 1.7 / 2.3（n=200）；1 MB 40 / 44.3（n=20）；10 MB 374 / 422（n=3） |
+| V-08 端口 ArrayBuffer（p50 / p95，ms） | 64 B 0.3 / 0.5；4 KB 0.4 / 0.8；1 MB 19 / 20.8；10 MB 214.9 / 219.8 |
+| V-08 流式 60 s | 6000/6000，0 乱序，最大间隔 59.9 ms，>50 ms 长任务 0 |
+
+- 第 2 台的结论：
+  - **V-05 前端路线可行**：压缩包解到沙箱后由拦截层供文件，首次解包 0.25 s，加载 0.3 s，基础使用零外联。正式移植要在第一屏之前实现 plugin-store 和 fs exists，否则用户会卡在锁屏页；`harmony/` 原型里的 StoreService 已经有。
+  - **WASM 流式**：当前前端产物里没有 .wasm 文件，Turbopack 运行时里的 `instantiateStreaming` 用不到，现阶段不影响。以后如果引入 WASM，要改成先取 ArrayBuffer 再 `WebAssembly.instantiate`（这条路两台真机都通）。probe5 加了一项，看页面拿到的 content-type，用来查原因。
+  - **剪贴板**：网页剪贴板只能在用户点按时写入，NoteGen 的复制按钮本来就是点按触发，可直接用。
+  - 1 MB 往返：端口 19 ms，代理 40 ms，与 Mate 90 结论一致（大数据走端口）。
+- 没做完：冷启动复测（localStorage 计数 ≥ 1、"already unpacked"），因为会话在约 12 分钟时断开（控制台报「连接设备失败」）；IME 也没测，因为前端停在锁屏页，没有输入框。probe5（1000006）已加内存版 store 让前端越过锁屏，并加了 IME 记录；第 4 次会话因为上传文件的确认卡片两次过期，没装上。
+
 - 云调试使用经验：每次会话 20 分钟就自动结束（"本次优惠时长已用完"）；上传与已有包同版本号的 HAP 会提示"已存在相同版本"而不安装，探针包之后每次构建要换 versionName。第 2 次会话（OSTA O1 Pro，7.0.0.111）因此只装上了包列表，没跑出结果。
 
 - 工程：`probes/arkweb/`（独立探针，不动 `harmony/` 原型）。构建：`.\tools\build-arkweb.ps1 -Mode release -WithFrontend` → `BUILD SUCCESSFUL`，未签名 HAP 36,137,731 字节，`module.json` 里 `bundleName = com.mubibai.jotbrew`。签名后同 V-03 走云调试。
@@ -225,6 +248,28 @@
 - 主机冒烟（不是设备结果）：`tools/probe-smoke.mjs` 用无头 Chrome 159 跑探针页，整条流程跑到 `DONE probe`；顺带修了 2 个页面脚本错误（桥不存在时同步抛错会中断后续测试；srcdoc 的来源要用 `self.origin`）。Chrome 下 Unicode 小写表大小 1488（与 Node 22 相同），可作设备对照。
 - **新发现：HAP 内 rawfile 不压缩。** 打包工具文档写明"`--lib-path` 指定目录外的文件不会进行压缩"（packing-tool，MCP）。实测 824 个前端文件 35,950,030 字节全部按原样存入 HAP，所以带前端的 HAP 约 36 MB，而前端压缩后只有 10.5 MB。应用市场下载时是否再压缩**未验证**。后手：前端打成一个压缩包放 rawfile，首次启动解到沙箱再由拦截层读取；或按需下载。记入上架清单待定项。
 - 未做（需真机）：全部设备结果；飞行模式能否在云设备上开（不能就以拦截层日志代替，计划里已写）。
+
+---
+
+## V-10 崩溃安全与原子写 — 主机侧：原子写 1000 次杀进程 0 损坏；直接写会坏；设备侧未测
+
+- 做法：`probes/v10-crash`（Rust）。子进程循环做三件事：保存 `store.json`（32 KB）、保存一篇 64 KB 笔记、一次 SQLite（WAL）事务。父进程随机 20~200 ms 后强杀子进程（Windows 上是 TerminateProcess），再按"应用重启"的方式检查：store 能否解析且长度对、笔记是否完整、`PRAGMA quick_check`、事务计数是否一致、有没有残留临时文件。
+- 对比两种写法：
+  - plain：桌面版现在的做法（plugin-store 的 `save` 就是 `fs::write`，plugin-fs 的写文件是截断后写），不刷盘也不改名。
+  - atomic：同目录写临时文件 → fsync → 改名覆盖。上游 `cloud_folder_sync.rs` 等文件已经用这个写法。
+- 限制条件（按用户要求）：同时最多 1 个子进程（顺序跑），全程前台、带超时，总用时约 9.5 分钟（含第一次 1000 次一批跑超时被停掉的 4 分钟），没用 WMI/CIM 查询，结束后无残留进程。因为数据库随次数增大、每次检查变慢，1000 次一批会超时，所以改成每批 250 次、每批新目录。
+- 结果（2026-12-16 重跑；命令 `v10-crash.exe run <dir> <plain|atomic> 250 32768`，原始输出在 `probes/v10-crash/target/v10-rerun/*.json`，不入库）：
+
+| 写法 | 杀进程次数 | store.json 损坏 | 笔记损坏 | SQLite 损坏 / 计数不一致 | 残留临时文件 |
+|---|---|---|---|---|---|
+| atomic | 1000（4×250） | 0 | 0 | 0 / 0 | 647（重启时删掉即可，没被误读） |
+| plain | 550（2×250 + 50） | 0 | **3** | 0 / 0 | 0 |
+
+  重启前（不限并发、1000 次一批、store 尺寸不同）那一次：plain 有 store 损坏 35 次、笔记损坏 6 次；atomic 0 次；SQLite 0 次。
+- 结论：
+  - 主机上：**原子写 1000 次 0 损坏，符合 V-10 的通过标准**；直接写会把笔记或设置写成半截。移植时 store 与笔记保存都用"临时文件 + fsync + 改名"；`harmony/` 原型的 StoreService 已经是先写临时文件再改名，但还没有 fsync。
+  - SQLite WAL 两种写法下都没坏。
+- 没测（缺口）：这是 Windows NTFS 上的杀进程测试，不代表鸿蒙文件系统，也不代表断电。设备侧要等核心能在真机上跑故障注入（V-03 的 N-API 包已通），再做一次；断电在云真机上做不了，按计划记为已知缺口。
 
 ---
 
