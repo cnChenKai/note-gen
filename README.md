@@ -1,249 +1,102 @@
 <div align="center">
 
-# NoteGen
+# 轻萃 JotBrew
 
-**Capture first. Organize later.**
+**随手丢料、AI 萃取**
 
-A local-first Markdown app that helps you collect scattered information and organize it into clear notes with AI.
-
-<p>
-  <a href="./README.md">English</a>
-  ·
-  <a href="./README.zh-CN.md">简体中文</a>
-</p>
+轻萃是开源笔记 NoteGen 的鸿蒙移植。想到什么，就像往杯里丢原料一样随手记下，不管顺序，不管排版。整理交给 AI，慢慢萃取、冲煮，只留下干货。
 
 <p>
-  <a href="https://notegen.top/en/docs">Documentation</a>
+  简体中文
   ·
-  <a href="https://notegen.top/en/download">Download</a>
-  ·
-  <a href="https://notegen.top/en/self-hosted">Sync &amp; Self-Hosting</a>
-  ·
-  <a href="https://notegen.top/business">Business</a>
-  ·
-  <a href="https://notegen.top/donate">Donate</a>
-  ·
-  <a href="https://github.com/codexu/note-gen/discussions">Discussions</a>
-</p>
-
-<p>
-  <a href="https://github.com/codexu/note-gen/actions/workflows/release.yml">
-    <img alt="Release workflow" src="https://img.shields.io/github/actions/workflow/status/codexu/note-gen/release.yml?branch=dev&label=release&style=flat-square&logo=githubactions&logoColor=white">
-  </a>
-  <a href="https://github.com/codexu/note-gen/releases">
-    <img alt="Latest release" src="https://img.shields.io/github/v/release/codexu/note-gen?style=flat-square&color=155eef">
-  </a>
-  <a href="https://github.com/codexu/note-gen/stargazers">
-    <img alt="GitHub stars" src="https://img.shields.io/github/stars/codexu/note-gen?style=flat-square">
-  </a>
-  <a href="https://github.com/codexu/note-gen/blob/dev/LICENSE">
-    <img alt="License" src="https://img.shields.io/github/license/codexu/note-gen?style=flat-square&color=0f766e">
-  </a>
+  <a href="./README.en.md">English</a>
 </p>
 
 </div>
 
-![NoteGen on desktop and mobile](https://s2.loli.net/2025/12/22/jlpEP2c6ogwHhIA.png)
+> [!IMPORTANT]
+> **这是非官方移植。** 轻萃基于 [NoteGen](https://github.com/codexu/note-gen)（作者 [codexu](https://github.com/codexu)）修改而来，与 NoteGen 及其作者没有隶属或合作关系，也未获得其背书。文中的「NoteGen」只用来说明本项目的来源。
+>
+> 原作品版权声明（照录上游 [LICENSE](./LICENSE)）：`Copyright (C) 2025 codexu, https://notegen.top/.`
+>
+> 本项目同样以 [GNU General Public License v3.0](./LICENSE) 发布，源码在 <https://github.com/cnChenKai/note-gen>（`harmony/port` 分支）。修改内容与日期见下文「[修改说明](#修改说明)」。
 
-## ❤️ Sponsor
+## 理念
 
-### Infrastructure support
+名字来自一个比喻：
 
-Thanks to these providers for supporting NoteGen with model services or cloud servers.
+- **记录**像随手往杯里丢灵感原料。一句话、一张截图、一个链接，想到就丢进去，不管顺序，不管排版。
+- **整理**交给 AI。它把这些原料慢慢萃取、冲煮，最后只留下干货，成为一篇清楚、可继续编辑的笔记。
 
-| Name | Description |
+这正是 NoteGen 「先记录，再整理」理念的延续：记录和整理分成两步，记录时不必先想好标题和结构。
+
+英文名 JotBrew 由 Jot（随手记）和 Brew（冲煮）组成。Brew 这个词在开源工具圈很亲切，很多人每天都在用 Homebrew。
+
+## 目标设备
+
+| 项 | 计划 |
 | --- | --- |
-| [SiliconFlow](https://cloud.siliconflow.cn/i/O2ciJeZw) | Provides model service support for the project. |
-| <a href="https://aihubmix.com/cloud?aff=6rfO"><img src="https://files.seeusercontent.com/2026/12/09/m8vN/123.png" alt="AIHubMix" width="160"></a> | The best setup for Chinese users: VPS + Claude subscription.<br>Use Claude at 90% off. |
-| [讯度云](https://xunduyun.com) | High-bandwidth cloud servers in Hong Kong. |
+| 系统 | HarmonyOS 7（API 26.0.0） |
+| 手机 | 优先支持 |
+| 平板、电脑 | 计划中 |
 
-### Paid partnerships
+## 当前状态
 
-The listings below are paid partnerships. The proceeds support NoteGen’s ongoing development and maintenance. [View partnership details](https://notegen.top/en/business).
+**验证阶段，尚不能使用。** 目前没有可安装的版本。
 
-| Name | Description |
-| --- | --- |
-| [PackyCode](https://www.packyapi.ai/register?aff=NqBq) | Unified API access to leading AI models, with dedicated Codex and Claude Code routes. |
-| <a href="https://api.nftai.fun/register?aff=NOTE-GEN"><img src="https://files.seeusercontent.com/2026/12/11/Bwc0/nftai-notegen-A-dark-cn.svg" alt="NFTAI" width="160"></a> | **Enterprise AI Coding & Model API Line** — Native routes for Claude Code, Codex & Gemini CLI, with full OpenAI-compatible multimodal & RAG support for NoteGen. 13+ frontier models (Claude / GPT / Gemini / DeepSeek) up to 90% off, 1:1 pay-as-you-go ledger, sub-key quotas & corporate invoicing. Sign up for ¥2.88 free trial credits! |
-| [Infistar.cc](https://www.infistar.cc/register?aff=G55F2Z5Q&ref_source=link) | OpenAI-compatible model services supporting NoteGen, with multimodal and knowledge base capabilities. |
-| <a href="https://go.qiuqiutoken.net/ABK"><img src="https://files.seeusercontent.com/2026/11/10/cYw5/qiuqiutoken-mobile-320x100.png" alt="球球 Token" width="160"></a> | One-stop AI API gateway (Claude / GPT / Gemini / Grok) featuring premium routing, failover clusters, and dedicated account pools. Pay-as-you-go with corporate invoicing—claim your free trial credits and starter perks today! |
+已在验证中通过的项目（完整记录在本地验证文档 VERIFICATION-RESULTS，尚未发布到本仓库）：
 
-Thanks to BrowserStack, [Qiniu](https://www.qiniu.com/products/ai-token-api?utm_source=NoteGen), [302.AI](https://share.302.ai/jfFrIP), [ShengSuanYun](https://www.shengsuanyun.com/?from=CH_KAFLGC9O), [Gitee AI](https://ai.gitee.com/), [Netlify](https://www.netlify.com), and [Skywork](https://skywork.ai/p/bY47ky) for their past support.
-
-## Capture without interrupting your thoughts
-
-An idea may begin as a sentence, a voice recording, a screenshot, or a link you do not have time to read yet. You should not have to choose a title, folder, and structure before saving it.
-
-NoteGen separates capturing from organizing.
-
-Save information as it appears. Later, select the records that belong together and organize them into a structured Markdown note. You can then review the result, add your own thinking, and continue writing.
-
-The goal is not to let AI write everything for you. It is to make sure useful fragments do not disappear before you have time to turn them into something complete.
-
-## How it works
-
-1. **Capture what happened**
-
-   Save a thought, voice recording, screenshot, image, link, file, or todo while it is still fresh.
-
-2. **Choose the material**
-
-   Filter records by tag, time, or type, then select the items that belong together.
-
-3. **Organize the records**
-
-   Choose a template or describe what you want to write. NoteGen can organize the selected material into a summary, report, article, or another Markdown structure.
-
-4. **Keep writing**
-
-   Review the draft in the editor, change the structure, add details, and continue writing in your own words.
-
-## What this looks like in practice
-
-- Record parts of a meeting, add two screenshots, and organize them into meeting notes afterward.
-- Save links and reading fragments during the week, then organize them into a research note.
-- Filter recent records by tag and prepare a weekly report without searching through several apps.
-- Collect images and documents for a topic, then ask questions using those materials as context.
-
-## Built around Markdown files
-
-Your written notes remain ordinary Markdown files in the workspace you choose.
-
-You can edit them with NoteGen, open them with another Markdown editor, keep them in Git, or move them without exporting from a proprietary format. NoteGen adds recording, AI, search, and organization around those files instead of replacing them.
-
-The editor supports:
-
-- Tables, task lists, code blocks, math, diagrams, and document outlines
-- Markdown source mode and visual editing
-- Search and replace
-- Images, attachments, links, and file references
-- Export and printing tools
-- File history and workspace management
-
-## AI when it is useful
-
-NoteGen connects to the AI providers and models you configure. You can use different models for chat, writing, embeddings, image recognition, OCR, and audio.
-
-AI can help you:
-
-- Organize selected records into a structured note
-- Continue, shorten, expand, rewrite, or translate existing text
-- Ask questions about notes, records, images, and knowledge base content
-- Search local material before answering
-- Generate diagrams and charts from your notes
-- Work through longer tasks with Agent mode
-
-AI is part of the workflow, but the result remains editable. You decide what to keep.
-
-## Organize material with LLM Wiki
-
-LLM Wiki uses your chat model to turn selected notes, records, and canvases into editable Markdown summaries and topic notes. After the first run, NoteGen updates the Wiki as source material changes. Open citations in topic notes to check excerpts from the original material. [LLM Wiki guide](https://notegen.top/en/docs/guides/llm-wiki)
-
-Enable RAG separately to search original material by meaning. An embedding model powers vector search alongside keyword and fuzzy search, with an optional reranker. Agent can reference Wiki pages and relevant original material when answering questions. [Knowledge base guide](https://notegen.top/en/docs/guides/knowledge-base)
-
-For advanced workflows, NoteGen also supports:
-
-- Long-term memories and reusable prompts
-- MCP servers
-- Installable Skills
-- Agent tools for working with notes and files
-
-## More than a document editor
-
-NoteGen includes a canvas workspace for material that is easier to understand visually.
-
-You can create and edit:
-
-- Flowcharts
-- Mind maps
-- Timelines
-- Freehand drawings
-- Data charts
-- Diagrams generated from note content
-
-Canvas elements remain editable after they are created, including content suggested by AI.
-
-## Sync on your terms
-
-Notes are stored locally by default. When you need them on another device, choose a sync provider in Settings → Sync.
-
-- **NoteGen Official Sync (Beta)** lets you sign in with the same account on desktop and mobile to sync workspace files, attachments, and selected personal data. [Official Sync setup guide](https://notegen.top/en/docs/guides/notegen-sync)
-- **Self-hosted server** runs the same open-source sync service on your own infrastructure. [Self-hosting guide](https://notegen.top/en/docs/self-hosted)
-- **Other providers** include GitHub, GitLab, Gitee, Gitea, S3-compatible storage, WebDAV, and cloud folders. Available options vary by platform. [Sync settings](https://notegen.top/en/docs/settings/sync)
-
-You can also keep local backups without enabling cloud sync.
-
-## Download
-
-| Platform | Status | Download |
+| 编号 | 内容 | 结果 |
 | --- | --- | --- |
-| Windows | Beta | [Download for Windows](https://notegen.top/en/download) |
-| macOS | Beta | [Download for Apple Silicon or Intel](https://notegen.top/en/download) |
-| Linux | Beta | [AppImage, DEB, or RPM](https://notegen.top/en/download) |
-| Android | Alpha · ARM64 | [Download APK](https://notegen.top/en/download) |
-| iOS | Alpha | [Join TestFlight](https://testflight.apple.com/join/8KjFRTCq) |
+| V-01 | Rust 交叉编译到 `aarch64-unknown-linux-ohos`（Windows 主机） | 通过 |
+| V-02 | 上游 Rust 后端里与 Tauri 无关的依赖能编到鸿蒙 | 通过（需改 2 处 TLS 配置） |
+| V-03 | Rust → N-API → HAP，在云真机（Mate 90，HarmonyOS 7.0.0.130）上调用 | 通过 |
+| V-04 | 核心逻辑的宿主侧单元测试与黄金向量 | 通过（15/15，发现 1 处 Unicode 版本差异） |
+| V-06/07/08 | ArkWeb 能力、桥接安全、桥接吞吐（真机探针） | 大部分通过，有 3 处问题待解决 |
+| V-09 | SQLite 引擎一致性 | 主机侧通过，设备侧待复核 |
 
-GitHub Releases are also available as a fallback mirror:
+尚未验证：原版前端在 ArkWeb 里离线完整运行（V-05）、与桌面版数据互通（V-11）、输入法、性能、后台恢复等。
 
-[View the latest GitHub Release](https://github.com/codexu/note-gen/releases/latest)
+本仓库 `harmony/port` 分支目前只有上游源码和少量移植补丁；鸿蒙宿主工程还未发布到这里（计划中）。
 
-## Get started
+## 架构
 
-1. [Download NoteGen](https://notegen.top/en/download) for your platform.
-2. Choose a workspace for your Markdown files.
-3. Add your first record or create a note directly.
-4. Configure an AI provider when you want to use AI features.
-5. Read the [documentation](https://notegen.top/en/docs) for sync, knowledge base, MCP, Skills, and advanced settings.
+ArkWeb 承载 NoteGen 原版前端，ArkTS 宿主负责系统能力，Rust 核心沿用上游后端的业务逻辑（经 N-API 调用）。
 
-LLM Wiki and NoteGen Sync are available in client versions that show these options under Knowledge base and Sync.
+## 与桌面版数据互通（目标）
 
-You do not need to configure every feature before writing your first note.
+目标是和 NoteGen 桌面版用同一份数据：笔记仍是普通 Markdown 文件，数据库结构和同步协议保持一致。这一点还在验证中（V-11），目前不能保证。
 
-## Related repositories
+## 如何构建
 
-| Repository | Purpose |
+构建说明尚未发布到本仓库（计划中）。
+
+## 修改说明
+
+依据 GPL-3.0 第 5(a) 条，说明本项目相对原作品的修改：
+
+| 日期 | 修改 |
 | --- | --- |
-| [note-gen-docs](https://github.com/codexu/note-gen-docs) | Official website, bilingual documentation, and download pages. |
-| [note-gen-server](https://github.com/codexu/note-gen-server) | Sync service and account management, with support for self-hosting. |
-| [note-gen-clipper](https://github.com/codexu/note-gen-clipper) | Browser extension for saving selected text, images, and page links to NoteGen. |
-| [note-gen-plugin-sdk](https://github.com/codexu/note-gen-plugin-sdk) | TypeScript API, project scaffolding, CLI, and test tools for developing NoteGen plugins. |
-| [note-gen-plugins](https://github.com/codexu/note-gen-plugins) | Official plugin source code and plugin marketplace publishing tools. |
+| 2026-12-16 | 以 NoteGen 0.41.0（上游提交 `5247db2`）为基础，建立 `harmony/port` 分支 |
+| 2026-12-16 | `src/lib/check.ts`：把平台 `ohos` 视为移动端（原型） |
+| 2026-12-16 | 重写 README 为本移植的说明（中文 `README.md`、英文 `README.en.md`），删除上游 `README.zh-CN.md` |
 
-## Contributing
+计划中的修改：新增鸿蒙宿主（ArkTS + ArkWeb）、把上游 Rust 后端改造成可在鸿蒙上运行的核心库、更换应用名称与图标。
 
-NoteGen is open source and contributions are welcome.
+## 许可证
 
-Before opening a pull request, read the [contribution guide](https://notegen.top/en/docs/contributing).
+本项目以 [GNU General Public License v3.0](./LICENSE) 发布。`LICENSE` 文件保持上游原样。
 
-You can also:
+源码：<https://github.com/cnChenKai/note-gen>（`harmony/port` 分支）
 
-- [Report a bug](https://github.com/codexu/note-gen/issues/new/choose)
-- [Suggest an improvement](https://github.com/codexu/note-gen/issues/new/choose)
-- [Join a discussion](https://github.com/codexu/note-gen/discussions)
-- [Browse open pull requests](https://github.com/codexu/note-gen/pulls)
+## 致谢
 
-## Contributors
+感谢 NoteGen 作者 [codexu](https://github.com/codexu) 和所有 NoteGen 贡献者。轻萃的前端和后端逻辑都来自他们的工作。
 
 <a href="https://github.com/codexu/note-gen/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=codexu/note-gen" alt="NoteGen contributors">
+  <img src="https://contrib.rocks/image?repo=codexu/note-gen" alt="NoteGen 贡献者">
 </a>
 
-Thanks to everyone who has reported a problem, proposed an idea, improved a translation, written documentation, or contributed code.
+同样感谢每一位提交问题、分享想法、改进翻译、补充文档和贡献代码的人。
 
-## Recognition
-
-<p>
-  <a href="https://trendshift.io/repositories/12784">
-    <img src="https://trendshift.io/api/badge/repositories/12784" alt="NoteGen on Trendshift" width="250">
-  </a>
-  <a href="https://hellogithub.com/repository/0163cb946dca44cc8905dbe34c2c987b">
-    <img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=0163cb946dca44cc8905dbe34c2c987b&claim_uid=YJ39kIMBz1TGAvc" alt="Featured by HelloGitHub" width="250">
-  </a>
-  <a href="https://www.producthunt.com/products/notegen-2">
-    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=956348&theme=light&t=1749194675492" alt="NoteGen on Product Hunt" width="250">
-  </a>
-</p>
-
-## License
-
-NoteGen is released under the [GNU General Public License v3.0](./LICENSE).
+NoteGen 使用的部分开源项目：Tauri、Next.js、React、Tailwind CSS、shadcn/ui、Radix UI、Tiptap、CodeMirror、Yjs、mermaid、KaTeX 等。仓库内附带的 [tauri-plugin-clipboard](./src-tauri/vendor/tauri-plugin-clipboard)（MIT，Copyright (c) 2024 Huakun Shen）保留其原许可证。各依赖的许可证以其自身仓库为准。
