@@ -13,7 +13,7 @@ if ($b.bundleName -cnotmatch "^[A-Za-z](?:[A-Za-z0-9_]*[A-Za-z0-9])?(?:\.$seg){2
 $app = @{ app = [ordered]@{ bundleName = $b.bundleName; vendor = $b.vendor; versionCode = $b.versionCode; versionName = $b.versionName; icon = '$media:app_icon'; label = '$string:app_name' } } | ConvertTo-Json -Depth 5
 $enc = New-Object Text.UTF8Encoding $false
 [IO.File]::WriteAllText("$root\harmony\AppScope\app.json5", $app, $enc)
-function S($v) { (@{ string = @(@{ name = 'app_name'; value = $v }) } | ConvertTo-Json -Depth 5) }
+function S($v) { (@{ string = @([ordered]@{ name = 'app_name'; value = $v }) } | ConvertTo-Json -Depth 5) }
 foreach ($d in @(@('base', $b.appNameEn), @('zh_CN', $b.appNameZh), @('en_US', $b.appNameEn))) {
   $dir = "$root\harmony\AppScope\resources\$($d[0])\element"; New-Item -ItemType Directory -Force $dir | Out-Null
   [IO.File]::WriteAllText("$dir\string.json", (S $d[1]), $enc)
