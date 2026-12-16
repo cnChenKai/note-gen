@@ -68,6 +68,10 @@ function response(code: number, reason: string, mime: string, data: string | Arr
   const r = new WebResourceResponse();
   r.setResponseData(data);
   r.setResponseMimeType(mime);
+  // Device run 1: WebAssembly.instantiateStreaming said 'Incorrect response MIME type' with only
+  // setResponseMimeType, so also send Content-Type explicitly (setResponseHeader, Header{headerKey, headerValue},
+  // arkts-basic-components-web-webresourceresponse, API 26.0.0). UNVERIFIED until run 2.
+  r.setResponseHeader([{ headerKey: 'Content-Type', headerValue: mime }]);
   r.setResponseEncoding('utf-8');
   r.setResponseCode(code);
   r.setReasonMessage(reason);

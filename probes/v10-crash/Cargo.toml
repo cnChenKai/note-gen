@@ -1,0 +1,11 @@
+# V-10 host part: kill a writer process at random moments and check what survives.
+# Compares the desktop's write style (tauri-plugin-fs / tauri-plugin-store: truncate + write in place)
+# with tmp -> fsync -> rename, plus SQLite WAL transactions (desktop note.db runs in WAL mode).
+[package]
+name = "v10-crash"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde_json = "1"

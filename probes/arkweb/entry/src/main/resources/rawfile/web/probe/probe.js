@@ -175,7 +175,9 @@
         function one() {
           if (i++ >= s[1]) return Promise.resolve();
           var t0 = performance.now();
-          return window.ohosBridge.echo(payload).then(function (back) {
+          // Device run 1: chaining .then on the proxy's returned Promise stopped after one round;
+          // adopt it into a native Promise first.
+          return Promise.resolve(window.ohosBridge.echo(payload)).then(function (back) {
             if (back.length !== payload.length) throw new Error('length mismatch');
             times.push(performance.now() - t0);
             return one();

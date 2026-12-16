@@ -103,7 +103,16 @@
 
 ---
 
-## V-03 Rust → N-API → HAP → 真机 — 本机部分通过；真机部分等签名
+## V-03 Rust → N-API → HAP → 真机 — 通过（云真机 Mate 90，HarmonyOS 7.0.0.130，API 26）
+
+- **真机结果（2026-12-16 云调试第 1 次，截图 `docs/audit/device/run-01/01~07`）**：release 签名包装上即自动启动，屏幕逐项：
+  - `PASS ping=42`；`PASS selfTest 57ms`（ring SHA-256、sha2、AEAD、Argon2、X25519+HKDF、UUID、SQLite、reqwest 构造、zip、anydoc 全部在设备上跑通）；`PASS panic caught by catch_unwind=1`；`PASS echoBytes 1MB avg 1.35ms`（SHA-256 与主机一致）。
+  - `slowTask`：Rust 自建线程里跑 300 ms，回调经 `napi_threadsafe_function` 回到 JS 线程（`onJsThread=true … rust cb ran off JS thread`）。
+  - `sqliteProbe`（V-09 设备侧）：有输出，编译选项与主机一致（`COMPILER=clang-15.0.4`、`DEFAULT_SYNCHRONOUS=2` 等）；DDL 重放 133 条、跳过 12 条插值语句，失败项与主机相同（duplicate column、memories 两个索引）。
+  - 切后台再从多任务回来：界面与结果原样保留，未崩。
+  - 多任务卡片上的应用名显示 **"轻萃"**（中文系统）。
+- 结论：路线 B 的"Rust 核心 + N-API 薄壳"在 HarmonyOS 7 真机上成立；`panic=abort` 不需要（`catch_unwind` 可用），维持 V-02 的建议。
+- 未做：hilog 文本导出（云调试 HiLog 页按关键字过滤不到 ArkTS `console.info` 行，且日志流落后设备时间约 10 分钟；本次以屏幕截图为证，下次换 `hilog` 域/标签过滤再试）。
 
 - 工程：`probes/v03-napi/`（独立探针工程，不动 `harmony/` 原型）。
   - Rust：`probes/v03-napi/rust/`，crate `ng-v03`，**staticlib**，依赖 `core-v02`（完整 V-02 依赖集），导出 C ABI：`ng_ping`、`ng_selftest`（逐个调用 SQLite/ring/AEAD/Argon2/X25519/UUID/reqwest/zip/anydoc…，返回 JSON）、`ng_echo`（字节反转 + SHA-256）、`ng_slow_task`（**Rust 自建线程**里回调）、`ng_panic_test`（`catch_unwind` 能否接住 panic）。头文件 `entry/src/main/cpp/ng_core.h`。
@@ -172,7 +181,38 @@
 
 ---
 
-## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — HAP 已构建、页面逻辑已在主机跑通；真机部分等签名
+## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — V-06/07/08 真机已测（大部分通过，3 处问题）；V-05 真前端未测（包太大）
+
+- **真机结果（Mate 90，HarmonyOS 7.0.0.130；UA `OpenHarmony 7.0 … Chrome/144.0.0.0 … ArkWeb/7.0.0.117 Mobile`；截图 `docs/audit/device/run-01/10~15`）**。用的是不带真前端的探针包（87 KB）：带前端的 36 MB 包超过浏览器工具 25 MiB 的上传上限，V-05 真前端部分留到下次。
+
+| 项 | 真机结果 |
+|---|---|
+| 自定义 origin `https://appassets.local`（onInterceptRequest 供 rawfile） | 能加载；`isSecureContext=true` |
+| `crypto.subtle` 摘要 / AES-GCM / Ed25519、`randomUUID` | 全部可用 |
+| localStorage / sessionStorage / IndexedDB | 可用（重启后是否保留：第 2 次未测成，见下） |
+| module Worker（带 import）、经典 Worker + 内嵌 WASM、`WebAssembly.instantiate` | 全部可用 |
+| `WebAssembly.instantiateStreaming` | **失败**："Incorrect response MIME type. Expected 'application/wasm'"——只调 `setResponseMimeType('application/wasm')` 不够 |
+| `navigator.clipboard.writeText` | **失败**："Write permission denied" |
+| MediaRecorder | `audio/webm`、`webm;opus`、`audio/mp4` 支持；ogg、wav 不支持 |
+| CSS `:has`、`color-mix`、`dvh`、`@layer`、`registerProperty`；`structuredClone`、`BroadcastChannel`、`OffscreenCanvas`、`CompressionStream`、`Intl.Segmenter` | 都有 |
+| JS 小写表（会变的码位数） | **1460**（Node 22 / 桌面 Chrome 159 = 1488，Rust 1.100 = 1508）：ArkWeb 的 Unicode 表更旧，V-04 的折叠差异在鸿蒙上更大 |
+| 外站请求 `fetch('https://example.com/')` | 被拦截层拒绝（403 → `Failed to fetch`），并记 `V05 EXTERNAL-BLOCKED` |
+| 主框架跳 `https://example.com/` | `onLoadIntercept` 挡住（`NAV BLOCK main=true`），页面留在原地 |
+| 桥对象出现在哪些 frame | 本页、srcdoc、沙箱 srcdoc、blob、`evil.local` iframe、`evil.local` 主框架**都能看到** `ohosBridge`（与"注入所有 frame"的文档一致） |
+| 桥能否调用 | 只有本页 `https://appassets.local/...` 能调（`ping`=pong、`echo` Promise=hello）；srcdoc（`about:srcdoc`）、沙箱 srcdoc、blob、`evil.local` 的 iframe 与主框架调用都报 **`Jsb Permission Denied`** |
+| 方法级白名单 ∩ 对象级 | `denied`（只配 `evil.local`）在本页也报 `Jsb Permission Denied` → 交集语义成立（C5） |
+| 代理往返（单次样本） | 64 B 3.4 ms、4 KB 5.9 ms、1 MB 47.6 ms、10 MB 411.8 ms |
+| MessagePort ArrayBuffer 往返 | 64 B p50 2.9 / p95 44.1 ms；4 KB 0.5 / 1.2；1 MB 20.8 / 27；10 MB 242.6 / 272.8 |
+| 60 s 流式（每 10 ms 1 块） | 6000/6000 到达，0 乱序，最大间隔 41.5 ms，>50 ms 长任务 0 |
+
+- 结论：
+  - 桥安全靠 `permission` 是可行的：**iframe 拿得到对象但调不动**，插件沙箱 iframe 碰不到原生能力。要注意它按 frame 的 URL 判，`about:srcdoc`、`blob:` 都不算本源，前端若在 srcdoc/blob 里需要桥，得经 `postMessage` 转给主页面。
+  - 大数据走 MessagePort 比 JS 代理快约 2 倍（1 MB 21 ms 对 48 ms）；1 MB p95 27 ms，满足草案的 ≤ 50 ms。
+- 发现的问题（已改，下次复测）：
+  1. 代理返回的 Promise 上直接链 `.then` 时，循环只跑了 1 轮（每个尺寸 n=1）。已改为先 `Promise.resolve(...)` 包一层。
+  2. WASM 流式编译要真正的 `Content-Type` 响应头：已加 `setResponseHeader([{headerKey:'Content-Type', …}])`（UNVERIFIED，下次看）。
+  3. 剪贴板写入被拒：需要查官方文档里 Web 剪贴板的权限/手势要求（web-clipboard），再决定用 ArkTS 剪贴板接口代替。
+- 云调试使用经验：每次会话 20 分钟就自动结束（"本次优惠时长已用完"）；上传与已有包同版本号的 HAP 会提示"已存在相同版本"而不安装，探针包之后每次构建要换 versionName。第 2 次会话（OSTA O1 Pro，7.0.0.111）因此只装上了包列表，没跑出结果。
 
 - 工程：`probes/arkweb/`（独立探针，不动 `harmony/` 原型）。构建：`.\tools\build-arkweb.ps1 -Mode release -WithFrontend` → `BUILD SUCCESSFUL`，未签名 HAP 36,137,731 字节，`module.json` 里 `bundleName = com.mubibai.jotbrew`。签名后同 V-03 走云调试。
 - 原生侧（`entry/src/main/ets/pages/Index.ets`，每个 API 的官方依据写在文件头）：
