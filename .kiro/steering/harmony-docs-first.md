@@ -37,3 +37,4 @@ inclusion: always
 - 不下载模拟器镜像；真机测试走华为云手机/云真机，需要登录时由用户操作。
 - 工程命令：构建 `tools/build-hap.ps1`；环境 `. tools/env.ps1`。
 - 进度写 `docs/STATUS.md`；上架清单写 `docs/PUBLISH.md`。
+- 推送 fork：git -c credential.helper= -c "credential.helper=!gh auth git-credential" push fork <分支>（在 upstream/ 内；不改全局 git 配置）。
