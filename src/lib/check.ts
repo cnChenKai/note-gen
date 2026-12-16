@@ -13,7 +13,7 @@ export function isMobileDevice() {
 
   try {
     const platformName = platform();
-    cachedResult = platformName === 'android' || platformName === 'ios';
+    cachedResult = platformName === 'android' || platformName === 'ios' || (platformName as string) === 'ohos';
     return cachedResult;
   } catch (error) {
     console.error('Error detecting platform:', error);
