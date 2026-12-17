@@ -1,0 +1,40 @@
+# 下载镜像并创建模拟器实例（已存在就跳过）。用法:
+#   .\tools\emu\setup.ps1                                   # 手机，HarmonyOS 7.0.0(26.0.0)，实例名 jb-phone-26
+#   .\tools\emu\setup.ps1 -DeviceType tablet -Name jb-tablet-26
+# 命令与参数: 「通过命令行使用模拟器」查询/下载镜像、创建模拟器（-imageList/-install/-create），API 26.0.0。
+# 第一次使用要同意两份协议（HarmonyOS 软件许可与服务协议、HarmonyOS SDK 许可协议），协议原文在
+# command-line-tools\emulator\agreement\。2026-12-17 已按用户授权用 `Emulator -license accept` 接受，记录见 docs/STATUS.md。
+param(
+  [string]$DeviceType = 'phone',
+  [string]$OsVersion = 'HarmonyOS 7.0.0(26.0.0)',   # 项目基线 API 26.0.0（AGENTS.md）
+  [string]$Name = '',
+  [int]$MemoryGB = 4,                               # 文档默认 4G，可选 2-32
+  [int]$StorageGB = 8,                              # 26.0.0 起可选 2-100
+  [int]$DownloadTimeoutSec = 3600
+)
+$ErrorActionPreference = 'Stop'
+. "$PSScriptRoot\emu-env.ps1"
+if (-not $Name) { $Name = "jb-$($DeviceType.ToLower())-26" }
+$proxy = if ($EmuProxy) { @('-http_proxy', $EmuProxy) } else { @() }
+
+$list = Invoke-Emu (@('-imageList', '-deviceType', $DeviceType) + $proxy) 120
+$images = @($list.Text.Substring([Math]::Max(0, $list.Text.IndexOf('['))) | ConvertFrom-Json)
+$img = $images | Where-Object { $_.osVersion -eq $OsVersion } | Select-Object -First 1
+if (-not $img) { throw "no image '$OsVersion' for $DeviceType; available: $(($images | ForEach-Object osVersion) -join ', ')" }
+# downloaded=true means present in the tool's default image root; our root is separate, so also check the folder.
+$haveLocal = (Get-ChildItem $EmuImageRoot -Recurse -Filter '*.img' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match [regex]::Escape($img.SoftWareVersion) -or $_.FullName -match $DeviceType }).Count -gt 0
+if (-not $haveLocal) {
+  $log = Join-Path $EmuLogDir "install-$DeviceType-$($img.SoftWareVersion).log"
+  "downloading $DeviceType $OsVersion ($($img.SoftWareVersion)) -> $EmuImageRoot (log $log)"
+  $args = @('-install', '-deviceType', $DeviceType, '-osVersion', $OsVersion, '-imageRoot', $EmuImageRoot, '-force') + $proxy
+  $p = Start-Process $EmuExe -ArgumentList (($args | ForEach-Object { Format-EmuArg $_ }) -join ' ') -NoNewWindow -PassThru -RedirectStandardInput $script:EmuEmptyIn -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+  if (-not $p.WaitForExit($DownloadTimeoutSec * 1000)) { $p.Kill(); throw "download timeout; partial log: $log" }
+  Get-Content $log -Tail 3 -Encoding utf8
+}
+
+$have = Get-EmuInstances | Where-Object { $_.name -eq $Name }
+if ($have) { "instance $Name exists"; return }
+$r = Invoke-Emu @('-create', $Name, '-deviceType', $DeviceType, '-osVersion', $OsVersion, '-instancePath', $EmuInstancePath,
+  '-imageRoot', $EmuImageRoot, '-memory', "$MemoryGB", '-storage', "$StorageGB") 300
+$r.Text
+if ($r.Code -ne 0) { throw "create failed ($($r.Code))" }

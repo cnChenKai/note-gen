@@ -30,7 +30,7 @@
 - 上游：`upstream/` 是 `codexu/note-gen` 的克隆，`origin` 推送已禁用。只推到用户 fork（`fork` 远端，`cnChenKai/note-gen`）的功能分支，**绝不推上游**。
 - 许可证：上游 GPL-3.0，本项目同为 GPL-3.0，保留版权声明，公开源码。
 - 品牌（名称、包名、图标）是占位，改名只改 `brand.json` 后运行 `tools/apply-brand.ps1`。
-- 不下载模拟器镜像；真机测试走华为云手机/云真机，需要登录时由用户操作。
+- 测试顺序（用户 2026-12-17 改定，取代"不下载模拟器镜像"）：先本机模拟器（Command Line Tools 自带 Emulator，命令行操作，脚本在 `tools/emu/`；镜像与实例放 `C:\Users\yxxck\HarmonyOS\emu-images`、`emu-instances`），再华为云真机复核，最后用户实机。一次只开一个模拟器，用完关掉。需要登录时由用户操作。
 - 工程命令：构建 `tools/build-hap.ps1`；环境 `. tools/env.ps1`。
 - 进度写 `docs/STATUS.md`；上架清单写 `docs/PUBLISH.md`。
 - 推送 fork：git -c credential.helper= -c "credential.helper=!gh auth git-credential" push fork <分支>（在 upstream/ 内；不改全局 git 配置）。
