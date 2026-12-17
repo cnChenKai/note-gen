@@ -153,15 +153,22 @@ function mimeOf(path: string): string {
   return MIME.get(i >= 0 ? path.substring(i + 1).toLowerCase() : '') ?? 'application/octet-stream';
 }
 
+function isText(mime: string): boolean {
+  return mime.startsWith('text/') || mime.endsWith('json') || mime.endsWith('+xml');
+}
+
 function response(code: number, reason: string, mime: string, data: string | ArrayBuffer): WebResourceResponse {
   const r = new WebResourceResponse();
   r.setResponseData(data);
   r.setResponseMimeType(mime);
-  // Device run 1: WebAssembly.instantiateStreaming said 'Incorrect response MIME type' with only
-  // setResponseMimeType, so also send Content-Type explicitly (setResponseHeader, Header{headerKey, headerValue},
-  // arkts-basic-components-web-webresourceresponse, API 26.0.0). UNVERIFIED until run 2.
-  r.setResponseHeader([{ headerKey: 'Content-Type', headerValue: mime }]);
-  r.setResponseEncoding('utf-8');
+  // Device run 6: with setResponseEncoding('utf-8') the page saw "application/wasm; charset=utf-8" (an explicit
+  // Content-Type header did not change that), and instantiateStreaming rejects any parameter on application/wasm
+  // (WebAssembly Web API §2, https://webassembly.github.io/spec/web-api/). The doc says the encoding must match the
+  // data's real encoding (arkts-basic-components-web-webresourceresponse setResponseEncoding, API 26.0.0), so set
+  // it only for text. That ArkWeb appends the charset to Content-Type is a device observation, not in the docs.
+  if (isText(mime)) {
+    r.setResponseEncoding('utf-8');
+  }
   r.setResponseCode(code);
   r.setReasonMessage(reason);
   r.setResponseIsReady(true);

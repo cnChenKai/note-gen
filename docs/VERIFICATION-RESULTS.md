@@ -210,7 +210,7 @@
   - 大数据走 MessagePort 比 JS 代理快约 2 倍（1 MB 21 ms 对 48 ms）；1 MB p95 27 ms，满足草案的 ≤ 50 ms。
 - 发现的问题（已改，下次复测）：
   1. 代理返回的 Promise 上直接链 `.then` 时，循环只跑了 1 轮（每个尺寸 n=1）。已改为先 `Promise.resolve(...)` 包一层。
-  2. WASM 流式编译要真正的 `Content-Type` 响应头：已加 `setResponseHeader([{headerKey:'Content-Type', …}])`（UNVERIFIED，下次看）。
+  2. WASM 流式编译要真正的 `Content-Type` 响应头：已加 `setResponseHeader([{headerKey:'Content-Type', …}])`（UNVERIFIED，下次看）。→ 第 3 次会话证明无效；第 6 次会话查到真正原因是编码带出的 charset，见下文。
   3. 剪贴板写入被拒：需要查官方文档里 Web 剪贴板的权限/手势要求（web-clipboard），再决定用 ArkTS 剪贴板接口代替。
 - **真机第 2 台（OSTA O1 Pro ACO-AL00，ArkWeb/7.0.0.114；probe4，HAP 10,500,320 B；截图与日志转写 `docs/audit/device/run-02/`）**：
 
@@ -238,6 +238,21 @@
   - 原因分析：第 3 次所有命令都回错误，前端却照样调了 `get`，说明错误没被当成异常抛出。shim 是直接在桥方法返回的 Promise 上接 `.then` 解析 `{"ok":…}`/`{"err":…}`；第 1 次真机 V-08 已经见过这种写法在 ArkWeb 上行为异常（循环只跑 1 轮），改成先 `Promise.resolve(...)` 包一层后，第 3 次跑满 200 轮。推断 shim 也是同样问题：前端拿到的是原始文本 `{"ok":[null,false]}`，按数组解构后取到 `"{"`，锁设置校验失败。**推断，未经设备确认**。
   - 已改：`harmony/shim/tauri-shim.js`（原型与探针共用的那份）改为 `Promise.resolve(window.ohosBridge.call(...)).then(...)`，注释写明是设备观察、文档未写（UNVERIFIED）。probe6（1000007，10,504,642 B）已构建签名，等下次会话装机确认。
   - 第 5 次会话里上传 probe6 的确认卡片过期；之后开发者控制台登录失效（「您的登录已失效，请重新登录」），要用户重新登录。
+- **第 6 次会话（2026-12-17，OSTA O1 Pro 7.0.0.115，probe6；截图与日志 `docs/audit/device/run-06/`）**：
+
+| 项 | 结果 |
+|---|---|
+| 启动密码锁 | **已修好**：前端进入主页 `/mobile/chat`（430 个节点）。根因确认是 shim 的 Promise 链 |
+| V-05 真前端 | 183 个资源全命中，0 个 404，0 外部请求；首次解包 230 ms，PAGE-END 315 ms |
+| 前端首屏调用的原生命令 | store load×50 / get×405 / set×102 / save×5、fs exists×1、sql load×2、http fetch×2、os locale×2、`close_developer_tools`、`track_analytics_event`、`set_mobile_system_bars`、`get_app_storefront_country_code`×2 |
+| 冷启动（划掉后重开） | localStorage 计数 1（**数据保留**）；跳过解包（`already unpacked`） |
+| WASM 流式 | 仍失败；页面拿到的 Content-Type 是 `application/wasm; charset=utf-8` |
+| V-12 IME 冒烟（小艺输入法 26 键拼音） | 「你好」「视界」上屏、退格都正常，无丢字无重复；**没有 composition 事件**，只有 `beforeinput/input insertText`；键盘弹出时 `visualViewport` 高度不变 |
+
+  - WASM 的原因：`setResponseEncoding('utf-8')` 让 Content-Type 多了 `; charset=utf-8`，而 WebAssembly Web API §2（[webassembly.github.io/spec/web-api](https://webassembly.github.io/spec/web-api/)）规定 `application/wasm` 不能带参数。官方文档说编码要与数据实际编码一致（arkts-basic-components-web-webresourceresponse setResponseEncoding，API 26.0.0）。已改为只给文本类型设编码：`probes/arkweb/.../Index.ets`（probe7，1000008）和原型 `harmony/entry/src/main/ets/web/WebAssets.ets`。"ArkWeb 会把编码拼进 Content-Type"是设备观察，文档没写。待模拟器复测。
+  - IME 的含义：小艺输入法的拼音只在输入法自己的条里显示，选词后一次性提交。Tiptap/CodeMirror 走 `beforeinput insertText` 即可；依赖 `compositionstart/end` 的逻辑（如上游 `use-mobile-caret.ts`）在鸿蒙上不会被触发。只测了一种输入法、一台手机。
+  - V-19 demo 没装上：报 `code:9568263 install version downgrade`。原因是 demo 与探针同包名 `com.mubibai.jotbrew`，demo 的 versionCode 1000005 低于已装的 probe6（1000007）。已把 demo 改成 1000009 重新打包签名（`probes/v19-tauri-ohos/` 整个目录在 .gitignore 里，改动记在这里）。
+  - 用户改了测试顺序（2026-12-17）：先本地模拟器跑通全部验证项，再上云真机复核，最后用户实机。所以 probe7 和 V-19 demo 不再传云真机，改在模拟器上装。
 
 - 云调试使用经验：每次会话 20 分钟就自动结束（"本次优惠时长已用完"）；上传与已有包同版本号的 HAP 会提示"已存在相同版本"而不安装，探针包之后每次构建要换 versionName。第 2 次会话（OSTA O1 Pro，7.0.0.111）因此只装上了包列表，没跑出结果。
 

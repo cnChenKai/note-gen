@@ -30,18 +30,28 @@
 - **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现；官方 tauri-apps 分支自身编不过（tao 与 openharmony-ability 新版不匹配），NoteGen 后端接不上
 
 - **V-20 云真机摸底完成**（docs/audit/verify/V-20.md）：187 台；PC/2in1 有 7 台（6 台 API 26），平板 11 台（5 台 API 26），全部优惠
+- **第 6 次云调试（2026-12-17，probe6）**：前端越过启动密码锁进入主页；冷启动 localStorage 保留、跳过解包；V-12 IME 冒烟通过（无 composition 事件）；WASM 流式失败原因找到（编码让 Content-Type 带 charset），已修成 probe7。详见 docs/audit/device/run-06/README.md。设备已释放，免费额度剩 326 分钟
 
-## 在做
-- 下次云调试：装 probe6（1000007，shim 修了 Promise 链），确认前端越过锁屏；顺带做冷启动复测（升级安装后 localStorage 计数 ≥ 1、"already unpacked"）、V-12 IME 冒烟、V-19 demo（1000005）装机
-- 之后：V-10 设备侧、V-12~V-18、V-21（按免费额度）
+## 测试顺序（用户 2026-12-17 改定）
+1. 本地模拟器跑通全部验证项（优先命令行，不装完整 DevEco Studio）
+2. 再上云真机复核
+3. 最后用户自己的实机
+
+## 重启后从这里继续（用户开启了 Hyper-V，2026-12-17 需重启）
+1. 先用只读命令确认 Hyper-V 已启用（不用 WMI/CIM；每条设超时）：
+   - `systeminfo`（看「Hyper-V 要求」一节是否写"已检测到虚拟机监控程序"）
+   - `bcdedit /enum {current}`（看 `hypervisorlaunchtype Auto`；可能要管理员权限，拿不到就只用 systeminfo）
+2. 用 huawei-dev-knowledge 查命令行模拟器：command-line-tools 自带的 `emulator\Emulator.exe`、`bin\Emulator.bat`、sdkmgr 或 DevEco CLI 能否下载镜像、创建/启动/关闭模拟器；有没有 API 26 的手机/平板/PC 镜像；Windows 前提。若只能经 DevEco Studio，就停下问。
+3. 查 hdc 装 HAP、启动应用、截图、取日志的命令，和命令行 UI 自动化（hypium / uitest）。流程脚本写到 `tools/emu/`。
+4. 镜像放 `C:\Users\yxxck\HarmonyOS` 下，可用代理 127.0.0.1:10808；启动前看 resource_status，一次只开一个模拟器。
+5. 模拟器上先装：V-03（`probes/v03-napi`）、probe7（`probes/arkweb`，1000008）、V-19 demo（1000009）。再做 V-12~V-18、V-21。
+6. 提前查好：发布证书签的包能否直接装到用户手机，还是要调试证书和设备 UDID，写进 docs/SIGNING-STEPS.md。
 
 ## 阻塞
-- 开发者控制台登录失效，要用户重新登录（第 5 次会话结束后）
-- 云调试上传 HAP 要用户点同意确认卡片；第 4、5 次会话共 3 张卡片过期（免费额度剩 260 分钟）
-- 本机命令行再次卡住（连 `echo ok` 都超时），卡住前最后一条命令是不带 `--no-pager` 的 `git diff`；shim 修复与 probe6 版本号未提交
+- 无（等电脑重启）
 
 ## 需要用户（到那一步再叫）
-- 重新登录开发者控制台；云调试上传文件时点同意确认卡片
+- 开启 Windows 功能、管理员权限、重启、装 DevEco Studio、登录、付费：都先问
 
 ## 已知问题
 - 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise

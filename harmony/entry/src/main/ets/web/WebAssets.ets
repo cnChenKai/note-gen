@@ -40,7 +40,12 @@ function respond(data: ArrayBuffer, mime: string): WebResourceResponse {
   const r = new WebResourceResponse();
   r.setResponseData(data);
   r.setResponseMimeType(mime);
-  r.setResponseEncoding('utf-8');
+  // Encoding only for text: on device a charset on application/wasm broke WebAssembly.instantiateStreaming
+  // (docs/audit/device/run-06; WebAssembly Web API §2 allows no parameters). setResponseEncoding must match the
+  // data's real encoding (arkts-basic-components-web-webresourceresponse, API 26.0.0).
+  if (mime.startsWith('text/') || mime.endsWith('json') || mime.endsWith('+xml')) {
+    r.setResponseEncoding('utf-8');
+  }
   r.setResponseCode(200);
   r.setReasonMessage('OK');
   r.setResponseIsReady(true);
