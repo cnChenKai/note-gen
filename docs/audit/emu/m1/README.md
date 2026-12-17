@@ -49,3 +49,7 @@
 | 编辑器里按返回直接退出应用 | 文件列表也有页头，脚本取到了隐藏的那个按钮 | shim 只认和编辑区同在的可见页头 |
 | 强杀测试第一版 0 次落在写入中途 | 启动时的全局清理比检查先跑，把临时文件先删了 | 诊断检查放到清理之前 |
 | `encodeInto('')` 没有 buffer | ArkTS TextEncoder 空串行为 | 空串直接写空文件 |
+
+## 正式包（非诊断）冒烟（`release-sanity/`，0.1.0-b8，x86_64）
+
+刚开机的模拟器上全新安装：解包 951 ms，进入主页（`screen.png`），冷启动到主页 7787 ms（模拟器刚启动，偏慢）；没有「D」面板、没有 DevTools 端口（`/proc/net/unix` 里没有 `webview_devtools_remote`）、没有 `[DIAG]` 日志；同样只拦下 2 个 notegen.top 请求。
