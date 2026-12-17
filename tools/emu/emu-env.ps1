@@ -68,6 +68,20 @@ function Invoke-UiTap([string]$Text, [switch]$Like, [string]$Type = '') {
   $n
 }
 
+# Screenshot to an absolute local path. hdc resolves a relative local path against the hdc server's directory, not
+# ours, so always pass absolute paths; use a fresh device file each time.
+function Save-EmuShot([string]$Path) {
+  $t = Get-EmuTarget
+  $dev = "/data/local/tmp/jb-$([guid]::NewGuid().ToString('N').Substring(0, 6)).png"
+  $abs = [IO.Path]::GetFullPath($Path, (Get-Location).Path)
+  Invoke-Hdc @('-t', $t, 'shell', 'uitest', 'screenCap', '-p', $dev) 60 | Out-Null
+  Invoke-Hdc @('-t', $t, 'file', 'recv', $dev, $abs) 60 | Out-Null
+  # The local file can appear a few seconds after "FileTransfer finish"; wait for it before using it.
+  for ($i = 0; $i -lt 30 -and -not (Test-Path $abs); $i++) { Start-Sleep -Milliseconds 500 }
+  Invoke-Hdc @('-t', $t, 'shell', 'rm', $dev) 20 | Out-Null
+  $abs
+}
+
 function Invoke-UiClick([int]$X, [int]$Y) { Invoke-Hdc @('-t', (Get-EmuTarget), 'shell', 'uitest', 'uiInput', 'click', "$X", "$Y") 30 | Out-Null }
 
 # Instances as objects (Emulator -list -details prints JSON).

@@ -1,0 +1,13 @@
+V18 ocr FAIL code=1001400001 Failed to run OCR, please try again.
+V18 notif enabled=false
+V18 notif requestEnable ok
+V18 notif publish ok
+V18 tts createEngine ok
+V18 tts speak called
+V18 tts onStart {"audioType":"pcm","sampleRate":16000,"sampleBit":16,"audioChannel":3,"compressRate":0}
+V18 tts onComplete {"type":0,"message":"synthesis complete"}
+V18 tts onComplete {"type":1,"message":"speak complete"}
+V18 mic permission authResults=[-1] dialog=[true]
+V18 mic permission authResults=[-1] dialog=[false]
+V18 share show ok
+V18 share dismissed

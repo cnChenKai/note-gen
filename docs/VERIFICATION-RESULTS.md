@@ -181,7 +181,47 @@
 
 ---
 
-## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — 两台真机已测；V-05 真前端能从沙箱加载（停在启动密码锁页，缺 store 实现）；WASM 流式加载仍失败
+## 本机模拟器第 1 轮（2026-12-17，jb_phone_26：HarmonyOS 7.0.0.107(SP8)，API 26.0.0，x86_64，4 核 4 GB；ArkWeb/7.0.0.105）
+
+- 搭法：Command Line Tools 自带 Emulator 26.0.1.200，全程命令行（`tools/emu/`，见其 README 的官方依据），没装 DevEco Studio。镜像 2.09 GB，下载约 13 分钟；冷启动到 hdc 可用 121 s。
+- 模拟器装**未签名** HAP；x86 模拟器要 **x86_64 的 so**（「设备支持类型」）。所以 V-03 加了 `x86_64-unknown-linux-ohos` 构建（rustup 目标、`tools/ohos-cc/x86_64-*`、`abiFilters` 加 `x86_64`），V-19 demo 用 `cargo tauri ohos build --target x86_64` 另编一份。
+- 复现：`.\tools\emu\setup.ps1; .\tools\emu\start.ps1; .\tools\emu\run-hap.ps1 -Hap <unsigned.hap> -Out <dir>; .\tools\emu\stop.ps1`。证据在 `docs/audit/emu/run-01/`。
+
+| 项 | 模拟器结果 | 和真机比 |
+|---|---|---|
+| V-03 Rust → N-API（x86_64） | ping、selfTest（47 ms）、catch_unwind、echoBytes 1 MB（3.40 ms）、slowTask 回调回到 JS 线程：**全部 PASS**；sqliteProbe 与真机一致 | 一致 |
+| V-05 真前端 | 183 个资源全命中，0 外部请求；解包 417 ms，PAGE-END 410 ms；进入 `/mobile/chat` | 一致（真机 230 ms / 315 ms） |
+| V-06 WASM 流式（probe7 修复） | 页面拿到 `application/wasm`，`instantiateStreaming` **成功**（返回 9） | 真机待复核 |
+| V-07 / V-08 | 同真机：所有 frame 看得到桥、只有本页能调；代理 1 MB p50 34.5 ms，端口 1 MB p50 17.8 ms；6000 条流 0 丢 0 乱序 | 一致 |
+| V-12 IME（小艺输入法 26 键） | 「你好」「世杰」上屏、退格正常；**无 composition 事件**，只有 `beforeinput/input insertText` | 一致 |
+| V-13 旋转 | `Emulator -rotation left`：Web 区域 366x408 → 809x186 vp，页面收到 `resize`、`screen.orientation=landscape-primary`，**不重载**；转回同样 | 模拟器先测 |
+| V-13 返回键 | 前端里切到「写作」后按 Back：`V13 back -> web history`，页面 `popstate`，回到 `/mobile/chat` | 模拟器先测 |
+| V-16 退后台 30 s | 进程号不变（6554），`onPageHide`/`onPageShow` 各 1 次，页面 `visibilitychange hidden→visible`，**不重载** | 真机同（第 1 次云调试） |
+| V-14 内存（PSS） | 主进程 249 MB + 渲染进程 261 MB（首页） | **只能看相对值**（官方：模拟器不适合测资源占用） |
+| V-19 demo（x86_64） | 能跑；`localStorage` 为 **null**（读源码的推断成立）；`isSecureContext=true`（推断"可能不是安全上下文"**不成立**）；invoke 1 KB 6.2 ms、1 MB 67.3 ms；srcdoc iframe 里看得到 ipc 对象（无 URL 白名单，推断成立） | 真机待复核 |
+
+- probe8（1000010）新增：`module.json5` 的 `orientation: auto_rotation`；`onBackPress` 先 `accessBackward/backward`；Web `onAreaChange`；`onPageShow/onPageHide`；页面钩子记录 `resize/visibilitychange/pagehide/pageshow/popstate`。依据：ArkWeb FAQ arkweb-kit-faq-0007、arkts-routing 页面生命周期、ts-universal-component-area-change-event、module.json5 orientation（API 26.0.0）。
+- 移植要点：
+  - 返回键：原型要照 probe8 的写法，否则在前端里任何二级页按返回都会直接退出应用。
+  - 旋转：手机上是否允许横屏是产品决定；技术上前端能收到尺寸变化、不重载。
+  - V-19 的 `isSecureContext=true` 说明自定义 scheme 在这版 ArkWeb 上也算安全上下文；但 localStorage 不可用、IPC 无白名单仍是 Tauri 分支的硬伤。
+- 只能在真机定结论的：性能与内存（V-14/V-15）、受限权限（模拟器自动放行）、TEE/生物识别/NPU 相关、摄像头/麦克风类（V-18）。
+
+### V-17 / V-18 系统能力（probes/caps，模拟器；详表 `docs/audit/emu/run-01/caps/README.md`）
+
+| 能力 | 模拟器结果 | 结论 |
+|---|---|---|
+| 通知（Notification Kit） | 首次弹授权框，允许后 `publish ok`，通知中心看到「轻萃 · 同步完成」 | 通过 |
+| 朗读（Core Speech TTS） | 引擎建立、`speak complete` | 通过 |
+| 麦克风权限 | 弹窗（带我们写的理由）；拒绝 → `authResults=[-1]`，再请求不再弹窗；允许 → `[0]` | 拒绝路径通过；产品上要引导去设置 |
+| 语音识别（Core Speech ASR） | 引擎建立、`onStart/onComplete`；录音 0 字节（模拟器没有麦克风输入） | 识别效果要真机 |
+| 分享（Share Kit） | 系统分享面板正常弹出、可关闭 | 通过 |
+| OCR（Core Vision） | `code=1001400001`；官方「Core Vision Kit 暂不支持模拟器」 | 要真机 / 云真机 |
+| 文件夹授权（V-17） | `canIUse FolderSelection/FolderAuthorization` 都是 true，选择器能打开；自动化没能选中文件夹 | 未完成，待云真机或用户手机手动试；`FILE_ACCESS_PERSIST` 上架要申请受限权限（见 PUBLISH） |
+
+- 依据见 `probes/caps/entry/src/main/ets/pages/Index.ets` 文件头（select-user-file、file-persistpermission、notification-enable、text-notification、texttospeech-guide、speechrecognizer-guide、using-audiocapturer-for-recording、request-user-authorization、share-app-sharing-mode、core-vision-text-recognition，均 API 26.0.0）。
+
+## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — 两台真机 + 模拟器已测；真前端能从沙箱加载并进主页（第 6 次云调试修好锁屏）；WASM 流式加载已修（模拟器通过，真机待复核）
 
 - **真机结果（Mate 90，HarmonyOS 7.0.0.130；UA `OpenHarmony 7.0 … Chrome/144.0.0.0 … ArkWeb/7.0.0.117 Mobile`；截图 `docs/audit/device/run-01/10~15`）**。用的是不带真前端的探针包（87 KB）：带前端的 36 MB 包超过浏览器工具 25 MiB 的上传上限，V-05 真前端部分留到下次。
 
