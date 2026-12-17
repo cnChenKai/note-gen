@@ -79,7 +79,12 @@
     var payload = bin
       ? { __b64: bytesToB64(bin), headers: (options && options.headers) || {} }
       : (args || {});
-    return window.ohosBridge.call(cmd, JSON.stringify(payload)).then(function (txt) {
+    // Wrap first: on device (ArkWeb 7.0.0.114/.117) chaining .then directly on the Promise a javaScriptProxy
+    // method returns did not behave like a standard Promise (V-08 loop ran 1 round; the frontend got the raw
+    // '{"ok":..}' text instead of the parsed value and its app-lock check failed). Promise.resolve() fixed V-08.
+    // UNVERIFIED in the docs (arkts-basic-components-web-attributes javaScriptProxy, API 26.0.0, says only that
+    // a sync method may return a Promise); device runs: docs/audit/device/run-01, run-02.
+    return Promise.resolve(window.ohosBridge.call(cmd, JSON.stringify(payload))).then(function (txt) {
       var r = JSON.parse(txt);
       if (r.err !== undefined) throw r.err;
       var d = r.ok;

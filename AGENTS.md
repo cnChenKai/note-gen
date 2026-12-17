@@ -34,3 +34,4 @@
 - 工程命令：构建 `tools/build-hap.ps1`；环境 `. tools/env.ps1`。
 - 进度写 `docs/STATUS.md`；上架清单写 `docs/PUBLISH.md`。
 - 推送 fork：git -c credential.helper= -c "credential.helper=!gh auth git-credential" push fork <分支>（在 upstream/ 内；不改全局 git 配置）。
+- 命令行防卡住：每条命令前先设 `$env:GIT_PAGER='cat'; $env:PAGER='cat'`（只在本进程）；所有 git 命令都写 `git --no-pager`；所有长命令（构建、测试、签名、循环脚本）都给超时，不在后台丢下不管。2026-12-16 本机命令行两次卡死（连 `echo ok` 都超时），原因未查明，不要下结论。

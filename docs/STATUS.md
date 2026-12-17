@@ -29,15 +29,19 @@
 - **V-10 主机侧通过**：原子写（临时文件 + fsync + 改名）1000 次杀进程 0 损坏；直接写会坏笔记/设置；SQLite WAL 0 损坏
 - **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现；官方 tauri-apps 分支自身编不过（tao 与 openharmony-ability 新版不匹配），NoteGen 后端接不上
 
+- **V-20 云真机摸底完成**（docs/audit/verify/V-20.md）：187 台；PC/2in1 有 7 台（6 台 API 26），平板 11 台（5 台 API 26），全部优惠
+
 ## 在做
-- 云调试第 4 次：装 probe5（1000006，带内存版 store 和 IME 记录），做冷启动复测（localStorage 计数、"已解包"）、V-12 IME 冒烟、V-19 demo（1000005）装机
-- 之后：V-10 设备侧、V-12~V-18、V-20、V-21（按免费额度）
+- 下次云调试：装 probe6（1000007，shim 修了 Promise 链），确认前端越过锁屏；顺带做冷启动复测（升级安装后 localStorage 计数 ≥ 1、"already unpacked"）、V-12 IME 冒烟、V-19 demo（1000005）装机
+- 之后：V-10 设备侧、V-12~V-18、V-21（按免费额度）
 
 ## 阻塞
-- 云调试上传 HAP 要用户在浏览器工具的确认卡片上点同意；第 4 次会话两张卡片都过期，20 分钟会话已用掉（免费额度剩 280 分钟）
+- 开发者控制台登录失效，要用户重新登录（第 5 次会话结束后）
+- 云调试上传 HAP 要用户点同意确认卡片；第 4、5 次会话共 3 张卡片过期（免费额度剩 260 分钟）
+- 本机命令行再次卡住（连 `echo ok` 都超时），卡住前最后一条命令是不带 `--no-pager` 的 `git diff`；shim 修复与 probe6 版本号未提交
 
 ## 需要用户（到那一步再叫）
-- 云调试上传文件时点同意确认卡片
+- 重新登录开发者控制台；云调试上传文件时点同意确认卡片
 
 ## 已知问题
 - 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise
