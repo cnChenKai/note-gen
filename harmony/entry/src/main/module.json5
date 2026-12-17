@@ -1,1 +1,33 @@
-{"module":{"name":"entry","type":"entry","description":"$string:module_desc","mainElement":"EntryAbility","deviceTypes":["phone","tablet"],"requestPermissions":[{"name":"ohos.permission.INTERNET"}],"deliveryWithInstall":true,"installationFree":false,"pages":"$profile:main_pages","abilities":[{"name":"EntryAbility","srcEntry":"./ets/entryability/EntryAbility.ets","description":"$string:module_desc","icon":"$media:layered_image","label":"$string:app_name","startWindowIcon":"$media:startIcon","startWindowBackground":"$color:start_window_background","exported":true,"orientation":"auto_rotation_unspecified","skills":[{"entities":["entity.system.home"],"actions":["action.system.home"]}]}]}}
+{
+  // 依据: 「module.json5配置文件」 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/module-configuration-file (API 26.0.0)
+  //   deviceTypes: phone for M1 (tablet/2in1 layouts are M2). compressNativeLibs left at its default (false):
+  //   libentry.so is stored uncompressed and loaded in place on HarmonyOS 7.0+.
+  //   orientation auto_rotation_unspecified: follow the sensor within the system rotation lock.
+  // requestPermissions: INTERNET (system_grant) for plugin:http; the host policy keeps default use at 0 external
+  //   requests (bridge/HttpService.ets, web/WebAssets.ets). 「声明权限」 declare-permissions
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    "deviceTypes": ["phone"],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "requestPermissions": [{ "name": "ohos.permission.INTERNET" }],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:module_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:app_name",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        "exported": true,
+        "orientation": "auto_rotation_unspecified",
+        "skills": [{ "entities": ["entity.system.home"], "actions": ["action.system.home"] }]
+      }
+    ]
+  }
+}

@@ -4,7 +4,7 @@
   "bundleName": "com.mubibai.jotbrew",
   "vendor": "mubibai",
   "versionName": "0.1.0",
-  "versionCode": 1000000,
+  "versionCode": 1000100,
   "sloganZh": "随手丢料、AI 萃取",
   "descriptionZh": "轻萃是开源笔记 NoteGen 的鸿蒙移植。想到什么，就像往杯里丢原料一样随手记下，不管顺序，不管排版。整理交给 AI，慢慢萃取、冲煮，只留下干货。",
   "sloganEn": "Toss it in. Let AI brew it.",

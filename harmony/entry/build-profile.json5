@@ -1,1 +1,16 @@
-{"apiType":"stageMode","buildOption":{},"targets":[{"name":"default"}]}
+{
+  // 依据: 「配置CPP」externalNativeOptions (API 26.0.0)
+  // https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hmos-hvigor-cpp
+  "apiType": "stageMode",
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "",
+      // Devices: arm64-v8a. tools/build-app.ps1 -Abi x86_64 switches this line for the x86 emulator for one build
+      // (「设备支持类型」: 使用x86模拟器时需要编译出x86_64版本的so, API 26.0.0) and puts it back afterwards.
+      "abiFilters": ["arm64-v8a"]
+    }
+  },
+  "targets": [{ "name": "default" }]
+}
