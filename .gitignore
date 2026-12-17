@@ -34,3 +34,5 @@ probes/arkweb/entry/src/main/resources/rawfile/web/*
 !probes/arkweb/entry/src/main/resources/rawfile/web/probe/
 probes/v10-crash/target/
 probes/arkweb/entry/src/main/resources/rawfile/web.zip
+# 含开发者账号名的截图只留本机
+docs/audit/device/run-07/11-v21-cloudtest-form.png

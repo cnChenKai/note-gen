@@ -191,7 +191,7 @@
 |---|---|---|
 | V-03 Rust → N-API（x86_64） | ping、selfTest（47 ms）、catch_unwind、echoBytes 1 MB（3.40 ms）、slowTask 回调回到 JS 线程：**全部 PASS**；sqliteProbe 与真机一致 | 一致 |
 | V-05 真前端 | 183 个资源全命中，0 外部请求；解包 417 ms，PAGE-END 410 ms；进入 `/mobile/chat` | 一致（真机 230 ms / 315 ms） |
-| V-06 WASM 流式（probe7 修复） | 页面拿到 `application/wasm`，`instantiateStreaming` **成功**（返回 9） | 真机待复核 |
+| V-06 WASM 流式（probe7 修复） | 页面拿到 `application/wasm`，`instantiateStreaming` **成功**（返回 9） | 一致（第 7 次云调试） |
 | V-07 / V-08 | 同真机：所有 frame 看得到桥、只有本页能调；代理 1 MB p50 34.5 ms，端口 1 MB p50 17.8 ms；6000 条流 0 丢 0 乱序 | 一致 |
 | V-12 IME（小艺输入法 26 键） | 「你好」「世杰」上屏、退格正常；**无 composition 事件**，只有 `beforeinput/input insertText` | 一致 |
 | V-13 旋转 | `Emulator -rotation left`：Web 区域 366x408 → 809x186 vp，页面收到 `resize`、`screen.orientation=landscape-primary`，**不重载**；转回同样 | 模拟器先测 |
@@ -200,7 +200,7 @@
 | V-13 平板上的界面 | 前端在 1440 vp 宽的平板上仍进 **`/mobile/chat` 手机界面** | 原因见下 |
 | V-16 退后台 30 s | 进程号不变（6554），`onPageHide`/`onPageShow` 各 1 次，页面 `visibilitychange hidden→visible`，**不重载** | 真机同（第 1 次云调试） |
 | V-14 内存（PSS） | 主进程 249 MB + 渲染进程 261 MB（首页） | **只能看相对值**（官方：模拟器不适合测资源占用） |
-| V-19 demo（x86_64） | 能跑；`localStorage` 为 **null**（读源码的推断成立）；`isSecureContext=true`（推断"可能不是安全上下文"**不成立**）；invoke 1 KB 6.2 ms、1 MB 67.3 ms；srcdoc iframe 里看得到 ipc 对象（无 URL 白名单，推断成立） | 真机待复核 |
+| V-19 demo（x86_64） | 能跑；`localStorage` 为 **null**（读源码的推断成立）；`isSecureContext=true`（推断"可能不是安全上下文"**不成立**）；invoke 1 KB 6.2 ms、1 MB 67.3 ms；srcdoc iframe 里看得到 ipc 对象（无 URL 白名单，推断成立） | 一致（第 7 次云调试，1 MB 63 ms） |
 
 - probe8（1000010）新增：`module.json5` 的 `orientation: auto_rotation`；`onBackPress` 先 `accessBackward/backward`；Web `onAreaChange`；`onPageShow/onPageHide`；页面钩子记录 `resize/visibilitychange/pagehide/pageshow/popstate`。依据：ArkWeb FAQ arkweb-kit-faq-0007、arkts-routing 页面生命周期、ts-universal-component-area-change-event、module.json5 orientation（API 26.0.0）。
 - 移植要点：
@@ -224,7 +224,7 @@
 
 - 依据见 `probes/caps/entry/src/main/ets/pages/Index.ets` 文件头（select-user-file、file-persistpermission、notification-enable、text-notification、texttospeech-guide、speechrecognizer-guide、using-audiocapturer-for-recording、request-user-authorization、share-app-sharing-mode、core-vision-text-recognition，均 API 26.0.0）。
 
-## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — 两台真机 + 模拟器已测；真前端能从沙箱加载并进主页（第 6 次云调试修好锁屏）；WASM 流式加载已修（模拟器通过，真机待复核）
+## V-05 / V-06 / V-07 / V-08 ArkWeb 探针 — 两台真机 + 模拟器已测；真前端能从沙箱加载并进主页（第 6 次云调试修好锁屏）；WASM 流式加载已修（模拟器和真机都通过，第 7 次云调试）
 
 - **真机结果（Mate 90，HarmonyOS 7.0.0.130；UA `OpenHarmony 7.0 … Chrome/144.0.0.0 … ArkWeb/7.0.0.117 Mobile`；截图 `docs/audit/device/run-01/10~15`）**。用的是不带真前端的探针包（87 KB）：带前端的 36 MB 包超过浏览器工具 25 MiB 的上传上限，V-05 真前端部分留到下次。
 
@@ -363,6 +363,36 @@
     - **NoteGen 的桌面依赖**：openssl-sys（reqwest、reqwest_dav、reqwest-websocket、tauri-plugin-http、updater 默认 TLS）、pipewire/libspa 与 wayland（xcap 截图、clipboard-manager）、nix（keyring、notification、opener、single-instance）。要上鸿蒙得逐个加 cfg 排除或换掉。
   - 结论（构建这一问）：**官方 tauri-apps 分支目前自身不一致，NoteGen 后端接不上。** 只有 demo 用的 richerfu 分支组合（tauri 2.8.5，钉死版本）能编；NoteGen 锁的是 tauri 2.11.6，要退到 2.8 并改掉一批桌面插件，工作量不比路线 B 的核心拆分小。V-19 在构建上到此为止（限时内），剩下用 demo 包在真机上回答"能否运行、IPC 是否通、localStorage/安全上下文"，等签名。
 - 依据：DOM Storage 默认值 arkts-basic-components-web-attributes；scheme 选项 capi-arkweb-scheme-handler-h；JS 代理注入所有 frame arkts-basic-components-web-attributes；均经官方知识 MCP（API 26.0.0）。
+
+---
+
+## 云真机复核（第 7 次云调试，2026-12-17，OSTA O1 Pro 7.0.0.115；详见 `docs/audit/device/run-07/README.md`）
+
+两段会话（15:11–15:51、16:04–16:20），全部在免费额度内，没有付费。按 versionCode 从小到大装了 V-19 demo（1000009）、probe9（1000013）、caps3（1000014）。
+
+| 项 | 云真机结果 | 结论 |
+|---|---|---|
+| V-06 WASM 流式 | `instantiateStreaming` 成功（Content-Type `application/wasm`） | 第 6 次会话的修复在真机确认 |
+| V-13 返回键 | 前端二级页按 Back 退回网页历史，不退出应用 | probe8/probe9 的写法在真机确认 |
+| V-08 代理 1 MB | p50 67 ms（单次会话） | 仍是端口比代理快，大数据走端口不变 |
+| V-19 demo | `isSecureContext=true`；localStorage null；invoke 1 MB 63 ms；srcdoc iframe 能用 ipc | 与模拟器一致 |
+| V-17 受限权限 | 声明 `FILE_ACCESS_PERSIST` 的 release 包能装 | 上架仍要申请受限权限（PUBLISH） |
+| V-18 OCR | 807 ms，文字正确 | 通过 |
+| V-18 通知 / 麦克风权限 / 朗读 / 分享 | 都正常 | 通过 |
+| V-18 语音识别 | 引擎能用，云真机没有声音输入 | 识别效果移到开发阶段 |
+
+**移到开发阶段（用户 2026-12-17 决定）**：选文件夹（V-17）、有声音的语音识别（V-18）、真机性能（V-14/V-15）、用户实机安装、2in1 上的 V-13、V-21 上架预演。朗读和分享已在第 2 段会话测过并通过，不在此列。
+
+## V-21 上架预演 — 移到开发阶段（延后到正式版 HAP，只选 1 台优惠机型）
+
+- 用户决定（2026-12-17）：等正式版 HAP 再提交，到时只选 1 台优惠机型（约 310 分钟，在每天赠送的 600 分钟内）。这次没有提交。
+- 只读看过的流程（AGC → 云测试 → 创建测试任务 →「新增测试任务」页）：
+  1. 测试对象：上传 Release 包（HAP、APK、RPK、AAB、APP，单个不超过 4 GB），或选已有应用；选应用分类。
+  2. 测试任务：任务名称（最多 64 字）；测试场景选「上架测试」，测试范围固定勾选 兼容性 15 + 稳定性 120 + 性能 75 + 功耗 40 + UX 60 分钟，单设备预估 **310 分钟**；「隐私」可另选。另一个选项是「自定义测试」。
+  3. 预置条件（可选）：登录账号与密码的资源 ID/xPath、自定义指令（点击等）。我们的应用不需要登录，可不填。
+  4. 下一步：选择测试设备，再提交。
+- 费用：1 台 = 310 分钟，在每天 600 分钟免费额度内；选 2 台 = 620 分钟，超出免费额度，会产生费用（当时「按量付费」未开通、套餐 0 分钟）。
+- 该页截图含开发者账号名，只留在本机，不入库。
 
 ---
 
