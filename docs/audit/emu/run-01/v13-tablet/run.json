@@ -1,0 +1,12 @@
+{
+  "hap": "C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\arkweb\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap",
+  "size": 10470617,
+  "target": "127.0.0.1:5555",
+  "uninstall": "[Info]App uninstall path: msg:error: failed to uninstall bundle. code:9568386 error: uninstall missing installed bundle. \r\r\nAppMod finish",
+  "install": "[Info]App install path:C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\arkweb\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap msg:install bundle successfully. \r\nAppMod finish",
+  "start": "start ability successfully.",
+  "waited": 95,
+  "screenCap": "ScreenCap saved to /data/local/tmp/jb-5af545.png",
+  "recv": "FileTransfer finish, Size:570628, File count = 1, time:29ms rate:19676.83kB/s",
+  "bundle": "\"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 1000013, \"versionName\": \"0.1.0-probe9\" \"compatibleVersion\": 260000026, \"versionCode\": 1000013, \"targetVersion\": 260000026, \"versionCode\": 1000013, \"versionName\": \"0.1.0-probe9\""
+}

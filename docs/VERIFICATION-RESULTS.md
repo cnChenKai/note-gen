@@ -196,6 +196,8 @@
 | V-12 IME（小艺输入法 26 键） | 「你好」「世杰」上屏、退格正常；**无 composition 事件**，只有 `beforeinput/input insertText` | 一致 |
 | V-13 旋转 | `Emulator -rotation left`：Web 区域 366x408 → 809x186 vp，页面收到 `resize`、`screen.orientation=landscape-primary`，**不重载**；转回同样 | 模拟器先测 |
 | V-13 返回键 | 前端里切到「写作」后按 Back：`V13 back -> web history`，页面 `popstate`，回到 `/mobile/chat` | 模拟器先测 |
+| V-13 平板（jb_tablet_26，2880x1920，probe9） | 横屏 Web 区域 1440x491 vp，竖屏旋转后 960x755，`resize` 送到页面，**不重载**；UA 为 `Tablet; OpenHarmony 7.0` | 模拟器先测 |
+| V-13 平板上的界面 | 前端在 1440 vp 宽的平板上仍进 **`/mobile/chat` 手机界面** | 原因见下 |
 | V-16 退后台 30 s | 进程号不变（6554），`onPageHide`/`onPageShow` 各 1 次，页面 `visibilitychange hidden→visible`，**不重载** | 真机同（第 1 次云调试） |
 | V-14 内存（PSS） | 主进程 249 MB + 渲染进程 261 MB（首页） | **只能看相对值**（官方：模拟器不适合测资源占用） |
 | V-19 demo（x86_64） | 能跑；`localStorage` 为 **null**（读源码的推断成立）；`isSecureContext=true`（推断"可能不是安全上下文"**不成立**）；invoke 1 KB 6.2 ms、1 MB 67.3 ms；srcdoc iframe 里看得到 ipc 对象（无 URL 白名单，推断成立） | 真机待复核 |
@@ -205,6 +207,7 @@
   - 返回键：原型要照 probe8 的写法，否则在前端里任何二级页按返回都会直接退出应用。
   - 旋转：手机上是否允许横屏是产品决定；技术上前端能收到尺寸变化、不重载。
   - V-19 的 `isSecureContext=true` 说明自定义 scheme 在这版 ArkWeb 上也算安全上下文；但 localStorage 不可用、IPC 无白名单仍是 Tauri 分支的硬伤。
+  - 平板/电脑会显示手机界面：上游 `src/lib/check.ts` 的 `isMobileDevice()` 把 `platform() === 'ohos'` 一律当手机，`src/app/page.tsx` 据此进 `/mobile/chat`。我们的 shim 报 `platform: 'ohos'`，所以平板、2in1 都会进手机界面。要在平板/电脑上用桌面布局，得让 shim 按设备类型（`deviceInfo.deviceType`）报，或改前端判断条件（产品决定：平板用哪套界面）。
 - 只能在真机定结论的：性能与内存（V-14/V-15）、受限权限（模拟器自动放行）、TEE/生物识别/NPU 相关、摄像头/麦克风类（V-18）。
 
 ### V-17 / V-18 系统能力（probes/caps，模拟器；详表 `docs/audit/emu/run-01/caps/README.md`）
