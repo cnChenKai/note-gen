@@ -1,0 +1,21 @@
+# V-03 probe: Rust staticlib linked by NDK CMake into libentry.so.
+# Pulls in the full V-02 dependency set (core-v02 as rlib) so the device test
+# exercises SQLite/ring/getrandom etc., not just a trivial function.
+[package]
+name = "ng-v03"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+core-v02 = { path = "../../../core-v02" }
+ring = "0.17"
+v09-sqlite = { path = "../../v09-sqlite" }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1

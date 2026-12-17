@@ -1,0 +1,17 @@
+href: tauri://localhost/
+origin: tauri://localhost
+userAgent: Mozilla/5.0 (Phone; OpenHarmony 7.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36  ArkWeb/7.0.0.105 Mobile
+isSecureContext: true
+crypto.subtle: object
+crypto.randomUUID: ok b058e743-164c-4f66-ac17-33f19492b067
+subtle.digest: ok 32
+localStorage: ERR TypeError: Cannot read properties of null (reading 'setItem')
+sessionStorage: ok 1
+indexedDB: ok open
+navigator.clipboard: object
+window.ipc (wry proxy): object
+__TAURI_INTERNALS__: object
+invoke greet: ok Hello, v19! You've been greeted from Rust!
+invoke 1024B: ok 1063 6.2ms
+invoke 1048576B: ok 1048615 67.3ms
+iframe srcdoc ipc: ok object

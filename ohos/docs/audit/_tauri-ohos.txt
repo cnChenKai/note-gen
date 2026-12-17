@@ -1,0 +1,134 @@
+== wry PR 1607 body
+<!--
+Before submitting a PR, please read https://github.com/tauri-apps/tauri/blob/dev/.github/CONTRIBUTING.md#pull-request-guidelines
+
+1. Give the PR a descriptive title.
+
+  Examples of good title:
+    - fix(windows): fix race condition in navigation handler
+    - docs: update docstrings
+    - feat: add `Window::set_fullscreen`
+
+  Examples of bad title:
+    - fix #7123
+    - update docs
+    - fix bugs
+
+2. If there is a related issue, reference it in the PR text, e.g. closes #123.
+3. If this change requires a new version, then add a change file in `.changes` directory with the appropriate bump, see https://github.com/tauri-apps/wry/blob/dev/.changes/readme.md
+4. Ensure that all your commits are signed https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits
+5. Ensure `cargo test` passes.
+6. Open as a draft PR if your work is still in progress.
+-->
+
+https://github.com/tauri-apps/wry/pull/1595
+== wry pr files
+.changes/ohos.md +5
+Cargo.lock +380
+Cargo.toml +8
+build.rs +2
+src/error.rs +4
+src/lib.rs +75
+src/ohos/mod.rs +279
+src/web_context.rs +9
+== tauri branch version
+arget_os = "openbsd", target_os = "netbsd", t
+ot(target_env = "ohos")))'.dependencies]
+muda
+y", target_os = "freebsd", target_os = "openb
+"ohos")))'.dependencies]
+gtk = { version = "0
+= "android", target_env = "ohos", all(target_
+g(target_env = "ohos")'.dependencies]
+openhar
+rmony-contrib/openharmony-ability.git" }
+open
+hub.com/harmony-contrib/openharmony-ability.g
+== tauri-demo issues
+#21 open 2026-09-29 registerMainThreadDispatcher娉ㄥ唽鐨勫洖璋冩敹涓嶅埌鍏ュ弬
+#20 closed 2026-08-07 chore: pin openharmony-ability to 295a276a
+#19 closed 2026-07-14 How to debug
+#18 open 2026-07-11 Plugin demo with ArkTS calling
+#17 open 2026-07-08 寮€灞忛棯榛戠晫闈?#16 closed 2026-07-05 feat: add rs call arkts demo
+#15 closed 2026-07-02 Plugin demo with ArkTS / C API calling
+#14 closed 2026-06-25 feat: add plugin demo
+#13 closed 2026-06-21 New version contains Car & TV
+#12 closed 2026-06-21 Add 'tv' and 'car' device types to module.json5
+#11 closed 2026-06-11 Request a demo for the tauri plugin implementation
+#10 closed 2026-06-08 fix: the latest version build failed
+#9 closed 2026-06-07 璺戜笉璧锋潵浜?#8 closed 2026-06-07 failed to request http://localhost:1420
+#7 open 2026-05-08 璇烽棶Stronghold鎻掍欢鏄惁鍙互杩愯?
+== tauri-ohos-test readme
+# Tauri prototype for OpenHarmony/HarmonyNext
+
+
+![Image](./fixture/screenshot_20260415_0057
+00_com.chest.tauri_ohos_test.jpg)
+
+## Setup
+
+
+1. Install tauri-cli and ohrs from git.
+
+```b
+ash
+cargo install tauri-cli --git https://git
+hub.com/tauri-apps/tauri --branch feat/open-h
+armony
+
+cargo install ohrs
+```
+
+2. Clone the 
+repo
+
+```bash
+git clone https://github.com/is
+latri/tauri-ohos-test.git
+```
+
+3. Install the
+ dependencies.
+
+```bash
+npm i
+
+cd src-tauri &
+& cargo fetch
+```
+
+## Build and run
+
+Build wi
+th tauri-cli.
+
+```bash
+cd src-tauri && cargo 
+tauri ohos build
+```
+
+
+## Note
+
+ 1. `libentry
+.so` is a template library and you can ignore
+ it.
+ 2. `RustAbility` will forward lifecycle
+ automatically.
+ 3. The frontend API test boa
+rd currently covers runtime(core), app, path,
+ filesystem, event, webview, and window/monit
+or APIs.
+
+
+== tauri PRs mention ohos
+#16804 open 2026-12-14 fix(tauri-build): detect the OpenHarmony target at build script runtime
+#16217 open 2026-10-06 fix(ohos): synchronize HAP application versions
+#16185 open 2026-09-30 feat(ohos): expose native device fold state
+#7287 open 2026-11-05 [feat] Add support for Huawei WebView / HarmonyOS
+#16161 open 2026-09-30 fix(ohos): support immersive layouts and reading safe-area insets
+#16764 closed 2026-12-09 feat(ohos): OpenHarmony/HarmonyOS runtime and build support
+#16151 open 2026-10-24 fix(ohos): use app name and generate icons with tauri icon
+#16206 open 2026-10-17 fix(ohos): select platform config and preserve native build target
+#16171 open 2026-10-17 feat(ohos): bridge native plugin calls and Ability sandbox paths
+#16694 open 2026-12-01 When will the OpenHarmony branch be merged into the main branch?

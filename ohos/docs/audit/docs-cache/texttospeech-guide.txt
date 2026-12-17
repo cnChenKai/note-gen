@@ -1,0 +1,350 @@
+# objectId=texttospeech-guide catalog=harmonyos-guides title=文本转语音 version=V257 updated=2026-09-23 02:54:26 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/texttospeech-guide
+文本转语音
+       Core Speech Kit支持将一篇不超过10000字符数的中英文文本（简体中文、繁体中文、数字、英文）合成为语音，并以选定音色进行播报。
+    开发者可对播报的策略进行设置，包括单词播报、数字播报、静音停顿、汉字发音策略。
+              场景介绍
+     手机/平板等设备在无网状态下，系统应用无障碍（屏幕朗读）接入文本转语音能力，为视障人士或不方便阅读场景提供播报能力。
+
+              约束与限制
+                                   AI能力	         约束
+                               文本转语音	                   - 支持的语种类型：中文、英文。（简体中文、繁体中文、中文语境下的英文）
+          - 支持的音色类型：聆小珊女声音色、英语（美国）劳拉女声音色、凌飞哲男声音色。
+          - 文本长度：不超过10000字符数。
+
+              开发步骤
+                  在使用文本转语音时，将实现文本转语音相关的类添加至工程。
+       import { textToSpeech } from '@kit.CoreSpeechKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+             调用createEngine接口，创建TextToSpeechEngine实例。
+       createEngine接口提供了两种调用形式，当前以其中一种作为示例，其他方式可参考API参考。
+       let ttsEngine: textToSpeech.TextToSpeechEngine;
+
+// 设置创建引擎参数
+let extraParam: Record<string, Object> = {'style': 'interaction-broadcast', 'locate': 'CN', 'name': 'EngineName'};
+let initParamsInfo: textToSpeech.CreateEngineParams = {
+  language: 'zh-CN',
+  person: 0,
+  online: 1,
+  extraParams: extraParam
+};
+
+// 调用createEngine方法
+textToSpeech.createEngine(initParamsInfo, (err: BusinessError,
+                                           textToSpeechEngine: textToSpeech.TextToSpeechEngine) => {
+  if (!err) {
+    console.info('Succeeded in creating engine');
+    // 接收创建引擎的实例
+    ttsEngine = textToSpeechEngine;
+  } else {
+    console.error(`Failed to create engine. Code: ${err.code}, message: ${err.message}.`);
+  }
+});
+
+             得到TextToSpeechEngine实例对象后，实例化SpeakParams对象、SpeakListener对象，并传入待合成及播报的文本originalText，调用speak接口进行播报。
+       // 设置speak的回调信息
+let speakListener: textToSpeech.SpeakListener = {
+  // 开始播报回调
+  onStart(requestId: string, response: textToSpeech.StartResponse) {
+    console.info(`onStart, requestId: ${requestId} response: ${JSON.stringify(response)}`);
+  },
+  // 合成完成及播报完成回调
+  onComplete(requestId: string, response: textToSpeech.CompleteResponse) {
+    console.info(`onComplete, requestId: ${requestId} response: ${JSON.stringify(response)}`);
+  },
+  // 停止播报回调
+  onStop(requestId: string, response: textToSpeech.StopResponse) {
+    console.info(`onStop, requestId: ${requestId} response: ${JSON.stringify(response)}`);
+  },
+  // 返回音频流
+  onData(requestId: string, audio: ArrayBuffer, response: textToSpeech.SynthesisResponse) {
+    console.info(`onData, requestId: ${requestId} sequence: ${JSON.stringify(response)} audio: ${JSON.stringify(audio)}`);
+  },
+  // 错误回调
+  onError(requestId: string, errorCode: number, errorMessage: string) {
+    console.error(`onError, requestId: ${requestId} errorCode: ${errorCode} errorMessage: ${errorMessage}`);
+  }
+};
+// 设置回调
+ttsEngine.setListener(speakListener);
+// 设置播报内容
+let originalText: string = 'Hello HarmonyOS';
+// 设置播报相关参数
+let extraParam: Record<string, Object> = {
+ 'queueMode': 0,
+ 'speed': 1,
+ 'volume': 2,
+ 'pitch': 1,
+ 'languageContext': 'zh-CN',
+ 'audioType': 'pcm',
+ 'soundChannel': 3,
+ 'playType': 1
+};
+let speakParams: textToSpeech.SpeakParams = {
+  requestId: '123456', // requestId在同一实例内仅能用一次，请勿重复设置
+  extraParams: extraParam
+};
+// 调用播报方法
+// 开发者可以通过修改speakParams主动设置播报策略
+try {
+  ttsEngine.speak(originalText, speakParams);
+} catch (err) {
+  console.error(`error code: ${err.code}, message: ${err.message}.`);
+}
+
+             （可选）当需要停止合成及播报时，可调用stop接口。
+       ttsEngine.stop();
+
+             （可选）当需要查询文本转语音服务是否处于忙碌状态时，可调用isBusy接口。
+       ttsEngine.isBusy();
+
+             （可选）当需要查询支持的语种音色信息时，可调用listVoices接口。
+       listVoices接口提供了两种调用形式，当前以其中一种作为示例，其他方式可参考API参考。
+       // 在组件中声明并初始化字符串voiceInfo
+@State voiceInfo: string = '';
+
+// 设置查询相关参数
+let voicesQuery: textToSpeech.VoiceQuery = {
+  requestId: '12345678', // requestId在同一实例内仅能用一次，请勿重复设置
+  online: 1
+};
+// 调用listVoices方法，以callback返回
+ttsEngine.listVoices(voicesQuery, (err: BusinessError, voiceInfo: textToSpeech.VoiceInfo[]) => {
+  if (!err) {
+    // 接收目前支持的语种音色等信息
+    this.voiceInfo = JSON.stringify(voiceInfo);
+    console.info(`Succeeded in listing voices, voiceInfo is ${this.voiceInfo}`);
+  } else {
+    console.error(`Failed to list voices. Code: ${err.code}, message: ${err.message}`);
+  }
+});
+
+              设置播报策略
+     由于不同场景下，模型自动判断所选择的播报策略可能与实际需求不同，此章节提供对于播报策略进行主动设置的方法。
+                         以下取值说明均为有效取值，若所使用的数值在有效取值之外则播报结果可能与预期不符，并产生错误的播报结果。
+
+              [h2]设置单词播报方式
+     文本格式：[hN] (N=0/1/2)
+     N取值说明：
+                                   取值	         说明
+                               0	         智能判断单词播放方式。默认值为0。
+                 1	         逐个字母进行播报。
+                 2	         以单词方式进行播报。
+
+     文本示例：
+     'hello[h1] world'
+     hello使用单词发音，world及后续单词将会逐个字母进行发音。
+
+              [h2]设置数字播报策略
+     格式：[nN] (N=0/1/2)
+     N取值说明：
+                                   取值	         说明
+                               0	         智能判断数字处理策略。默认值为0。
+                 1	         作为号码逐个数字播报。
+                 2	         作为数值播报。超过18位数字不支持，自动按逐个数字进行播报。
+
+     文本示例：
+     '[n2]123[n1]456[n0]'
+     其中，123将会按照数值播报，456则会按照号码播报，而后的文本中的数字，均会自动判断。
+
+              [h2]插入静音停顿
+     格式：[pN]
+     描述：N为无符号整数，单位为ms。
+     文本示例：
+     '你好[p500]小艺'
+     该句播报时，将会在“你好”后插入500ms的静音停顿。
+
+              [h2]指定汉字发音
+     汉字的声调，通过在拼音后接一位数字1~5分别表示阴平、阳平、上声、去声和轻声5个声调。
+     格式：[=MN]
+     描述：M表示拼音，N表示声调。
+     N取值说明：
+                                   取值	         说明
+                               1	         阴平
+                 2	         阳平
+                 3	         上声
+                 4	         去声
+                 5	         轻声
+
+     文本示例：
+     '着[=zhuo2]手'
+     “着”字将读作“zhuó”。
+
+              开发实例
+     点击按钮，播报一段文本。
+
+              [h2]Index.ets
+     import { textToSpeech } from '@kit.CoreSpeechKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { PromptAction, UIContext } from '@kit.ArkUI';
+import { TreeMap } from '@kit.ArkTS';
+import { fileIo } from '@kit.CoreFileKit';
+import PcmPlayer from './PcmPlayer';
+import { audio } from '@kit.AudioKit';
+import { Context } from '@kit.AbilityKit';
+
+const TAG: string = 'TtsDemo';
+let ttsEngine: textToSpeech.TextToSpeechEngine;
+let bufferLength: number = 0;
+let engineCreated: boolean = false;
+
+// 定义一个函数来拼接ArrayBuffer
+function concatenateArrayBuffers(buffers: ArrayBuffer[]): ArrayBuffer {
+  const totalLength = buffers.reduce((sum, buffer) => sum + buffer.byteLength, 0);
+  const concatenatedBuffer = new ArrayBuffer(totalLength);
+  let offset = 0;
+  for (const buffer of buffers) {
+    const uint8Array = new Uint8Array(buffer);
+    new Uint8Array(concatenatedBuffer, offset, uint8Array.length).set(uint8Array);
+    offset += uint8Array.length;
+  }
+  return concatenatedBuffer;
+}
+
+@Entry
+@Component
+struct Index {
+  @State createCount: number = 0;
+  // 设置播报内容
+  @State originalText: string = '\n\t\t古人学问无遗力，少壮工夫老始成；\n\t\t' + '纸上得来终觉浅，绝知此事要躬行。\n\t\t';
+  @State uiContext: UIContext = this.getUIContext();
+  @State promptAction: PromptAction = this.uiContext.getPromptAction();
+  private pcmData: TreeMap<number, Uint8Array> = new TreeMap();
+  private pcmPlayer: PcmPlayer = new PcmPlayer();
+
+  build() {
+    Column() {
+      Scroll() {
+        Column() {
+          TextArea({ placeholder: 'Please enter tts original text', text: `${this.originalText}` })
+            .margin(20)
+            .focusable(false)
+            .border({ width: 5, color: 0x317AE7, radius: 10, style: BorderStyle.Dotted })
+            .onChange((value: string) => {
+              this.originalText = value;
+              console.info(TAG, 'original text: ' + this.originalText);
+            })
+
+          Button() {
+            Text('CreateEngine')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            engineCreated = true;
+            this.createCount++;
+            console.info(`createByCallback: createCount:${this.createCount}`);
+            this.createByCallback();
+            try {
+              this.promptAction.showToast({
+                message: 'CreateEngine success!',
+                duration: 2000
+              });
+            } catch (error) {
+              let message = (error as BusinessError).message;
+              let code = (error as BusinessError).code;
+              console.error(`showToast args error code is ${code}, message is ${message}`);
+            }
+          })
+
+          Button() {
+            Text('speak')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            if (engineCreated) {
+              try {
+                this.speak();
+                try {
+                  this.promptAction.showToast({
+                    message: 'start speaking',
+                    duration: 2000
+                  });
+                } catch (error) {
+                  let message = (error as BusinessError).message;
+                  let code = (error as BusinessError).code;
+                  console.error(`showToast args error code is ${code}, message is ${message}`);
+                }
+              } catch (err) {
+                try {
+                  this.promptAction.showToast({
+                    message: 'start speaking failed',
+                    duration: 2000
+                  });
+                } catch (error) {
+                  let message = (error as BusinessError).message;
+                  let code = (error as BusinessError).code;
+                  console.error(`showToast args error code is ${code}, message is ${message}`);
+                }
+              }
+            } else {
+              try {
+                this.promptAction.showToast({
+                  message: 'The engine has not been created',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+                let code = (error as BusinessError).code;
+                console.error(`showToast args error code is ${code}, message is ${message}`);
+              }
+            }
+          })
+
+          Button() {
+            Text('speakOnData')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            if (engineCreated) {
+              try {
+                void this.speakOnData();
+                try {
+                  this.promptAction.showToast({
+                    message: 'start speakOnData',
+                    duration: 2000
+                  });
+                } catch (error) {
+                  let message = (error as BusinessError).message;
+                  let code = (error as BusinessError).code;
+                  console.error(`showToast args error code is ${code}, message is ${message}`);
+                }
+              } catch (err) {
+                try {
+                  this.promptAction.showToast({
+                    message: 'start speakOnData failed',
+                    duration: 2000
+                  });
+                } catch (error) {
+                  let message = (error as BusinessError).message;
+                  let code = (error as BusinessError).code;
+                  console.error(`showToast args error code is ${code}, message is ${message}`);
+                }
+              }
+            } else {
+              try {
+                this.promptAction.showToast({
+                  message: 'The engine has not been created',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+            
+...[truncated, total 28338 chars]

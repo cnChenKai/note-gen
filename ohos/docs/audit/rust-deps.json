@@ -1,0 +1,4487 @@
+{
+  "generatedBy": "tools/audit/audit-rust.mjs",
+  "target": {
+    "target_os": "linux",
+    "target_env": "ohos",
+    "target_family": "unix",
+    "target_vendor": "unknown",
+    "target_arch": "aarch64",
+    "target_pointer_width": "64",
+    "target_endian": "little",
+    "_flags": [
+      "unix"
+    ]
+  },
+  "package": {
+    "name": "note-gen",
+    "version": "0.1.0",
+    "description": "A Tauri App",
+    "authors": [
+      "codexu"
+    ],
+    "edition": "2021",
+    "rust-version": "1.88"
+  },
+  "rustVersion": "1.88",
+  "patch": [
+    {
+      "registry": "crates-io",
+      "name": "tauri-plugin-clipboard",
+      "path": "vendor/tauri-plugin-clipboard"
+    }
+  ],
+  "vendor": [
+    "tauri-plugin-clipboard"
+  ],
+  "segments": [
+    {
+      "cond": null,
+      "kind": "dependencies",
+      "evalOhos": true,
+      "deps": [
+        "tauri",
+        "tauri-plugin-shell",
+        "serde",
+        "serde_json",
+        "serde_json_canonicalizer",
+        "serde_yaml",
+        "tauri-plugin-store",
+        "tauri-plugin-fs",
+        "tauri-plugin-dialog",
+        "tauri-plugin-http",
+        "tauri-plugin-os",
+        "tauri-plugin-single-instance",
+        "urlencoding",
+        "percent-encoding",
+        "fuzzy-matcher",
+        "rayon",
+        "tokio",
+        "tokio-util",
+        "reqwest",
+        "reqwest-websocket",
+        "futures-util",
+        "url",
+        "reqwest_dav",
+        "tauri-plugin-opener",
+        "tauri-plugin-clipboard-manager",
+        "uuid",
+        "zip",
+        "sha2",
+        "chacha20poly1305",
+        "x25519-dalek",
+        "argon2",
+        "hkdf",
+        "rand_core",
+        "sqlx",
+        "base64",
+        "anydoc",
+        "unicode-normalization",
+        "ring",
+        "semver",
+        "regex",
+        "tauri-plugin-notification",
+        "tauri-plugin-sql"
+      ]
+    },
+    {
+      "cond": null,
+      "kind": "build-dependencies",
+      "evalOhos": true,
+      "deps": [
+        "tauri-build",
+        "tauri-utils"
+      ]
+    },
+    {
+      "cond": "cfg(any(target_os = \"macos\", target_os = \"ios\", target_os = \"linux\", target_os = \"android\"))",
+      "kind": "dependencies",
+      "evalOhos": true,
+      "deps": [
+        "rustix"
+      ]
+    },
+    {
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "kind": "dependencies",
+      "evalOhos": true,
+      "deps": [
+        "portable-pty",
+        "axum",
+        "tauri-plugin-deep-link",
+        "tauri-plugin-global-shortcut",
+        "tauri-plugin-updater",
+        "tauri-plugin-window-state",
+        "tauri-plugin-clipboard",
+        "xcap",
+        "reqwest_dav",
+        "tauri-plugin-process",
+        "machine-uid",
+        "font-kit",
+        "tauri-plugin-autostart",
+        "trash",
+        "tauri"
+      ]
+    },
+    {
+      "cond": "cfg(target_os = \"windows\")",
+      "kind": "dependencies",
+      "evalOhos": false,
+      "deps": [
+        "keyring",
+        "winreg",
+        "windows",
+        "webview2-com",
+        "windows"
+      ]
+    },
+    {
+      "cond": "cfg(target_os = \"android\")",
+      "kind": "dependencies",
+      "evalOhos": false,
+      "deps": [
+        "openssl"
+      ]
+    },
+    {
+      "cond": "cfg(target_os = \"macos\")",
+      "kind": "dependencies",
+      "evalOhos": false,
+      "deps": [
+        "block2",
+        "core-graphics",
+        "objc2-app-kit",
+        "objc2-web-kit"
+      ]
+    },
+    {
+      "cond": "cfg(any(target_os = \"macos\", target_os = \"ios\"))",
+      "kind": "dependencies",
+      "evalOhos": false,
+      "deps": [
+        "objc2",
+        "objc2-foundation",
+        "objc2-store-kit"
+      ]
+    },
+    {
+      "cond": "cfg(target_os = \"linux\")",
+      "kind": "dependencies",
+      "evalOhos": true,
+      "deps": [
+        "keyring"
+      ]
+    }
+  ],
+  "directDeps": [
+    {
+      "crate": "tauri",
+      "alias": "tauri",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.11.6",
+      "requested": "=2.11.6",
+      "features": [
+        "macos-private-api",
+        "protocol-asset",
+        "image-png",
+        "devtools",
+        "tray-icon",
+        "unstable"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/analytics.rs",
+        "src/android_cloud_folder.rs",
+        "src/android_ocr.rs",
+        "src/apple_sync_credentials.rs",
+        "src/app_setup.rs",
+        "src/article_search.rs",
+        "src/backup.rs",
+        "src/backup_manager.rs",
+        "src/bm25_index.rs",
+        "src/browser.rs",
+        "src/cloud_folder_sync.rs",
+        "src/database_recovery.rs",
+        "src/deep_link.rs",
+        "src/device.rs",
+        "src/document_parser.rs",
+        "src/file_open.rs",
+        "src/fonts.rs",
+        "src/fuzzy_search.rs",
+        "src/initial_setup.rs",
+        "src/ios_ocr.rs",
+        "src/lib.rs",
+        "src/local_mcp.rs",
+        "src/main.rs",
+        "src/mcp.rs",
+        "src/mcp_runtime.rs",
+        "src/microsoft_oauth.rs",
+        "src/mobile_system_bars.rs",
+        "src/notion_import.rs",
+        "src/ocr_packages.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/printing.rs",
+        "src/quick_record.rs",
+        "src/record_file.rs",
+        "src/record_transaction.rs",
+        "src/remote_skills.rs",
+        "src/screenshot.rs",
+        "src/screenshot_cleanup.rs",
+        "src/self_hosted_crypto.rs",
+        "src/self_hosted_files.rs",
+        "src/self_hosted_security.rs",
+        "src/skills.rs",
+        "src/skill_runtime.rs",
+        "src/statusbar.rs",
+        "src/storefront.rs",
+        "src/system_permissions.rs",
+        "src/system_trash.rs",
+        "src/tray.rs",
+        "src/vector_search.rs",
+        "src/web_clipper.rs",
+        "src/window.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-shell",
+      "alias": "tauri-plugin-shell",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "serde",
+      "alias": "serde",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.0.229",
+      "requested": "1",
+      "features": [
+        "derive"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/analytics.rs",
+        "src/android_cloud_folder.rs",
+        "src/android_ocr.rs",
+        "src/article_search.rs",
+        "src/backup_manager.rs",
+        "src/bm25_index.rs",
+        "src/browser.rs",
+        "src/cloud_folder_sync.rs",
+        "src/deep_link.rs",
+        "src/document_parser.rs",
+        "src/fonts.rs",
+        "src/fuzzy_search.rs",
+        "src/ios_ocr.rs",
+        "src/local_mcp.rs",
+        "src/mcp_runtime.rs",
+        "src/microsoft_oauth.rs",
+        "src/mobile_system_bars.rs",
+        "src/ocr_packages.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/record_file.rs",
+        "src/record_transaction.rs",
+        "src/remote_skills.rs",
+        "src/screenshot.rs",
+        "src/self_hosted_crypto.rs",
+        "src/self_hosted_files.rs",
+        "src/skills.rs",
+        "src/skill_runtime.rs",
+        "src/system_permissions.rs",
+        "src/tray.rs",
+        "src/vector_search.rs",
+        "src/web_clipper.rs"
+      ]
+    },
+    {
+      "crate": "serde_json",
+      "alias": "serde_json",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.0.140",
+      "requested": "=1",
+      "features": [
+        "float_roundtrip"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/analytics.rs",
+        "src/android_cloud_folder.rs",
+        "src/apple_sync_credentials.rs",
+        "src/backup_manager.rs",
+        "src/browser.rs",
+        "src/initial_setup.rs",
+        "src/ios_ocr.rs",
+        "src/local_mcp.rs",
+        "src/mcp.rs",
+        "src/mobile_system_bars.rs",
+        "src/ocr_packages.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/printing.rs",
+        "src/record_file.rs",
+        "src/record_transaction.rs",
+        "src/remote_skills.rs",
+        "src/self_hosted_security.rs",
+        "src/vector_search.rs",
+        "src/web_clipper.rs"
+      ]
+    },
+    {
+      "crate": "serde_json_canonicalizer",
+      "alias": "serde_json_canonicalizer",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.3.2",
+      "requested": "0.3.2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/plugins.rs"
+      ]
+    },
+    {
+      "crate": "serde_yaml",
+      "alias": "serde_yaml",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.9.34+deprecated",
+      "requested": "0.9",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/skills.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-store",
+      "alias": "tauri-plugin-store",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/backup_manager.rs",
+        "src/initial_setup.rs",
+        "src/lib.rs",
+        "src/local_mcp.rs",
+        "src/main.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/tray.rs",
+        "src/web_clipper.rs",
+        "src/window.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-fs",
+      "alias": "tauri-plugin-fs",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.4.0",
+      "requested": "2",
+      "features": [
+        "watch"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/article_search.rs",
+        "src/document_parser.rs",
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-dialog",
+      "alias": "tauri-plugin-dialog",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-http",
+      "alias": "tauri-plugin-http",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.0",
+      "requested": "=2.3.0",
+      "features": [
+        "unsafe-headers"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-os",
+      "alias": "tauri-plugin-os",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.2",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-single-instance",
+      "alias": "tauri-plugin-single-instance",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.2",
+      "requested": "2",
+      "features": [
+        "deep-link"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "urlencoding",
+      "alias": "urlencoding",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.1.3",
+      "requested": "2.1.3",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/remote_skills.rs"
+      ]
+    },
+    {
+      "crate": "percent-encoding",
+      "alias": "percent-encoding",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.1",
+      "requested": "2.3.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/notion_import.rs",
+        "src/remote_skills.rs"
+      ]
+    },
+    {
+      "crate": "fuzzy-matcher",
+      "alias": "fuzzy-matcher",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.3.7",
+      "requested": "0.3.7",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/article_search/sparse_skim.rs",
+        "src/article_search.rs",
+        "src/fuzzy_search.rs"
+      ]
+    },
+    {
+      "crate": "rayon",
+      "alias": "rayon",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.10.0",
+      "requested": "1.8.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/fuzzy_search.rs"
+      ]
+    },
+    {
+      "crate": "tokio",
+      "alias": "tokio",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.46.1",
+      "requested": "1",
+      "features": [
+        "full"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/app_setup.rs",
+        "src/backup_manager.rs",
+        "src/browser.rs",
+        "src/initial_setup.rs",
+        "src/local_mcp.rs",
+        "src/mcp.rs",
+        "src/mcp_runtime.rs",
+        "src/plugins.rs",
+        "src/remote_skills.rs",
+        "src/screenshot.rs",
+        "src/screenshot_cleanup.rs",
+        "src/self_hosted_security.rs",
+        "src/skill_runtime.rs",
+        "src/tray.rs",
+        "src/vector_search.rs",
+        "src/web_clipper.rs"
+      ]
+    },
+    {
+      "crate": "tokio-util",
+      "alias": "tokio-util",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.7.15",
+      "requested": "0.7",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/remote_skills.rs"
+      ]
+    },
+    {
+      "crate": "reqwest",
+      "alias": "reqwest",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.12.22,0.13.5",
+      "requested": "0.12",
+      "features": [
+        "json",
+        "multipart",
+        "stream",
+        "rustls-tls",
+        "socks"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/analytics.rs",
+        "src/microsoft_oauth.rs",
+        "src/plugins.rs",
+        "src/remote_skills.rs"
+      ]
+    },
+    {
+      "crate": "reqwest-websocket",
+      "alias": "reqwest-websocket",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.4.4",
+      "requested": "0.4.4",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs"
+      ]
+    },
+    {
+      "crate": "futures-util",
+      "alias": "futures-util",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.3.31",
+      "requested": "0.3",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/plugins.rs",
+        "src/remote_skills.rs",
+        "src/vector_search.rs"
+      ]
+    },
+    {
+      "crate": "url",
+      "alias": "url",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.5.4",
+      "requested": "2.5",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/browser.rs",
+        "src/deep_link.rs",
+        "src/file_open.rs",
+        "src/plugins.rs",
+        "src/remote_skills.rs",
+        "src/screenshot.rs"
+      ]
+    },
+    {
+      "crate": "reqwest_dav",
+      "alias": "reqwest_dav",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.2.1",
+      "requested": "=0.2.1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": []
+    },
+    {
+      "crate": "tauri-plugin-opener",
+      "alias": "tauri-plugin-opener",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.4.0",
+      "requested": "2.4.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-clipboard-manager",
+      "alias": "tauri-plugin-clipboard-manager",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "uuid",
+      "alias": "uuid",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.17.0",
+      "requested": "1.10",
+      "features": [
+        "v4",
+        "v5"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/apple_sync_credentials.rs",
+        "src/backup_manager.rs",
+        "src/cloud_folder_sync.rs",
+        "src/device.rs",
+        "src/local_mcp.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/printing.rs",
+        "src/remote_skills.rs",
+        "src/screenshot.rs",
+        "src/screenshot_cleanup.rs",
+        "src/self_hosted_files.rs",
+        "src/skills.rs",
+        "src/skill_runtime.rs",
+        "src/web_clipper.rs",
+        "src/windows_installer.rs"
+      ]
+    },
+    {
+      "crate": "zip",
+      "alias": "zip",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "4.6.1,8.6.0",
+      "requested": "4",
+      "features": [
+        "deflate"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/backup.rs",
+        "src/backup_manager.rs",
+        "src/notion_import.rs",
+        "src/plugins.rs",
+        "src/remote_skills.rs",
+        "src/skills.rs"
+      ]
+    },
+    {
+      "crate": "sha2",
+      "alias": "sha2",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.10.9",
+      "requested": "0.10",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/cloud_folder_sync.rs",
+        "src/local_mcp.rs",
+        "src/plugins.rs",
+        "src/remote_skills.rs",
+        "src/self_hosted_crypto.rs",
+        "src/self_hosted_files.rs",
+        "src/self_hosted_security.rs",
+        "src/skills.rs",
+        "src/skill_runtime.rs",
+        "src/web_clipper.rs"
+      ]
+    },
+    {
+      "crate": "chacha20poly1305",
+      "alias": "chacha20poly1305",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.10.1",
+      "requested": "0.10",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/self_hosted_crypto.rs"
+      ]
+    },
+    {
+      "crate": "x25519-dalek",
+      "alias": "x25519-dalek",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.0.1",
+      "requested": "2",
+      "features": [
+        "static_secrets"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/self_hosted_crypto.rs"
+      ]
+    },
+    {
+      "crate": "argon2",
+      "alias": "argon2",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.5.3",
+      "requested": "0.5",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/self_hosted_crypto.rs"
+      ]
+    },
+    {
+      "crate": "hkdf",
+      "alias": "hkdf",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.12.4",
+      "requested": "0.12",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/self_hosted_crypto.rs"
+      ]
+    },
+    {
+      "crate": "rand_core",
+      "alias": "rand_core",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.5.1,0.6.4,0.9.3,0.10.1",
+      "requested": "0.6",
+      "features": [
+        "getrandom"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/self_hosted_crypto.rs"
+      ]
+    },
+    {
+      "crate": "sqlx",
+      "alias": "sqlx",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.8.6",
+      "requested": "0.8.6",
+      "features": [
+        "runtime-tokio",
+        "sqlite"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/backup_manager.rs",
+        "src/bm25_index.rs",
+        "src/initial_setup.rs",
+        "src/record_transaction.rs",
+        "src/self_hosted_files.rs",
+        "src/vector_search.rs"
+      ]
+    },
+    {
+      "crate": "base64",
+      "alias": "base64",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.21.7,0.22.1,0.23.1",
+      "requested": "0.22",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/browser.rs",
+        "src/cloud_folder_sync.rs",
+        "src/local_mcp.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/screenshot.rs",
+        "src/self_hosted_crypto.rs",
+        "src/self_hosted_files.rs",
+        "src/self_hosted_security.rs",
+        "src/web_clipper.rs"
+      ]
+    },
+    {
+      "crate": "anydoc",
+      "alias": "anydoc",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.1.8",
+      "requested": "=0.1.8",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/document_parser.rs"
+      ]
+    },
+    {
+      "crate": "unicode-normalization",
+      "alias": "unicode-normalization",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.1.24",
+      "requested": "0.1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/self_hosted_files.rs"
+      ]
+    },
+    {
+      "crate": "ring",
+      "alias": "ring",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "0.17.14",
+      "requested": "0.17",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/plugins.rs"
+      ]
+    },
+    {
+      "crate": "semver",
+      "alias": "semver",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.0.26",
+      "requested": "1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/plugins.rs"
+      ]
+    },
+    {
+      "crate": "regex",
+      "alias": "regex",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "1.13.1",
+      "requested": "1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/plugins.rs",
+        "src/skill_runtime.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-notification",
+      "alias": "tauri-plugin-notification",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.4.0",
+      "requested": "=2.4.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/lib.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-sql",
+      "alias": "tauri-plugin-sql",
+      "kind": "dependencies",
+      "cond": null,
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [
+        "sqlite"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/bm25_index.rs",
+        "src/lib.rs",
+        "src/main.rs",
+        "src/record_transaction.rs",
+        "src/vector_search.rs"
+      ]
+    },
+    {
+      "crate": "tauri-build",
+      "alias": "tauri-build",
+      "kind": "build-dependencies",
+      "cond": null,
+      "locked": "2.6.3",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": []
+    },
+    {
+      "crate": "tauri-utils",
+      "alias": "tauri-utils",
+      "kind": "build-dependencies",
+      "cond": null,
+      "locked": "2.9.3",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": []
+    },
+    {
+      "crate": "rustix",
+      "alias": "rustix",
+      "kind": "dependencies",
+      "cond": "cfg(any(target_os = \"macos\", target_os = \"ios\", target_os = \"linux\", target_os = \"android\"))",
+      "locked": "0.38.44,1.0.8",
+      "requested": "1.0.8",
+      "features": [
+        "fs"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": true,
+        "linux": true,
+        "windows": false,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/self_hosted_files.rs"
+      ]
+    },
+    {
+      "crate": "portable-pty",
+      "alias": "portable-pty",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "0.9.0",
+      "requested": "0.9.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/plugin_terminal.rs"
+      ]
+    },
+    {
+      "crate": "axum",
+      "alias": "axum",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "0.8.9",
+      "requested": "0.8",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/local_mcp.rs",
+        "src/web_clipper.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-deep-link",
+      "alias": "tauri-plugin-deep-link",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.4.1",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/deep_link.rs",
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-global-shortcut",
+      "alias": "tauri-plugin-global-shortcut",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-updater",
+      "alias": "tauri-plugin-updater",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.9.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-window-state",
+      "alias": "tauri-plugin-window-state",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.3.0",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-clipboard",
+      "alias": "tauri-plugin-clipboard",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.1.11",
+      "requested": "2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "xcap",
+      "alias": "xcap",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "0.6.0",
+      "requested": "=0.6.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/screenshot.rs"
+      ]
+    },
+    {
+      "crate": "reqwest_dav",
+      "alias": "reqwest_dav",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "0.2.1",
+      "requested": "=0.2.1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": []
+    },
+    {
+      "crate": "tauri-plugin-process",
+      "alias": "tauri-plugin-process",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.2.2",
+      "requested": "=2.2.2",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "machine-uid",
+      "alias": "machine-uid",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "0.5.3",
+      "requested": "0.5",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/device.rs"
+      ]
+    },
+    {
+      "crate": "font-kit",
+      "alias": "font-kit",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "0.14.3",
+      "requested": "0.14",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/fonts.rs"
+      ]
+    },
+    {
+      "crate": "tauri-plugin-autostart",
+      "alias": "tauri-plugin-autostart",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.4.0",
+      "requested": "=2.4.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/main.rs"
+      ]
+    },
+    {
+      "crate": "trash",
+      "alias": "trash",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "5.2.6",
+      "requested": "=5.2.6",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/plugins.rs",
+        "src/self_hosted_files.rs",
+        "src/system_trash.rs"
+      ]
+    },
+    {
+      "crate": "tauri",
+      "alias": "tauri",
+      "kind": "dependencies",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))",
+      "locked": "2.11.6",
+      "requested": "=2.11.6",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": true,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/ai.rs",
+        "src/analytics.rs",
+        "src/android_cloud_folder.rs",
+        "src/android_ocr.rs",
+        "src/apple_sync_credentials.rs",
+        "src/app_setup.rs",
+        "src/article_search.rs",
+        "src/backup.rs",
+        "src/backup_manager.rs",
+        "src/bm25_index.rs",
+        "src/browser.rs",
+        "src/cloud_folder_sync.rs",
+        "src/database_recovery.rs",
+        "src/deep_link.rs",
+        "src/device.rs",
+        "src/document_parser.rs",
+        "src/file_open.rs",
+        "src/fonts.rs",
+        "src/fuzzy_search.rs",
+        "src/initial_setup.rs",
+        "src/ios_ocr.rs",
+        "src/lib.rs",
+        "src/local_mcp.rs",
+        "src/main.rs",
+        "src/mcp.rs",
+        "src/mcp_runtime.rs",
+        "src/microsoft_oauth.rs",
+        "src/mobile_system_bars.rs",
+        "src/notion_import.rs",
+        "src/ocr_packages.rs",
+        "src/plugins.rs",
+        "src/plugin_terminal.rs",
+        "src/printing.rs",
+        "src/quick_record.rs",
+        "src/record_file.rs",
+        "src/record_transaction.rs",
+        "src/remote_skills.rs",
+        "src/screenshot.rs",
+        "src/screenshot_cleanup.rs",
+        "src/self_hosted_crypto.rs",
+        "src/self_hosted_files.rs",
+        "src/self_hosted_security.rs",
+        "src/skills.rs",
+        "src/skill_runtime.rs",
+        "src/statusbar.rs",
+        "src/storefront.rs",
+        "src/system_permissions.rs",
+        "src/system_trash.rs",
+        "src/tray.rs",
+        "src/vector_search.rs",
+        "src/web_clipper.rs",
+        "src/window.rs"
+      ]
+    },
+    {
+      "crate": "keyring",
+      "alias": "keyring",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"windows\")",
+      "locked": "3.6.3",
+      "requested": "=3.6.3",
+      "features": [
+        "windows-native"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": true,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": [
+        "src/self_hosted_security.rs"
+      ]
+    },
+    {
+      "crate": "winreg",
+      "alias": "winreg",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"windows\")",
+      "locked": "0.10.1,0.52.0,0.55.0",
+      "requested": "=0.55.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": true,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": [
+        "src/windows_installer.rs"
+      ]
+    },
+    {
+      "crate": "windows",
+      "alias": "windows",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"windows\")",
+      "locked": "0.56.0,0.58.0,0.59.0,0.61.3",
+      "requested": "0.58",
+      "features": [
+        "Foundation",
+        "Foundation_Collections",
+        "Globalization",
+        "Graphics_Imaging",
+        "Media_Ocr",
+        "Storage",
+        "Storage_Streams",
+        "Win32_Foundation",
+        "Win32_Storage_FileSystem",
+        "Win32_System_Threading",
+        "Win32_UI_WindowsAndMessaging"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": true,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": [
+        "src/mcp.rs",
+        "src/ocr_packages.rs",
+        "src/plugins.rs",
+        "src/quick_record.rs",
+        "src/screenshot.rs",
+        "src/self_hosted_files.rs",
+        "src/skill_runtime.rs"
+      ]
+    },
+    {
+      "crate": "webview2-com",
+      "alias": "webview2-com",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"windows\")",
+      "locked": "0.38.0",
+      "requested": "=0.38.0",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": true,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": [
+        "src/browser.rs",
+        "src/window.rs"
+      ]
+    },
+    {
+      "crate": "windows",
+      "alias": "windows61",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"windows\")",
+      "locked": "0.56.0,0.58.0,0.59.0,0.61.3",
+      "requested": "=0.61.3",
+      "features": [
+        "Win32_Foundation",
+        "Win32_System_Com",
+        "Win32_System_Com_StructuredStorage",
+        "Win32_UI_Input_KeyboardAndMouse"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": true,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": [
+        "src/browser.rs",
+        "src/window.rs"
+      ]
+    },
+    {
+      "crate": "openssl",
+      "alias": "openssl",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"android\")",
+      "locked": "0.10.73",
+      "requested": "0.10",
+      "features": [
+        "vendored"
+      ],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": true,
+        "linux": false,
+        "windows": false,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": []
+    },
+    {
+      "crate": "block2",
+      "alias": "block2",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"macos\")",
+      "locked": "0.5.1,0.6.1",
+      "requested": "0.6.1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/browser.rs"
+      ]
+    },
+    {
+      "crate": "core-graphics",
+      "alias": "core-graphics",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"macos\")",
+      "locked": "0.23.2,0.24.0,0.25.0",
+      "requested": "0.23",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/system_permissions.rs"
+      ]
+    },
+    {
+      "crate": "objc2-app-kit",
+      "alias": "objc2-app-kit",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"macos\")",
+      "locked": "0.3.1",
+      "requested": "0.3.1",
+      "features": [
+        "NSBitmapImageRep",
+        "NSGraphics",
+        "NSImage",
+        "NSImageRep",
+        "NSPrintInfo",
+        "NSPrintOperation",
+        "NSResponder",
+        "NSRunningApplication",
+        "NSScreen",
+        "NSWindow",
+        "NSWorkspace",
+        "NSCell",
+        "NSControl",
+        "NSImageView",
+        "NSView"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/browser.rs",
+        "src/printing.rs",
+        "src/screenshot.rs"
+      ]
+    },
+    {
+      "crate": "objc2-web-kit",
+      "alias": "objc2-web-kit",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"macos\")",
+      "locked": "0.3.1",
+      "requested": "0.3.1",
+      "features": [
+        "WKWebView",
+        "WKNavigation",
+        "WKSnapshotConfiguration",
+        "block2",
+        "objc2-app-kit"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": false
+      },
+      "usedIn": [
+        "src/browser.rs",
+        "src/printing.rs"
+      ]
+    },
+    {
+      "crate": "objc2",
+      "alias": "objc2",
+      "kind": "dependencies",
+      "cond": "cfg(any(target_os = \"macos\", target_os = \"ios\"))",
+      "locked": "0.5.2,0.6.4",
+      "requested": "0.6.1",
+      "features": [],
+      "defaultFeatures": true,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/apple_sync_credentials.rs",
+        "src/browser.rs",
+        "src/printing.rs",
+        "src/screenshot.rs",
+        "src/storefront.rs",
+        "src/system_permissions.rs"
+      ]
+    },
+    {
+      "crate": "objc2-foundation",
+      "alias": "objc2-foundation",
+      "kind": "dependencies",
+      "cond": "cfg(any(target_os = \"macos\", target_os = \"ios\"))",
+      "locked": "0.2.2,0.3.2",
+      "requested": "0.3.1",
+      "features": [
+        "NSDictionary",
+        "NSError",
+        "NSFileManager",
+        "NSValue",
+        "NSObject",
+        "NSString",
+        "NSURL"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/apple_sync_credentials.rs",
+        "src/browser.rs",
+        "src/cloud_folder_sync.rs",
+        "src/printing.rs",
+        "src/screenshot.rs",
+        "src/system_permissions.rs"
+      ]
+    },
+    {
+      "crate": "objc2-store-kit",
+      "alias": "objc2-store-kit",
+      "kind": "dependencies",
+      "cond": "cfg(any(target_os = \"macos\", target_os = \"ios\"))",
+      "locked": "0.3.2",
+      "requested": "0.3.2",
+      "features": [
+        "std",
+        "SKPaymentQueue",
+        "SKStorefront"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": false,
+        "android": false,
+        "linux": false,
+        "windows": false,
+        "macos": true,
+        "ios": true
+      },
+      "usedIn": [
+        "src/storefront.rs"
+      ]
+    },
+    {
+      "crate": "keyring",
+      "alias": "keyring",
+      "kind": "dependencies",
+      "cond": "cfg(target_os = \"linux\")",
+      "locked": "3.6.3",
+      "requested": "=3.6.3",
+      "features": [
+        "async-secret-service",
+        "tokio",
+        "crypto-rust"
+      ],
+      "defaultFeatures": false,
+      "path": null,
+      "enabledOn": {
+        "ohos": true,
+        "android": false,
+        "linux": true,
+        "windows": false,
+        "macos": false,
+        "ios": false
+      },
+      "usedIn": [
+        "src/self_hosted_security.rs"
+      ]
+    }
+  ],
+  "wrongOpenOnOhos": [
+    {
+      "crate": "portable-pty",
+      "locked": "0.9.0",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "axum",
+      "locked": "0.8.9",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-deep-link",
+      "locked": "2.4.1",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-global-shortcut",
+      "locked": "2.3.0",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-updater",
+      "locked": "2.9.0",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-window-state",
+      "locked": "2.3.0",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-clipboard",
+      "locked": "2.1.11",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "xcap",
+      "locked": "0.6.0",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "reqwest_dav",
+      "locked": "0.2.1",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-process",
+      "locked": "2.2.2",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "machine-uid",
+      "locked": "0.5.3",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "font-kit",
+      "locked": "0.14.3",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri-plugin-autostart",
+      "locked": "2.4.0",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "trash",
+      "locked": "5.2.6",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "tauri",
+      "locked": "2.11.6",
+      "cond": "cfg(not(any(target_os = \"android\", target_os = \"ios\")))"
+    },
+    {
+      "crate": "keyring",
+      "locked": "3.6.3",
+      "cond": "cfg(target_os = \"linux\")"
+    }
+  ],
+  "lock": {
+    "totalPackages": 921,
+    "uniqueNames": 773,
+    "sysPackages": [
+      "atk-sys@0.18.2",
+      "cairo-sys-rs@0.18.2",
+      "clang-sys@1.8.1",
+      "core-foundation-sys@0.8.7",
+      "dirs-sys@0.3.7",
+      "dirs-sys@0.5.0",
+      "drm-sys@0.8.0",
+      "freetype-sys@0.20.1",
+      "fsevent-sys@4.1.0",
+      "gbm-sys@0.4.0",
+      "gdk-pixbuf-sys@0.18.0",
+      "gdk-sys@0.18.2",
+      "gdkwayland-sys@0.18.2",
+      "gdkx11-sys@0.18.2",
+      "gio-sys@0.18.1",
+      "glib-sys@0.18.1",
+      "gobject-sys@0.18.0",
+      "gtk-sys@0.18.2",
+      "inotify-sys@0.1.8",
+      "javascriptcore-rs-sys@1.1.1",
+      "jni-sys@0.3.0",
+      "js-sys@0.3.106",
+      "kqueue-sys@1.0.4",
+      "libappindicator-sys@0.9.0",
+      "libdbus-sys@0.2.7",
+      "libspa-sys@0.8.0",
+      "libsqlite3-sys@0.30.1",
+      "libz-rs-sys@0.5.5",
+      "linux-raw-sys@0.4.15",
+      "linux-raw-sys@0.6.5",
+      "linux-raw-sys@0.9.4",
+      "mac-notification-sys@0.6.15",
+      "ndk-sys@0.6.0+11769913",
+      "objc-sys@0.3.5",
+      "openssl-sys@0.9.109",
+      "pango-sys@0.18.0",
+      "pipewire-sys@0.8.0",
+      "security-framework-sys@2.17.0",
+      "soup3-sys@0.5.0",
+      "system-configuration-sys@0.6.0",
+      "vswhom-sys@0.1.3",
+      "wayland-sys@0.31.6",
+      "web-sys@0.3.106",
+      "webkit2gtk-sys@2.0.2",
+      "webview2-com-sys@0.38.0",
+      "windows-sys@0.45.0",
+      "windows-sys@0.48.0",
+      "windows-sys@0.52.0",
+      "windows-sys@0.59.0",
+      "windows-sys@0.60.2",
+      "windows-sys@0.61.2",
+      "yeslogic-fontconfig-sys@6.0.1"
+    ],
+    "buildToolUsers": {
+      "cc": [
+        "embed-resource@3.0.5",
+        "freetype-sys@0.20.1",
+        "iana-time-zone-haiku@0.1.2",
+        "libspa@0.8.0",
+        "libspa-sys@0.8.0",
+        "libsqlite3-sys@0.30.1",
+        "mac-notification-sys@0.6.15",
+        "objc2-exception-helper@0.1.1",
+        "openssl-src@300.5.1+3.5.1",
+        "openssl-sys@0.9.109",
+        "ring@0.17.14",
+        "vswhom-sys@0.1.3",
+        "wayland-backend@0.3.10"
+      ],
+      "cmake": [],
+      "bindgen": [
+        "libspa-sys@0.8.0",
+        "pipewire-sys@0.8.0"
+      ],
+      "pkg-config": [
+        "freetype-sys@0.20.1",
+        "gdk-sys@0.18.2",
+        "gdkwayland-sys@0.18.2",
+        "gtk@0.18.2",
+        "khronos-egl@6.0.0",
+        "libdbus-sys@0.2.7",
+        "libsqlite3-sys@0.30.1",
+        "openssl-sys@0.9.109",
+        "system-deps@6.2.2",
+        "wayland-sys@0.31.6",
+        "webkit2gtk-sys@2.0.2",
+        "x11@2.21.0",
+        "x11-dl@2.21.0",
+        "yeslogic-fontconfig-sys@6.0.1"
+      ],
+      "vcpkg": [
+        "libsqlite3-sys@0.30.1",
+        "openssl-sys@0.9.109"
+      ],
+      "system-deps": [
+        "atk-sys@0.18.2",
+        "cairo-sys-rs@0.18.2",
+        "gdk-pixbuf-sys@0.18.0",
+        "gdk-sys@0.18.2",
+        "gdkwayland-sys@0.18.2",
+        "gdkx11-sys@0.18.2",
+        "gio-sys@0.18.1",
+        "glib-sys@0.18.1",
+        "gobject-sys@0.18.0",
+        "gtk-sys@0.18.2",
+        "javascriptcore-rs-sys@1.1.1",
+        "libspa@0.8.0",
+        "libspa-sys@0.8.0",
+        "pango-sys@0.18.0",
+        "pipewire-sys@0.8.0",
+        "soup3-sys@0.5.0",
+        "webkit2gtk-sys@2.0.2"
+      ],
+      "autocfg": [
+        "indexmap@1.9.3",
+        "lock_api@0.4.13",
+        "memoffset@0.9.1",
+        "num-iter@0.1.45",
+        "num-traits@0.2.19"
+      ]
+    },
+    "nativePresent": [
+      {
+        "name": "ring",
+        "versions": [
+          "0.17.14"
+        ],
+        "dependents": [
+          "note-gen",
+          "quinn-proto",
+          "rustls",
+          "rustls-webpki"
+        ]
+      },
+      {
+        "name": "openssl",
+        "versions": [
+          "0.10.73"
+        ],
+        "dependents": [
+          "native-tls",
+          "note-gen"
+        ]
+      },
+      {
+        "name": "openssl-sys",
+        "versions": [
+          "0.9.109"
+        ],
+        "dependents": [
+          "native-tls",
+          "openssl"
+        ]
+      },
+      {
+        "name": "openssl-src",
+        "versions": [
+          "300.5.1+3.5.1"
+        ],
+        "dependents": [
+          "openssl-sys"
+        ]
+      },
+      {
+        "name": "libsqlite3-sys",
+        "versions": [
+          "0.30.1"
+        ],
+        "dependents": [
+          "sqlx-sqlite"
+        ]
+      },
+      {
+        "name": "libz-rs-sys",
+        "versions": [
+          "0.5.5"
+        ],
+        "dependents": [
+          "flate2"
+        ]
+      },
+      {
+        "name": "freetype-sys",
+        "versions": [
+          "0.20.1"
+        ],
+        "dependents": [
+          "font-kit"
+        ]
+      },
+      {
+        "name": "libdbus-sys",
+        "versions": [
+          "0.2.7"
+        ],
+        "dependents": [
+          "dbus"
+        ]
+      },
+      {
+        "name": "xcb",
+        "versions": [
+          "1.5.0"
+        ],
+        "dependents": [
+          "xcap"
+        ]
+      },
+      {
+        "name": "x11",
+        "versions": [
+          "2.21.0"
+        ],
+        "dependents": [
+          "gdkx11",
+          "gdkx11-sys"
+        ]
+      },
+      {
+        "name": "x11-dl",
+        "versions": [
+          "2.21.0"
+        ],
+        "dependents": [
+          "tao",
+          "wry"
+        ]
+      },
+      {
+        "name": "wayland-sys",
+        "versions": [
+          "0.31.6"
+        ],
+        "dependents": [
+          "wayland-backend"
+        ]
+      },
+      {
+        "name": "pipewire",
+        "versions": [
+          "0.8.0"
+        ],
+        "dependents": [
+          "xcap"
+        ]
+      },
+      {
+        "name": "libspa-sys",
+        "versions": [
+          "0.8.0"
+        ],
+        "dependents": [
+          "libspa",
+          "pipewire",
+          "pipewire-sys"
+        ]
+      },
+      {
+        "name": "pipewire-sys",
+        "versions": [
+          "0.8.0"
+        ],
+        "dependents": [
+          "pipewire"
+        ]
+      },
+      {
+        "name": "webkit2gtk-sys",
+        "versions": [
+          "2.0.2"
+        ],
+        "dependents": [
+          "webkit2gtk",
+          "wry"
+        ]
+      },
+      {
+        "name": "gtk-sys",
+        "versions": [
+          "0.18.2"
+        ],
+        "dependents": [
+          "gtk",
+          "libappindicator",
+          "libappindicator-sys",
+          "rfd",
+          "webkit2gtk",
+          "webkit2gtk-sys"
+        ]
+      },
+      {
+        "name": "glib-sys",
+        "versions": [
+          "0.18.1"
+        ],
+        "dependents": [
+          "atk-sys",
+          "cairo-sys-rs",
+          "gdk-pixbuf-sys",
+          "gdk-sys",
+          "gdkwayland-sys",
+          "gdkx11-sys",
+          "gio-sys",
+          "glib",
+          "gobject-sys",
+          "gtk-sys",
+          "javascriptcore-rs-sys",
+          "pango-sys"
+        ]
+      },
+      {
+        "name": "gio-sys",
+        "versions": [
+          "0.18.1"
+        ],
+        "dependents": [
+          "gdk-pixbuf-sys",
+          "gdk-sys",
+          "gio",
+          "glib",
+          "gtk-sys",
+          "soup3-sys",
+          "webkit2gtk",
+          "webkit2gtk-sys"
+        ]
+      },
+      {
+        "name": "gdk-sys",
+        "versions": [
+          "0.18.2"
+        ],
+        "dependents": [
+          "gdk",
+          "gdkwayland-sys",
+          "gdkx11-sys",
+          "gtk-sys",
+          "webkit2gtk",
+          "webkit2gtk-sys"
+        ]
+      },
+      {
+        "name": "cairo-sys-rs",
+        "versions": [
+          "0.18.2"
+        ],
+        "dependents": [
+          "cairo-rs",
+          "gdk-sys",
+          "gtk-sys",
+          "webkit2gtk-sys"
+        ]
+      },
+      {
+        "name": "pango-sys",
+        "versions": [
+          "0.18.0"
+        ],
+        "dependents": [
+          "gdk-sys",
+          "gtk-sys",
+          "pango"
+        ]
+      },
+      {
+        "name": "bindgen",
+        "versions": [
+          "0.69.5"
+        ],
+        "dependents": [
+          "libspa-sys",
+          "pipewire-sys"
+        ]
+      },
+      {
+        "name": "cc",
+        "versions": [
+          "1.2.29"
+        ],
+        "dependents": [
+          "embed-resource",
+          "freetype-sys",
+          "iana-time-zone-haiku",
+          "libspa",
+          "libspa-sys",
+          "libsqlite3-sys",
+          "mac-notification-sys",
+          "objc2-exception-helper",
+          "openssl-src",
+          "openssl-sys",
+          "ring",
+          "vswhom-sys"
+        ]
+      },
+      {
+        "name": "pkg-config",
+        "versions": [
+          "0.3.32"
+        ],
+        "dependents": [
+          "freetype-sys",
+          "gdk-sys",
+          "gdkwayland-sys",
+          "gtk",
+          "khronos-egl",
+          "libdbus-sys",
+          "libsqlite3-sys",
+          "openssl-sys",
+          "system-deps",
+          "wayland-sys",
+          "webkit2gtk-sys",
+          "x11"
+        ]
+      },
+      {
+        "name": "vcpkg",
+        "versions": [
+          "0.2.15"
+        ],
+        "dependents": [
+          "libsqlite3-sys",
+          "openssl-sys"
+        ]
+      }
+    ],
+    "platformishCrates": [
+      "android-tzdata",
+      "android_system_properties",
+      "ashpd",
+      "atk",
+      "atk-sys",
+      "cairo-rs",
+      "cairo-sys-rs",
+      "core-foundation",
+      "core-foundation-sys",
+      "core-graphics",
+      "core-graphics-types",
+      "core-text",
+      "dbus",
+      "dbus-secret-service",
+      "freetype-sys",
+      "gdk",
+      "gdk-pixbuf",
+      "gdk-pixbuf-sys",
+      "gdk-sys",
+      "gdkwayland-sys",
+      "gdkx11",
+      "gdkx11-sys",
+      "gio",
+      "gio-sys",
+      "glib",
+      "glib-macros",
+      "glib-sys",
+      "gtk",
+      "gtk-sys",
+      "gtk3-macros",
+      "javascriptcore-rs",
+      "javascriptcore-rs-sys",
+      "jni",
+      "jni-sys",
+      "libappindicator",
+      "libappindicator-sys",
+      "libspa",
+      "libspa-sys",
+      "muda",
+      "ndk",
+      "ndk-sys",
+      "nix",
+      "objc2",
+      "objc2-app-kit",
+      "objc2-av-foundation",
+      "objc2-avf-audio",
+      "objc2-cloud-kit",
+      "objc2-core-audio",
+      "objc2-core-audio-types",
+      "objc2-core-data",
+      "objc2-core-foundation",
+      "objc2-core-graphics",
+      "objc2-core-image",
+      "objc2-core-location",
+      "objc2-core-media",
+      "objc2-core-video",
+      "objc2-encode",
+      "objc2-exception-helper",
+      "objc2-foundation",
+      "objc2-io-surface",
+      "objc2-metal",
+      "objc2-osa-kit",
+      "objc2-quartz-core",
+      "objc2-store-kit",
+      "objc2-ui-kit",
+      "objc2-user-notifications",
+      "objc2-web-kit",
+      "pango",
+      "pango-sys",
+      "pipewire",
+      "pipewire-sys",
+      "secret-service",
+      "soup3",
+      "soup3-sys",
+      "tao",
+      "tao-macros",
+      "tray-icon",
+      "wayland-backend",
+      "wayland-client",
+      "wayland-protocols",
+      "wayland-protocols-wlr",
+      "wayland-scanner",
+      "wayland-server",
+      "wayland-sys",
+      "webkit2gtk",
+      "webkit2gtk-sys",
+      "webview2-com",
+      "webview2-com-macros",
+      "webview2-com-sys",
+      "winapi",
+      "winapi-i686-pc-windows-gnu",
+      "winapi-util",
+      "winapi-x86_64-pc-windows-gnu",
+      "windows",
+      "windows-collections",
+      "windows-core",
+      "windows-future",
+      "windows-implement",
+      "windows-interface",
+      "windows-link",
+      "windows-numerics",
+      "windows-registry",
+      "windows-result",
+      "windows-strings",
+      "windows-sys",
+      "windows-targets",
+      "windows-threading",
+      "windows-version",
+      "windows-win",
+      "windows_aarch64_gnullvm",
+      "windows_aarch64_msvc",
+      "windows_i686_gnu",
+      "windows_i686_gnullvm",
+      "windows_i686_msvc",
+      "windows_x86_64_gnu",
+      "windows_x86_64_gnullvm",
+      "windows_x86_64_msvc",
+      "wry",
+      "x11",
+      "x11-dl",
+      "x11rb",
+      "x11rb-protocol",
+      "xcb",
+      "zbus",
+      "zbus_macros",
+      "zbus_names"
+    ],
+    "multiVersion": [
+      "base64: 0.21.7, 0.22.1, 0.23.1",
+      "bitflags: 1.3.2, 2.13.2",
+      "block2: 0.5.1, 0.6.1",
+      "cfb: 0.7.3, 0.14.0",
+      "cfg_aliases: 0.1.1, 0.2.1",
+      "chacha20: 0.9.1, 0.10.1",
+      "convert_case: 0.4.0, 0.6.0",
+      "core-foundation: 0.9.4, 0.10.1",
+      "core-graphics: 0.23.2, 0.24.0, 0.25.0",
+      "core-graphics-types: 0.1.3, 0.2.0",
+      "cpufeatures: 0.2.17, 0.3.0",
+      "cssparser: 0.29.6, 0.36.0",
+      "derive_more: 0.99.20, 2.1.1",
+      "dirs: 4.0.0, 6.0.0",
+      "dirs-sys: 0.3.7, 0.5.0",
+      "foldhash: 0.1.5, 0.2.0",
+      "foreign-types: 0.3.2, 0.5.0",
+      "foreign-types-shared: 0.1.1, 0.3.1",
+      "gethostname: 0.4.3, 1.0.2",
+      "getrandom: 0.1.16, 0.2.16, 0.3.3, 0.4.3",
+      "hashbrown: 0.12.3, 0.14.5, 0.15.4",
+      "heck: 0.4.1, 0.5.0",
+      "html5ever: 0.29.1, 0.38.0",
+      "indexmap: 1.9.3, 2.10.0",
+      "libloading: 0.7.4, 0.8.8",
+      "linux-raw-sys: 0.4.15, 0.6.5, 0.9.4",
+      "markup5ever: 0.14.1, 0.38.0",
+      "nix: 0.27.1, 0.28.0, 0.29.0, 0.30.1",
+      "nom: 7.1.3, 8.0.0",
+      "objc2: 0.5.2, 0.6.4",
+      "objc2-foundation: 0.2.2, 0.3.2",
+      "objc2-metal: 0.2.2, 0.3.1",
+      "objc2-quartz-core: 0.2.2, 0.3.1",
+      "phf: 0.8.0, 0.10.1, 0.11.3, 0.13.1",
+      "phf_codegen: 0.8.0, 0.11.3, 0.13.1",
+      "phf_generator: 0.8.0, 0.10.0, 0.11.3, 0.13.1",
+      "phf_macros: 0.10.0, 0.13.1",
+      "phf_shared: 0.8.0, 0.10.0, 0.11.3, 0.13.1",
+      "png: 0.17.16, 0.18.1",
+      "proc-macro-crate: 1.3.1, 2.0.0, 3.3.0",
+      "quick-xml: 0.30.0, 0.37.5, 0.38.0, 0.41.0",
+      "r-efi: 5.3.0, 6.0.0",
+      "rand: 0.7.3, 0.8.5, 0.9.1, 0.10.2",
+      "rand_chacha: 0.2.2, 0.3.1, 0.9.0",
+      "rand_core: 0.5.1, 0.6.4, 0.9.3, 0.10.1",
+      "redox_users: 0.4.6, 0.5.0",
+      "reqwest: 0.12.22, 0.13.5",
+      "rustc-hash: 1.1.0, 2.1.1",
+      "rustix: 0.38.44, 1.0.8",
+      "schemars: 0.8.22, 0.9.0, 1.0.4",
+      "selectors: 0.24.0, 0.36.1",
+      "serde_spanned: 0.6.9, 1.0.0",
+      "servo_arc: 0.2.0, 0.4.3",
+      "siphasher: 0.3.11, 1.0.1",
+      "string_cache: 0.8.9, 0.9.0",
+      "string_cache_codegen: 0.5.4, 0.6.1",
+      "syn: 1.0.109, 2.0.104, 3.0.3",
+      "tendril: 0.4.3, 0.5.1",
+      "thiserror: 1.0.69, 2.0.12",
+      "thiserror-impl: 1.0.69, 2.0.12",
+      "toml: 0.8.23, 0.9.2",
+      "toml_datetime: 0.6.11, 0.7.0",
+      "toml_edit: 0.19.15, 0.20.7, 0.22.27",
+      "wasi: 0.9.0+wasi-snapshot-preview1, 0.11.1+wasi-snapshot-preview1, 0.14.2+wasi-0.2.4",
+      "wasm-streams: 0.4.2, 0.5.0",
+      "windows: 0.56.0, 0.58.0, 0.59.0, 0.61.3",
+      "windows-core: 0.56.0, 0.58.0, 0.59.0, 0.61.2",
+      "windows-implement: 0.56.0, 0.58.0, 0.59.0, 0.60.0",
+      "windows-interface: 0.56.0, 0.58.0, 0.59.1",
+      "windows-link: 0.1.3, 0.2.1",
+      "windows-result: 0.1.2, 0.2.0, 0.3.4",
+      "windows-strings: 0.1.0, 0.3.1, 0.4.2",
+      "windows-sys: 0.45.0, 0.48.0, 0.52.0, 0.59.0, 0.60.2, 0.61.2",
+      "windows-targets: 0.42.2, 0.48.5, 0.52.6, 0.53.2",
+      "windows_aarch64_gnullvm: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "windows_aarch64_msvc: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "windows_i686_gnu: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "windows_i686_gnullvm: 0.52.6, 0.53.0",
+      "windows_i686_msvc: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "windows_x86_64_gnu: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "windows_x86_64_gnullvm: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "windows_x86_64_msvc: 0.42.2, 0.48.5, 0.52.6, 0.53.0",
+      "winnow: 0.5.40, 0.7.12",
+      "winreg: 0.10.1, 0.52.0, 0.55.0",
+      "zbus: 4.4.0, 5.9.0",
+      "zbus_macros: 4.4.0, 5.9.0",
+      "zbus_names: 3.0.0, 4.2.0",
+      "zip: 4.6.1, 8.6.0",
+      "zvariant: 4.2.0, 5.6.0",
+      "zvariant_derive: 4.2.0, 5.6.0",
+      "zvariant_utils: 2.1.0, 3.2.0"
+    ]
+  },
+  "srcFiles": [
+    {
+      "file": "src/ai.rs",
+      "lines": 695
+    },
+    {
+      "file": "src/analytics.rs",
+      "lines": 55
+    },
+    {
+      "file": "src/android_cloud_folder.rs",
+      "lines": 355
+    },
+    {
+      "file": "src/android_ocr.rs",
+      "lines": 72
+    },
+    {
+      "file": "src/apple_sync_credentials.rs",
+      "lines": 150
+    },
+    {
+      "file": "src/app_setup.rs",
+      "lines": 63
+    },
+    {
+      "file": "src/article_search/sparse_skim.rs",
+      "lines": 155
+    },
+    {
+      "file": "src/article_search.rs",
+      "lines": 221
+    },
+    {
+      "file": "src/backup.rs",
+      "lines": 368
+    },
+    {
+      "file": "src/backup_manager.rs",
+      "lines": 904
+    },
+    {
+      "file": "src/bm25_index.rs",
+      "lines": 154
+    },
+    {
+      "file": "src/browser.rs",
+      "lines": 624
+    },
+    {
+      "file": "src/cloud_folder_sync.rs",
+      "lines": 626
+    },
+    {
+      "file": "src/database_recovery.rs",
+      "lines": 28
+    },
+    {
+      "file": "src/deep_link.rs",
+      "lines": 78
+    },
+    {
+      "file": "src/device.rs",
+      "lines": 57
+    },
+    {
+      "file": "src/document_parser.rs",
+      "lines": 145
+    },
+    {
+      "file": "src/file_open.rs",
+      "lines": 111
+    },
+    {
+      "file": "src/fonts.rs",
+      "lines": 41
+    },
+    {
+      "file": "src/fuzzy_search.rs",
+      "lines": 156
+    },
+    {
+      "file": "src/initial_setup.rs",
+      "lines": 273
+    },
+    {
+      "file": "src/ios_ocr.rs",
+      "lines": 200
+    },
+    {
+      "file": "src/lib.rs",
+      "lines": 362
+    },
+    {
+      "file": "src/local_mcp.rs",
+      "lines": 1396
+    },
+    {
+      "file": "src/main.rs",
+      "lines": 411
+    },
+    {
+      "file": "src/mcp.rs",
+      "lines": 529
+    },
+    {
+      "file": "src/mcp_runtime.rs",
+      "lines": 708
+    },
+    {
+      "file": "src/microsoft_oauth.rs",
+      "lines": 63
+    },
+    {
+      "file": "src/mobile_system_bars.rs",
+      "lines": 102
+    },
+    {
+      "file": "src/notion_import.rs",
+      "lines": 288
+    },
+    {
+      "file": "src/ocr_packages.rs",
+      "lines": 493
+    },
+    {
+      "file": "src/plugins.rs",
+      "lines": 7424
+    },
+    {
+      "file": "src/plugin_terminal.rs",
+      "lines": 254
+    },
+    {
+      "file": "src/printing.rs",
+      "lines": 144
+    },
+    {
+      "file": "src/quick_record.rs",
+      "lines": 94
+    },
+    {
+      "file": "src/record_file.rs",
+      "lines": 108
+    },
+    {
+      "file": "src/record_transaction.rs",
+      "lines": 65
+    },
+    {
+      "file": "src/remote_skills.rs",
+      "lines": 1547
+    },
+    {
+      "file": "src/screenshot.rs",
+      "lines": 1311
+    },
+    {
+      "file": "src/screenshot_cleanup.rs",
+      "lines": 256
+    },
+    {
+      "file": "src/self_hosted_crypto.rs",
+      "lines": 288
+    },
+    {
+      "file": "src/self_hosted_files.rs",
+      "lines": 920
+    },
+    {
+      "file": "src/self_hosted_security.rs",
+      "lines": 290
+    },
+    {
+      "file": "src/skills.rs",
+      "lines": 1776
+    },
+    {
+      "file": "src/skill_runtime.rs",
+      "lines": 1584
+    },
+    {
+      "file": "src/statusbar.rs",
+      "lines": 18
+    },
+    {
+      "file": "src/storefront.rs",
+      "lines": 30
+    },
+    {
+      "file": "src/system_permissions.rs",
+      "lines": 46
+    },
+    {
+      "file": "src/system_trash.rs",
+      "lines": 27
+    },
+    {
+      "file": "src/tray.rs",
+      "lines": 373
+    },
+    {
+      "file": "src/vector_search.rs",
+      "lines": 278
+    },
+    {
+      "file": "src/web_clipper.rs",
+      "lines": 1146
+    },
+    {
+      "file": "src/window.rs",
+      "lines": 274
+    },
+    {
+      "file": "src/windows_installer.rs",
+      "lines": 224
+    },
+    {
+      "file": "build.rs",
+      "lines": 147
+    }
+  ],
+  "coupling": {
+    "src/ai.rs": {
+      "tauri::": {
+        "count": 9,
+        "firstLines": [
+          12,
+          292,
+          301,
+          310,
+          430,
+          484,
+          560,
+          571
+        ]
+      },
+      "AppHandle": {
+        "count": 11,
+        "firstLines": [
+          12,
+          116,
+          122,
+          199,
+          296,
+          305,
+          315,
+          339
+        ]
+      },
+      "State<": {
+        "count": 9,
+        "firstLines": [
+          295,
+          304,
+          314,
+          338,
+          433,
+          488,
+          564,
+          574
+        ]
+      }
+    },
+    "src/analytics.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          31
+        ]
+      }
+    },
+    "src/android_cloud_folder.rs": {
+      "tauri::": {
+        "count": 26,
+        "firstLines": [
+          2,
+          125,
+          131,
+          137,
+          148,
+          153,
+          163,
+          165
+        ]
+      },
+      "AppHandle": {
+        "count": 14,
+        "firstLines": [
+          4,
+          124,
+          133,
+          150,
+          164,
+          178,
+          192,
+          214
+        ]
+      },
+      "State<": {
+        "count": 1,
+        "firstLines": [
+          125
+        ]
+      }
+    },
+    "src/android_ocr.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          3
+        ]
+      },
+      "AppHandle": {
+        "count": 3,
+        "firstLines": [
+          5,
+          43,
+          48
+        ]
+      }
+    },
+    "src/apple_sync_credentials.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          8,
+          69
+        ]
+      },
+      "AppHandle": {
+        "count": 6,
+        "firstLines": [
+          8,
+          19,
+          24,
+          29,
+          36,
+          64
+        ]
+      }
+    },
+    "src/app_setup.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          9,
+          11,
+          55
+        ]
+      },
+      "Window": {
+        "count": 1,
+        "firstLines": [
+          26
+        ]
+      }
+    },
+    "src/article_search/sparse_skim.rs": {},
+    "src/article_search.rs": {
+      "tauri::": {
+        "count": 4,
+        "firstLines": [
+          5,
+          123,
+          125,
+          152
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          6
+        ]
+      }
+    },
+    "src/backup.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          5
+        ]
+      },
+      "AppHandle": {
+        "count": 4,
+        "firstLines": [
+          5,
+          37,
+          117,
+          158
+        ]
+      }
+    },
+    "src/backup_manager.rs": {
+      "tauri::": {
+        "count": 6,
+        "firstLines": [
+          9,
+          380,
+          476,
+          754,
+          755,
+          763
+        ]
+      },
+      "AppHandle": {
+        "count": 4,
+        "firstLines": [
+          9,
+          382,
+          722,
+          765
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          10
+        ]
+      }
+    },
+    "src/bm25_index.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          4,
+          14
+        ]
+      },
+      "State<": {
+        "count": 1,
+        "firstLines": [
+          16
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          5
+        ]
+      }
+    },
+    "src/browser.rs": {
+      "tauri::": {
+        "count": 20,
+        "firstLines": [
+          2,
+          168,
+          228,
+          230,
+          231,
+          236,
+          243,
+          262
+        ]
+      },
+      "AppHandle": {
+        "count": 15,
+        "firstLines": [
+          3,
+          169,
+          215,
+          237,
+          246,
+          360,
+          374,
+          383
+        ]
+      },
+      "Window": {
+        "count": 6,
+        "firstLines": [
+          3,
+          145,
+          292,
+          297,
+          303,
+          314
+        ]
+      }
+    },
+    "src/cloud_folder_sync.rs": {
+      "tauri::": {
+        "count": 10,
+        "firstLines": [
+          9,
+          64,
+          68,
+          434,
+          458,
+          479,
+          491,
+          501
+        ]
+      },
+      "AppHandle": {
+        "count": 1,
+        "firstLines": [
+          547
+        ]
+      }
+    },
+    "src/database_recovery.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          4,
+          8
+        ]
+      },
+      "AppHandle": {
+        "count": 2,
+        "firstLines": [
+          4,
+          9
+        ]
+      }
+    },
+    "src/deep_link.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          4,
+          19,
+          21
+        ]
+      },
+      "AppHandle": {
+        "count": 4,
+        "firstLines": [
+          4,
+          29,
+          38,
+          47
+        ]
+      },
+      "State<": {
+        "count": 1,
+        "firstLines": [
+          21
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          5
+        ]
+      }
+    },
+    "src/device.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          1
+        ]
+      }
+    },
+    "src/document_parser.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          6,
+          134,
+          140
+        ]
+      },
+      "AppHandle": {
+        "count": 4,
+        "firstLines": [
+          6,
+          72,
+          113,
+          136
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          7
+        ]
+      }
+    },
+    "src/file_open.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          4,
+          9,
+          10
+        ]
+      },
+      "AppHandle": {
+        "count": 6,
+        "firstLines": [
+          4,
+          17,
+          22,
+          33,
+          49,
+          60
+        ]
+      },
+      "State<": {
+        "count": 1,
+        "firstLines": [
+          10
+        ]
+      }
+    },
+    "src/fonts.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          7
+        ]
+      }
+    },
+    "src/fuzzy_search.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          6
+        ]
+      }
+    },
+    "src/initial_setup.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          7,
+          171
+        ]
+      },
+      "AppHandle": {
+        "count": 3,
+        "firstLines": [
+          7,
+          197,
+          219
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          8
+        ]
+      }
+    },
+    "src/ios_ocr.rs": {
+      "tauri::": {
+        "count": 8,
+        "firstLines": [
+          3,
+          10,
+          141,
+          145,
+          165,
+          170,
+          190,
+          195
+        ]
+      },
+      "AppHandle": {
+        "count": 10,
+        "firstLines": [
+          5,
+          69,
+          73,
+          84,
+          130,
+          143,
+          151,
+          167
+        ]
+      }
+    },
+    "src/lib.rs": {
+      "tauri::": {
+        "count": 12,
+        "firstLines": [
+          96,
+          97,
+          102,
+          103,
+          108,
+          109,
+          113,
+          115
+        ]
+      },
+      "Window": {
+        "count": 3,
+        "firstLines": [
+          97,
+          103,
+          109
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 10,
+        "firstLines": [
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123
+        ]
+      }
+    },
+    "src/local_mcp.rs": {
+      "tauri::": {
+        "count": 16,
+        "firstLines": [
+          21,
+          883,
+          980,
+          1002,
+          1007,
+          1043,
+          1054,
+          1091
+        ]
+      },
+      "AppHandle": {
+        "count": 10,
+        "firstLines": [
+          21,
+          73,
+          110,
+          178,
+          852,
+          929,
+          934,
+          1010
+        ]
+      },
+      "State<": {
+        "count": 14,
+        "firstLines": [
+          759,
+          1003,
+          1011,
+          1044,
+          1058,
+          1095,
+          1163,
+          1177
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          22
+        ]
+      }
+    },
+    "src/main.rs": {
+      "tauri::": {
+        "count": 14,
+        "firstLines": [
+          113,
+          114,
+          118,
+          119,
+          123,
+          124,
+          128,
+          129
+        ]
+      },
+      "AppHandle": {
+        "count": 1,
+        "firstLines": [
+          129
+        ]
+      },
+      "Window": {
+        "count": 5,
+        "firstLines": [
+          1,
+          114,
+          119,
+          124,
+          143
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 18,
+        "firstLines": [
+          144,
+          147,
+          149,
+          154,
+          155,
+          157,
+          171,
+          172
+        ]
+      }
+    },
+    "src/mcp.rs": {
+      "tauri::": {
+        "count": 6,
+        "firstLines": [
+          6,
+          206,
+          212,
+          367,
+          390,
+          437
+        ]
+      },
+      "AppHandle": {
+        "count": 1,
+        "firstLines": [
+          212
+        ]
+      },
+      "State<": {
+        "count": 4,
+        "firstLines": [
+          213,
+          370,
+          395,
+          441
+        ]
+      },
+      "Window": {
+        "count": 6,
+        "firstLines": [
+          132,
+          137,
+          147,
+          154,
+          231,
+          291
+        ]
+      }
+    },
+    "src/mcp_runtime.rs": {
+      "tauri::": {
+        "count": 5,
+        "firstLines": [
+          7,
+          8,
+          454,
+          463,
+          589
+        ]
+      },
+      "AppHandle": {
+        "count": 5,
+        "firstLines": [
+          8,
+          402,
+          423,
+          465,
+          591
+        ]
+      },
+      "State<": {
+        "count": 2,
+        "firstLines": [
+          466,
+          592
+        ]
+      },
+      "Window": {
+        "count": 1,
+        "firstLines": [
+          206
+        ]
+      }
+    },
+    "src/microsoft_oauth.rs": {
+      "tauri::": {
+        "count": 5,
+        "firstLines": [
+          10,
+          11,
+          16,
+          18,
+          32
+        ]
+      },
+      "AppHandle": {
+        "count": 2,
+        "firstLines": [
+          11,
+          18
+        ]
+      }
+    },
+    "src/mobile_system_bars.rs": {
+      "tauri::": {
+        "count": 5,
+        "firstLines": [
+          4,
+          9,
+          12,
+          65,
+          94
+        ]
+      },
+      "AppHandle": {
+        "count": 2,
+        "firstLines": [
+          9,
+          67
+        ]
+      }
+    },
+    "src/notion_import.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          247,
+          249
+        ]
+      }
+    },
+    "src/ocr_packages.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          3,
+          103
+        ]
+      },
+      "AppHandle": {
+        "count": 6,
+        "firstLines": [
+          3,
+          41,
+          93,
+          117,
+          157,
+          210
+        ]
+      },
+      "Window": {
+        "count": 6,
+        "firstLines": [
+          14,
+          279,
+          281,
+          346,
+          356,
+          367
+        ]
+      }
+    },
+    "src/plugins.rs": {
+      "tauri::": {
+        "count": 29,
+        "firstLines": [
+          24,
+          5263,
+          5276,
+          5511,
+          5525,
+          5557,
+          5574,
+          5584
+        ]
+      },
+      "AppHandle": {
+        "count": 53,
+        "firstLines": [
+          24,
+          1457,
+          2238,
+          2490,
+          2945,
+          3576,
+          3582,
+          3621
+        ]
+      },
+      "State<": {
+        "count": 17,
+        "firstLines": [
+          5266,
+          5279,
+          5514,
+          5528,
+          5560,
+          5587,
+          5597,
+          5607
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          25
+        ]
+      }
+    },
+    "src/plugin_terminal.rs": {
+      "tauri::": {
+        "count": 5,
+        "firstLines": [
+          6,
+          131,
+          205,
+          222,
+          240
+        ]
+      },
+      "AppHandle": {
+        "count": 4,
+        "firstLines": [
+          6,
+          53,
+          66,
+          133
+        ]
+      },
+      "State<": {
+        "count": 4,
+        "firstLines": [
+          134,
+          207,
+          224,
+          242
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          7
+        ]
+      }
+    },
+    "src/printing.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          1,
+          3,
+          18
+        ]
+      },
+      "Window": {
+        "count": 4,
+        "firstLines": [
+          3,
+          15,
+          73,
+          74
+        ]
+      }
+    },
+    "src/quick_record.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          1,
+          48,
+          65
+        ]
+      },
+      "Window": {
+        "count": 13,
+        "firstLines": [
+          1,
+          8,
+          9,
+          10,
+          19,
+          21,
+          37,
+          40
+        ]
+      }
+    },
+    "src/record_file.rs": {
+      "tauri::": {
+        "count": 8,
+        "firstLines": [
+          1,
+          4,
+          61,
+          63,
+          87,
+          89,
+          103,
+          105
+        ]
+      },
+      "AppHandle": {
+        "count": 6,
+        "firstLines": [
+          1,
+          40,
+          46,
+          62,
+          88,
+          104
+        ]
+      },
+      "State<": {
+        "count": 1,
+        "firstLines": [
+          40
+        ]
+      }
+    },
+    "src/record_transaction.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          3,
+          26
+        ]
+      },
+      "State<": {
+        "count": 1,
+        "firstLines": [
+          28
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          4
+        ]
+      }
+    },
+    "src/remote_skills.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          18
+        ]
+      },
+      "AppHandle": {
+        "count": 7,
+        "firstLines": [
+          18,
+          307,
+          417,
+          1047,
+          1210,
+          1399,
+          1465
+        ]
+      },
+      "State<": {
+        "count": 3,
+        "firstLines": [
+          308,
+          418,
+          484
+        ]
+      }
+    },
+    "src/screenshot.rs": {
+      "tauri::": {
+        "count": 40,
+        "firstLines": [
+          1,
+          4,
+          6,
+          40,
+          384,
+          416,
+          439,
+          450
+        ]
+      },
+      "AppHandle": {
+        "count": 15,
+        "firstLines": [
+          1,
+          41,
+          285,
+          331,
+          534,
+          573,
+          577,
+          581
+        ]
+      },
+      "Window": {
+        "count": 71,
+        "firstLines": [
+          4,
+          6,
+          66,
+          241,
+          242,
+          244,
+          264,
+          267
+        ]
+      }
+    },
+    "src/screenshot_cleanup.rs": {
+      "tauri::": {
+        "count": 3,
+        "firstLines": [
+          9,
+          53,
+          74
+        ]
+      },
+      "AppHandle": {
+        "count": 10,
+        "firstLines": [
+          9,
+          25,
+          48,
+          111,
+          115,
+          119,
+          125,
+          150
+        ]
+      }
+    },
+    "src/self_hosted_crypto.rs": {
+      "tauri::": {
+        "count": 11,
+        "firstLines": [
+          50,
+          55,
+          65,
+          78,
+          91,
+          107,
+          129,
+          151
+        ]
+      }
+    },
+    "src/self_hosted_files.rs": {
+      "tauri::": {
+        "count": 14,
+        "firstLines": [
+          10,
+          23,
+          32,
+          37,
+          47,
+          74,
+          192,
+          247
+        ]
+      },
+      "AppHandle": {
+        "count": 9,
+        "firstLines": [
+          10,
+          76,
+          194,
+          249,
+          289,
+          384,
+          572,
+          634
+        ]
+      },
+      "Window": {
+        "count": 1,
+        "firstLines": [
+          393
+        ]
+      }
+    },
+    "src/self_hosted_security.rs": {
+      "tauri::": {
+        "count": 9,
+        "firstLines": [
+          3,
+          22,
+          36,
+          48,
+          63,
+          81,
+          96,
+          124
+        ]
+      },
+      "AppHandle": {
+        "count": 18,
+        "firstLines": [
+          3,
+          23,
+          37,
+          49,
+          65,
+          83,
+          120,
+          141
+        ]
+      },
+      "Window": {
+        "count": 1,
+        "firstLines": [
+          200
+        ]
+      }
+    },
+    "src/skills.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          6
+        ]
+      },
+      "AppHandle": {
+        "count": 8,
+        "firstLines": [
+          6,
+          139,
+          227,
+          319,
+          336,
+          349,
+          423,
+          913
+        ]
+      }
+    },
+    "src/skill_runtime.rs": {
+      "tauri::": {
+        "count": 8,
+        "firstLines": [
+          13,
+          169,
+          224,
+          458,
+          490,
+          560,
+          639,
+          656
+        ]
+      },
+      "AppHandle": {
+        "count": 10,
+        "firstLines": [
+          13,
+          171,
+          226,
+          460,
+          492,
+          562,
+          641,
+          787
+        ]
+      },
+      "State<": {
+        "count": 5,
+        "firstLines": [
+          172,
+          227,
+          493,
+          563,
+          658
+        ]
+      },
+      "Window": {
+        "count": 1,
+        "firstLines": [
+          1139
+        ]
+      }
+    },
+    "src/statusbar.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          1,
+          7
+        ]
+      }
+    },
+    "src/storefront.rs": {
+      "tauri::": {
+        "count": 1,
+        "firstLines": [
+          27
+        ]
+      }
+    },
+    "src/system_permissions.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          12,
+          43
+        ]
+      }
+    },
+    "src/system_trash.rs": {
+      "tauri::": {
+        "count": 2,
+        "firstLines": [
+          4,
+          16
+        ]
+      }
+    },
+    "src/tray.rs": {
+      "tauri::": {
+        "count": 7,
+        "firstLines": [
+          1,
+          4,
+          56,
+          76,
+          108,
+          219,
+          329
+        ]
+      },
+      "AppHandle": {
+        "count": 10,
+        "firstLines": [
+          8,
+          56,
+          78,
+          104,
+          184,
+          216,
+          317,
+          352
+        ]
+      },
+      "Window": {
+        "count": 2,
+        "firstLines": [
+          204,
+          208
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          2
+        ]
+      }
+    },
+    "src/vector_search.rs": {
+      "tauri::": {
+        "count": 5,
+        "firstLines": [
+          5,
+          40,
+          87,
+          187,
+          271
+        ]
+      },
+      "State<": {
+        "count": 3,
+        "firstLines": [
+          42,
+          89,
+          189
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          6
+        ]
+      }
+    },
+    "src/web_clipper.rs": {
+      "tauri::": {
+        "count": 10,
+        "firstLines": [
+          23,
+          522,
+          858,
+          907,
+          923,
+          928,
+          937,
+          947
+        ]
+      },
+      "AppHandle": {
+        "count": 5,
+        "firstLines": [
+          23,
+          106,
+          130,
+          173,
+          501
+        ]
+      },
+      "State<": {
+        "count": 16,
+        "firstLines": [
+          561,
+          579,
+          631,
+          667,
+          694,
+          790,
+          801,
+          827
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          24
+        ]
+      }
+    },
+    "src/window.rs": {
+      "tauri::": {
+        "count": 7,
+        "firstLines": [
+          1,
+          7,
+          38,
+          39,
+          121,
+          134,
+          163
+        ]
+      },
+      "AppHandle": {
+        "count": 9,
+        "firstLines": [
+          1,
+          38,
+          121,
+          135,
+          194,
+          203,
+          216,
+          227
+        ]
+      },
+      "Window": {
+        "count": 8,
+        "firstLines": [
+          1,
+          7,
+          68,
+          133,
+          134,
+          138,
+          142,
+          163
+        ]
+      },
+      "tauri_plugin_": {
+        "count": 1,
+        "firstLines": [
+          2
+        ]
+      }
+    },
+    "src/windows_installer.rs": {
+      "Window": {
+        "count": 5,
+        "firstLines": [
+          8,
+          48,
+          84,
+          139,
+          169
+        ]
+      }
+    },
+    "build.rs": {}
+  }
+}

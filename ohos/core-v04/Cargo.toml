@@ -1,0 +1,26 @@
+# V-04: core logic compiled from upstream sources and checked against golden vectors
+# made by independent implementations (tests/gen_vectors.py).
+[package]
+name = "core-v04"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["rlib"]
+
+[dependencies]
+tauri = { path = "tauri-shim" }
+argon2 = "0.5"
+base64 = "0.22"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+rand_core = { version = "0.6", features = ["getrandom"] }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+unicode-normalization = "0.1"
+uuid = { version = "1.10", features = ["v4", "v5"] }
+# Same spec as upstream src-tauri/Cargo.toml (float_roundtrip matters for embedding JSON).
+serde_json = { version = "=1", features = ["float_roundtrip"] }
+zip = { version = "4", default-features = false, features = ["deflate"] }
+

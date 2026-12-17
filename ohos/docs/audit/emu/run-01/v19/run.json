@@ -1,0 +1,12 @@
+{
+  "hap": "C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\v19-tauri-ohos\\src-tauri\\gen\\ohos\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap",
+  "size": 15294279,
+  "target": "127.0.0.1:5555",
+  "uninstall": "[Info]App uninstall path: msg:uninstall bundle successfully. \r\r\nAppMod finish",
+  "install": "[Info]App install path:C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\v19-tauri-ohos\\src-tauri\\gen\\ohos\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap msg:install bundle successfully. \r\nAppMod finish",
+  "start": "start ability successfully.",
+  "waited": 30,
+  "screenCap": "ScreenCap saved to /data/local/tmp/jb-fba2a6.png",
+  "recv": "FileTransfer finish, Size:343213, File count = 1, time:28ms rate:12257.61kB/s",
+  "bundle": "\"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 1000009, \"versionName\": \"0.1.0-v19demo\" \"compatibleVersion\": 260000026, \"versionCode\": 1000009, \"targetVersion\": 260000026, \"versionCode\": 1000009, \"versionName\": \"0.1.0-v19demo\""
+}

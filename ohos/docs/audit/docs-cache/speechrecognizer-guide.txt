@@ -1,0 +1,345 @@
+# objectId=speechrecognizer-guide catalog=harmonyos-guides title=语音识别 version=V257 updated=2026-09-23 02:54:26 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/speechrecognizer-guide
+语音识别
+       将一段中文音频信息（短语音模式不超过60s，长语音模式不超过8h）转换为文本，音频信息可以为PCM音频文件或者实时语音。
+              场景介绍
+     手机/平板等设备在无网状态下，为听障人士或不方便收听音频场景提供音频转文本能力。
+
+              约束与限制
+                                   AI能力	         约束
+                               语音识别	                   - 支持的语种类型：中文普通话。
+          - 支持的模型类型：离线。
+          - 语音时长：短语音模式不超过60s，长语音模式不超过8h。
+
+              开发步骤
+                  在使用语音识别时，将实现语音识别相关的类添加至工程。
+       import { speechRecognizer } from '@kit.CoreSpeechKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+
+             调用createEngine方法，对引擎进行初始化，并创建SpeechRecognitionEngine实例。
+       createEngine方法提供了两种调用形式，当前以其中一种作为示例，其他方式可参见speechRecognizer.createEngine。
+       let asrEngine: speechRecognizer.SpeechRecognitionEngine | undefined = undefined;
+// 设置独立的sessionId
+let sessionId: string = '123456';
+// 创建引擎，通过callback形式返回
+// 设置创建引擎参数
+let extraParam: Record<string, Object> = {'locate': 'CN', 'recognizerMode': 'short'};
+let initParamsInfo: speechRecognizer.CreateEngineParams = {
+  language: 'zh-CN',
+  online: 1,
+  extraParams: extraParam
+};
+// 调用createEngine方法
+speechRecognizer.createEngine(initParamsInfo, (err: BusinessError, speechRecognitionEngine: speechRecognizer.SpeechRecognitionEngine) => {
+  if (!err) {
+    console.info('Succeeded in creating engine.');
+    // 接收创建引擎的实例
+    asrEngine = speechRecognitionEngine;
+  } else {
+    console.error(`Failed to create engine. Code: ${err.code}, message: ${err.message}.`);
+  }
+});
+
+             得到SpeechRecognitionEngine实例对象后，实例化RecognitionListener对象，然后调用setListener方法设置回调，用来接收语音识别相关的回调信息。
+       // 创建回调对象
+let setListener: speechRecognizer.RecognitionListener = {
+  // 开始识别成功回调
+  onStart(sessionId: string, eventMessage: string) {
+    console.info(`onStart, sessionId: ${sessionId} eventMessage: ${eventMessage}`);
+  },
+  // 事件回调
+  onEvent(sessionId: string, eventCode: number, eventMessage: string) {
+    console.info(`onEvent, sessionId: ${sessionId} eventCode: ${eventCode} eventMessage: ${eventMessage}`);
+  },
+  // 识别结果回调，包括中间结果和最终结果
+  onResult(sessionId: string, result: speechRecognizer.SpeechRecognitionResult) {
+    console.info(`onResult, sessionId: ${sessionId} result: ${JSON.stringify(result)}`);
+  },
+  // 识别完成回调
+  onComplete(sessionId: string, eventMessage: string) {
+    console.info(`onComplete, sessionId: ${sessionId} eventMessage: ${eventMessage}`);
+  },
+  // 错误回调，错误码通过本方法返回
+  onError(sessionId: string, errorCode: number, errorMessage: string) {
+    console.error(`onError, sessionId: ${sessionId} errorCode: ${errorCode} errorMessage: ${errorMessage}`);
+  }
+};
+// 设置回调
+asrEngine?.setListener(setListener);
+
+             分别为音频文件转文字和麦克风转文字功能设置开始识别的相关参数，调用startListening方法，开始识别。
+       private startListeningForRecording() {
+  let audioParam: speechRecognizer.AudioInfo = { audioType: 'pcm', sampleRate: 16000, soundChannel: 1, sampleBit: 16 };// audioInfo参数配置请参考AudioInfo
+  let extraParam: Record<string, Object> = {
+    'recognitionMode': 0,
+    'vadBegin': 2000,
+    'vadEnd': 3000,
+    'maxAudioDuration': 20000
+  };
+  let recognizerParams: speechRecognizer.StartParams = {
+    sessionId: this.sessionId,
+    audioInfo: audioParam,
+    extraParams: extraParam
+  };
+  console.info('startListening start');
+  asrEngine?.startListening(recognizerParams);
+}
+
+             传入音频流，调用writeAudio方法，开始写入音频流。读取音频文件时，开发者需预先准备一个pcm格式音频文件。
+       let uint8Array: Uint8Array = new Uint8Array();
+// 可以通过如下方式获取音频流：1、通过录音获取音频流；2、从音频文件中读取音频流
+// 写入音频流，音频流长度仅支持640或1280
+asrEngine?.writeAudio(sessionId, uint8Array);
+                                                      如需通过录音获取音频流，请打开麦克风权限，参考步骤10配置相关权限。
+
+                     如需从音频文件中读取音频流，请在项目中的main\resources\resfile路径下存放pcm文件。
+
+             （可选）当需要查询语音识别服务支持的语种信息，可调用listLanguages方法。
+       listLanguages方法提供了两种调用形式，当前以其中一种作为示例，其他方式可参见listLanguages。
+       // 设置查询相关的参数
+let languageQuery: speechRecognizer.LanguageQuery = {
+  sessionId: sessionId
+};
+// 调用listLanguages方法
+asrEngine?.listLanguages(languageQuery).then((res: Array<string>) => {
+  console.info(`Succeeded in listing languages.`);
+}).catch((err: BusinessError) => {
+  console.error(`Failed to list languages. Code: ${err.code}, message: ${err.message}.`);
+});
+
+             （可选）当需要结束识别时，可调用finish方法。
+       // 结束识别
+asrEngine?.finish(sessionId);
+
+             （可选）当需要取消识别时，可调用cancel方法。
+       // 取消识别
+asrEngine?.cancel(sessionId);
+
+             （可选）当需要释放语音识别引擎资源时，可调用shutdown方法。
+       // 释放识别引擎资源
+asrEngine?.shutdown();
+
+             需要在module.json5配置文件中添加ohos.permission.MICROPHONE权限，确保麦克风使用正常。详细步骤可查看声明权限章节。
+
+          // ...
+'requestPermissions': [
+  {
+    'name' : 'ohos.permission.MICROPHONE',
+    'reason': '$string:reason',
+    'usedScene': {
+      'abilities': [
+        'EntryAbility'
+      ],
+      'when':'inuse'
+    }
+  }
+],
+// ...
+
+              开发实例
+     点击按钮，将一段音频信息转换为文本。
+
+              [h2]Index.ets
+     import { speechRecognizer } from '@kit.CoreSpeechKit';
+import { BusinessError } from '@kit.BasicServicesKit';
+import { fileIo } from '@kit.CoreFileKit';
+import { PromptAction } from '@kit.ArkUI';
+import FileCapturer from './FileCapturer';
+
+const TAG = 'AsrDemo';
+
+let asrEngine: speechRecognizer.SpeechRecognitionEngine | undefined = undefined;
+
+@Entry
+@Component
+struct Index {
+  @State createCount: number = 0;
+  @State result: boolean = false;
+  @State voiceInfo: string = '';
+  // 设置独立的sessionId
+  @State sessionId: string = '123456';
+  @State sessionId2: string = '1234567';
+  @State generatedText: string = 'Default Text';
+  @State uiContext: UIContext = this.getUIContext();
+  @State promptAction: PromptAction = this.uiContext.getPromptAction();
+
+  private mFileCapturer: FileCapturer = new FileCapturer();
+
+  build() {
+    Column() {
+      Scroll() {
+        Column() {
+          Row() {
+            Column() {
+              Text(this.generatedText)
+                .fontColor($r('sys.color.ohos_id_color_text_secondary'))
+            }
+            .width('100%')
+            .constraintSize({ minHeight: 100 })
+            .border({ width: 1, radius: 5 })
+            .backgroundColor('#d3d3d3')
+            .padding(20)
+            .alignItems(HorizontalAlign.Start)
+          }
+          .width('100%')
+          .padding({ left: 20, right: 20, top: 20, bottom: 20 })
+
+          Button() {
+            Text('CreateEngineByCallback')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            this.createByCallback();
+            this.createCount++;
+            console.info(TAG, `CreateAsrEngine: createCount:${this.createCount}`);
+
+            this.sleep(500).then(() => {
+              this.setListener();
+              try {
+                this.promptAction.showToast({
+                  message: 'CreateEngine succeeded!',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+                let code = (error as BusinessError).code;
+                console.error(`showToast args error code is ${code}, message is ${message}`);
+              }
+            }).catch((err: BusinessError) => {
+              console.error(TAG, `Error in create engine: ${err}`);
+              try {
+                this.promptAction.showToast({
+                  message: 'CreateEngine failed!',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+                let code = (error as BusinessError).code;
+                console.error(`showToast args error code is ${code}, message is ${message}`);
+              }
+            });
+          })
+
+          Button() {
+            Text('startRecording')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            this.startRecording();
+            try {
+              this.promptAction.showToast({
+                message: 'start Recording',
+                duration: 2000
+              });
+            } catch (error) {
+              let message = (error as BusinessError).message;
+              let code = (error as BusinessError).code;
+              console.error(`showToast args error code is ${code}, message is ${message}`);
+            }
+          })
+
+          Button() {
+            Text('audioToText')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            void this.audioToText();
+            try {
+              this.promptAction.showToast({
+                message: 'start audioToText',
+                duration: 2000
+              });
+            } catch (error) {
+              let message = (error as BusinessError).message;
+              let code = (error as BusinessError).code;
+              console.error(`showToast args error code is ${code}, message is ${message}`);
+            }
+          })
+
+          Button() {
+            Text('queryLanguagesCallback')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AE7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            try {
+              this.queryLanguagesCallback();
+              try {
+                this.promptAction.showToast({
+                  message: 'queryLanguages succeeded!',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+                let code = (error as BusinessError).code;
+                console.error(`showToast args error code is ${code}, message is ${message}`);
+              }
+            } catch (err) {
+              this.generatedText = `Failed to query language information. message: ${err.message}.`;
+              try {
+                this.promptAction.showToast({
+                  message: 'queryLanguages failed!',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+                let code = (error as BusinessError).code;
+                console.error(`showToast args error code is ${code}, message is ${message}`);
+              }
+            }
+          })
+
+          Button() {
+            Text('shutdown')
+              .fontColor(Color.White)
+              .fontSize(20)
+          }
+          .type(ButtonType.Capsule)
+          .backgroundColor('#0x317AA7')
+          .width('80%')
+          .height(50)
+          .margin(10)
+          .onClick(() => {
+            // 释放引擎
+            try {
+              asrEngine?.shutdown();
+              this.generatedText = `The engine has been released.`;
+              try {
+                this.promptAction.showToast({
+                  message: 'shutdown succeeded!',
+                  duration: 2000
+                });
+              } catch (error) {
+                let message = (error as BusinessError).message;
+                let code = (error as BusinessError).code;
+                console.error(`showToast args error code is ${code}, message is ${message}`);
+              }
+            } catch (err) {
+              this.generatedText = `Failed to release engine. message: ${err.message}.`;
+              try {
+                this.promptAction.showToast({
+                  message: 'shutdown failed!',
+    
+...[truncated, total 22296 chars]

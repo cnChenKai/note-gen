@@ -1,0 +1,5312 @@
+{
+  "generatedBy": "tools/audit/scan-frontend.mjs",
+  "srcDir": "upstream/src",
+  "totals": {
+    "files": 1238,
+    "lines": 280324,
+    "tauriFiles": 373,
+    "invokeCommands": 156
+  },
+  "pluginUsage": {
+    "@tauri-apps/plugin-store": {
+      "files": 192,
+      "groups": [
+        "app/(root files)",
+        "app/core/(root files)",
+        "app/core/main/(root files)",
+        "app/core/main/canvas",
+        "app/core/main/chat",
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/ai",
+        "app/core/setting/backup",
+        "app/core/setting/components",
+        "app/core/setting/general",
+        "app/core/setting/imageHosting",
+        "app/core/setting/rag",
+        "app/core/setting/sync",
+        "app/editor-window",
+        "app/mobile/canvas",
+        "app/mobile/chat",
+        "app/mobile/record",
+        "app/mobile/setting",
+        "app/mobile/writing",
+        "app/print",
+        "app/quick-record",
+        "components/(root files)",
+        "components/initial-setup",
+        "db",
+        "hooks",
+        "lib/(root files)",
+        "lib/agent",
+        "lib/agent/tools",
+        "lib/ai",
+        "lib/backup",
+        "lib/chat-schedule",
+        "lib/imageHosting",
+        "lib/self-hosted-sync",
+        "lib/shortcut",
+        "lib/skills",
+        "lib/sync",
+        "lib/web-search",
+        "lib/wiki",
+        "stores"
+      ]
+    },
+    "@tauri-apps/api/window": {
+      "files": 19,
+      "groups": [
+        "app/core/(root files)",
+        "app/core/main/editor",
+        "app/core/setting/general",
+        "app/editor-window",
+        "app/quick-record",
+        "app/screenshot",
+        "app/screenshot-pin",
+        "components/(root files)",
+        "components/chat-ui",
+        "lib/(root files)",
+        "lib/agent",
+        "lib/plugins",
+        "lib/shortcut"
+      ]
+    },
+    "@tauri-apps/api/core": {
+      "files": 79,
+      "groups": [
+        "app/core/(root files)",
+        "app/core/main/canvas",
+        "app/core/main/chat",
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/general",
+        "app/core/setting/mcp",
+        "app/core/setting/record",
+        "app/core/setting/skills",
+        "app/core/setting/sync",
+        "app/mobile/record",
+        "app/print",
+        "app/screenshot",
+        "app/screenshot-pin",
+        "components/(root files)",
+        "components/chat-ui",
+        "db",
+        "lib/(root files)",
+        "lib/agent",
+        "lib/ai",
+        "lib/backup",
+        "lib/mcp",
+        "lib/plugins",
+        "lib/self-hosted-sync",
+        "lib/shortcut",
+        "lib/skills",
+        "lib/sync",
+        "stores"
+      ]
+    },
+    "@tauri-apps/plugin-dialog": {
+      "files": 42,
+      "groups": [
+        "app/core/main/canvas",
+        "app/core/main/chat",
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/ai",
+        "app/core/setting/backup",
+        "app/core/setting/file",
+        "app/core/setting/general",
+        "app/core/setting/plugins",
+        "app/core/setting/rag",
+        "app/core/setting/skills",
+        "app/core/setting/sync",
+        "app/core/setting/template",
+        "app/mobile/record",
+        "app/mobile/setting",
+        "app/screenshot",
+        "app/screenshot-pin",
+        "components/(root files)",
+        "components/initial-setup",
+        "lib/(root files)",
+        "lib/plugins",
+        "lib/sync"
+      ]
+    },
+    "@tauri-apps/plugin-fs": {
+      "files": 143,
+      "groups": [
+        "app/core/main/canvas",
+        "app/core/main/chat",
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/file",
+        "app/core/setting/general",
+        "app/core/setting/plugins",
+        "app/core/setting/skills",
+        "app/core/setting/sync",
+        "app/editor-window",
+        "app/mobile/record",
+        "app/mobile/writing",
+        "app/screenshot",
+        "app/screenshot-pin",
+        "components/(root files)",
+        "components/chat-ui",
+        "components/initial-setup",
+        "components/wiki",
+        "db",
+        "hooks",
+        "lib/(root files)",
+        "lib/agent",
+        "lib/agent/tools",
+        "lib/ai",
+        "lib/canvas",
+        "lib/chat-schedule",
+        "lib/chat-ui",
+        "lib/imageHosting",
+        "lib/local-mcp",
+        "lib/plugins",
+        "lib/self-hosted-sync",
+        "lib/skills",
+        "lib/sync",
+        "lib/web-capture",
+        "lib/wiki",
+        "stores"
+      ]
+    },
+    "@tauri-apps/plugin-opener": {
+      "files": 28,
+      "groups": [
+        "app/core/main/canvas",
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/backup",
+        "app/core/setting/general",
+        "app/core/setting/plugins",
+        "app/core/setting/record",
+        "app/core/setting/skills",
+        "app/core/setting/sync",
+        "app/mobile/components",
+        "app/mobile/record",
+        "app/mobile/setting",
+        "components/(root files)",
+        "lib/(root files)",
+        "lib/self-hosted-sync"
+      ]
+    },
+    "tauri-plugin-clipboard-api": {
+      "files": 8,
+      "groups": [
+        "app/core/main/chat",
+        "app/core/main/mark",
+        "app/quick-record",
+        "components/chat-ui"
+      ]
+    },
+    "@tauri-apps/api/event": {
+      "files": 20,
+      "groups": [
+        "app/core/main/chat",
+        "app/core/main/editor",
+        "app/core/main/mark",
+        "app/core/setting/mcp",
+        "app/editor-window",
+        "app/screenshot-pin",
+        "components/(root files)",
+        "lib/(root files)",
+        "lib/mcp",
+        "lib/plugins",
+        "lib/self-hosted-sync",
+        "lib/shortcut",
+        "stores"
+      ]
+    },
+    "@tauri-apps/plugin-os": {
+      "files": 40,
+      "groups": [
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/file",
+        "app/core/setting/general",
+        "app/core/setting/sync",
+        "app/editor-window",
+        "app/mobile/(root files)",
+        "app/mobile/components",
+        "app/mobile/record",
+        "app/mobile/setting",
+        "app/mobile/writing",
+        "components/(root files)",
+        "components/initial-setup",
+        "hooks",
+        "lib/(root files)",
+        "lib/ai",
+        "lib/plugins",
+        "lib/self-hosted-sync",
+        "lib/sync",
+        "stores"
+      ]
+    },
+    "@tauri-apps/api/path": {
+      "files": 61,
+      "groups": [
+        "app/core/main/editor",
+        "app/core/main/file",
+        "app/core/main/mark",
+        "app/core/setting/skills",
+        "app/core/setting/sync",
+        "app/mobile/record",
+        "components/(root files)",
+        "components/initial-setup",
+        "components/wiki",
+        "db",
+        "lib/(root files)",
+        "lib/agent/tools",
+        "lib/canvas",
+        "lib/chat-schedule",
+        "lib/imageHosting",
+        "lib/plugins",
+        "lib/self-hosted-sync",
+        "lib/skills",
+        "lib/sync",
+        "stores"
+      ]
+    },
+    "@tauri-apps/api/webviewWindow": {
+      "files": 4,
+      "groups": [
+        "app/core/main/editor",
+        "lib/(root files)",
+        "lib/shortcut"
+      ]
+    },
+    "@tauri-apps/plugin-clipboard-manager": {
+      "files": 9,
+      "groups": [
+        "app/core/main/file",
+        "app/core/setting/general",
+        "app/core/setting/mcp",
+        "app/core/setting/sync",
+        "app/mobile/setting",
+        "app/screenshot",
+        "app/screenshot-pin",
+        "lib/plugins"
+      ]
+    },
+    "@tauri-apps/plugin-shell": {
+      "files": 4,
+      "groups": [
+        "app/core/main/file",
+        "app/core/setting/about",
+        "app/core/setting/ai",
+        "components/(root files)"
+      ]
+    },
+    "@tauri-apps/plugin-http": {
+      "files": 31,
+      "groups": [
+        "app/core/main/mark",
+        "lib/ai",
+        "lib/config-center",
+        "lib/imageHosting",
+        "lib/mcp",
+        "lib/self-hosted-sync",
+        "lib/sync",
+        "lib/web-capture",
+        "lib/web-search",
+        "stores"
+      ]
+    },
+    "@tauri-apps/plugin-process": {
+      "files": 6,
+      "groups": [
+        "app/core/setting/about",
+        "app/core/setting/backup",
+        "app/core/setting/general",
+        "components/(root files)"
+      ]
+    },
+    "@tauri-apps/api/app": {
+      "files": 7,
+      "groups": [
+        "app/core/setting/general",
+        "components/(root files)",
+        "lib/(root files)",
+        "lib/plugins",
+        "lib/sync",
+        "stores"
+      ]
+    },
+    "@tauri-apps/plugin-autostart": {
+      "files": 1,
+      "groups": [
+        "app/core/setting/general"
+      ]
+    },
+    "@tauri-apps/plugin-notification": {
+      "files": 3,
+      "groups": [
+        "app/core/setting/general",
+        "lib/(root files)",
+        "lib/agent"
+      ]
+    },
+    "@tauri-apps/api/image": {
+      "files": 2,
+      "groups": [
+        "app/screenshot",
+        "app/screenshot-pin"
+      ]
+    },
+    "@tauri-apps/plugin-sql": {
+      "files": 2,
+      "groups": [
+        "db",
+        "lib/(root files)"
+      ]
+    },
+    "@tauri-apps/plugin-global-shortcut": {
+      "files": 1,
+      "groups": [
+        "stores"
+      ]
+    },
+    "@tauri-apps/plugin-updater": {
+      "files": 1,
+      "groups": [
+        "stores"
+      ]
+    }
+  },
+  "invokeCommands": {
+    "drain_pending_plugin_install_requests": {
+      "files": [
+        "app/core/(root files)::app/core/layout.tsx"
+      ]
+    },
+    "drain_pending_open_files": {
+      "files": [
+        "app/core/(root files)::app/core/layout.tsx"
+      ]
+    },
+    "update_tray_record_toolbar_config": {
+      "files": [
+        "app/core/(root files)::app/core/layout.tsx"
+      ]
+    },
+    "browser_get_content": {
+      "files": [
+        "app/core/main/chat::app/core/main/chat/agent-session-context.ts",
+        "app/core/main/mark::app/core/main/mark/control-link.tsx"
+      ]
+    },
+    "browser_set_visible": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_history_state": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_set_theme": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_snapshot": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_create": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_close": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx",
+        "app/core/main/editor::app/core/main/editor/editor-layout.tsx"
+      ]
+    },
+    "browser_navigate": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_set_bounds": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_get_url": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "browser_history": {
+      "files": [
+        "app/core/main/editor::app/core/main/editor/browser-panel.tsx"
+      ]
+    },
+    "move_paths_to_trash": {
+      "files": [
+        "app/core/main/file::app/core/main/file/system-trash.ts"
+      ]
+    },
+    "import_notion_zip": {
+      "files": [
+        "app/core/main/file::app/core/main/file/use-markdown-import.ts"
+      ]
+    },
+    "take_android_markdown_files": {
+      "files": [
+        "app/core/main/mark::app/core/main/mark/control-file.tsx"
+      ]
+    },
+    "pick_android_record_file": {
+      "files": [
+        "app/core/main/mark::app/core/main/mark/control-file.tsx"
+      ]
+    },
+    "cleanup_screenshot_cache": {
+      "files": [
+        "app/core/main/mark::app/core/main/mark/control-scan.tsx"
+      ]
+    },
+    "screenshot": {
+      "files": [
+        "app/core/main/mark::app/core/main/mark/control-scan.tsx"
+      ]
+    },
+    "pin_screenshot": {
+      "files": [
+        "app/core/main/mark::app/core/main/mark/control-scan.tsx",
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "get_system_media_permissions": {
+      "files": [
+        "app/core/setting/general::app/core/setting/general/system-permissions.tsx"
+      ]
+    },
+    "request_screen_capture_permission": {
+      "files": [
+        "app/core/setting/general::app/core/setting/general/system-permissions.tsx"
+      ]
+    },
+    "get_local_mcp_status": {
+      "files": [
+        "app/core/setting/mcp::app/core/setting/mcp/local-mcp-server.tsx"
+      ]
+    },
+    "set_local_mcp_enabled": {
+      "files": [
+        "app/core/setting/mcp::app/core/setting/mcp/local-mcp-server.tsx"
+      ]
+    },
+    "get_or_create_local_mcp_connection": {
+      "files": [
+        "app/core/setting/mcp::app/core/setting/mcp/local-mcp-server.tsx"
+      ]
+    },
+    "reset_local_mcp_access_token": {
+      "files": [
+        "app/core/setting/mcp::app/core/setting/mcp/local-mcp-server.tsx"
+      ]
+    },
+    "set_local_mcp_port": {
+      "files": [
+        "app/core/setting/mcp::app/core/setting/mcp/local-mcp-server.tsx"
+      ]
+    },
+    "set_local_mcp_host": {
+      "files": [
+        "app/core/setting/mcp::app/core/setting/mcp/local-mcp-server.tsx"
+      ]
+    },
+    "get_web_clipper_status": {
+      "files": [
+        "app/core/setting/record::app/core/setting/record/web-clipper-settings.tsx"
+      ]
+    },
+    "set_web_clipper_enabled": {
+      "files": [
+        "app/core/setting/record::app/core/setting/record/web-clipper-settings.tsx"
+      ]
+    },
+    "import_skill": {
+      "files": [
+        "app/core/setting/skills::app/core/setting/skills/components/skill-install-actions.tsx"
+      ]
+    },
+    "self_hosted_portable_path": {
+      "files": [
+        "app/core/setting/sync::app/core/setting/sync/self-hosted-workspaces.tsx",
+        "db::db/self-hosted-sync.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/collaboration.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/conflicts.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/outbox.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/path-move.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-apply.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-backup.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-execute.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-preview.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/workspaces.ts",
+        "lib/sync::lib/sync/workspace-path-moves.ts"
+      ]
+    },
+    "self_hosted_atomic_write": {
+      "files": [
+        "app/core/setting/sync::app/core/setting/sync/self-hosted-workspaces.tsx",
+        "lib/self-hosted-sync::lib/self-hosted-sync/collaboration.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/files.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/personal-assets.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-apply.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-backup.ts"
+      ]
+    },
+    "open_record_file": {
+      "files": [
+        "app/mobile/record::app/mobile/record/mobile-record-detail.tsx"
+      ]
+    },
+    "print_webview": {
+      "files": [
+        "app/print::app/print/page.tsx"
+      ]
+    },
+    "cancel_desktop_screenshot": {
+      "files": [
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "complete_desktop_screenshot": {
+      "files": [
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "set_desktop_screenshot_dialog_mode": {
+      "files": [
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "fail_desktop_screenshot": {
+      "files": [
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "get_desktop_screenshot": {
+      "files": [
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "ready_desktop_screenshot": {
+      "files": [
+        "app/screenshot::app/screenshot/page.tsx"
+      ]
+    },
+    "ready_pinned_screenshot": {
+      "files": [
+        "app/screenshot-pin::app/screenshot-pin/page.tsx"
+      ]
+    },
+    "save_pinned_screenshot": {
+      "files": [
+        "app/screenshot-pin::app/screenshot-pin/page.tsx"
+      ]
+    },
+    "read_pinned_screenshot": {
+      "files": [
+        "app/screenshot-pin::app/screenshot-pin/page.tsx"
+      ]
+    },
+    "get_pinned_screenshot": {
+      "files": [
+        "app/screenshot-pin::app/screenshot-pin/page.tsx"
+      ]
+    },
+    "remove_desktop_screenshot_result": {
+      "files": [
+        "components/(root files)::components/desktop-screenshot-bridge.tsx"
+      ]
+    },
+    "fail_pinned_screenshot_record": {
+      "files": [
+        "components/(root files)::components/desktop-screenshot-bridge.tsx"
+      ]
+    },
+    "drain_desktop_screenshot_results": {
+      "files": [
+        "components/(root files)::components/desktop-screenshot-bridge.tsx"
+      ]
+    },
+    "delete_local_database": {
+      "files": [
+        "components/(root files)::components/error-recovery.tsx"
+      ]
+    },
+    "export_app_data": {
+      "files": [
+        "components/(root files)::components/error-recovery.tsx"
+      ]
+    },
+    "resolve_local_mcp_request": {
+      "files": [
+        "components/(root files)::components/local-mcp-bridge.tsx"
+      ]
+    },
+    "set_local_mcp_ready": {
+      "files": [
+        "components/(root files)::components/local-mcp-bridge.tsx"
+      ]
+    },
+    "set_mobile_system_bars": {
+      "files": [
+        "components/(root files)::components/mobile-statusbar.tsx"
+      ]
+    },
+    "resolve_web_clipper_request": {
+      "files": [
+        "components/(root files)::components/web-clipper-bridge.tsx"
+      ]
+    },
+    "set_web_clipper_ready": {
+      "files": [
+        "components/(root files)::components/web-clipper-bridge.tsx"
+      ]
+    },
+    "execute_record_transaction": {
+      "files": [
+        "db::db/index.ts"
+      ]
+    },
+    "read_vector_documents": {
+      "files": [
+        "db::db/vector.ts"
+      ]
+    },
+    "write_vector_documents": {
+      "files": [
+        "db::db/vector.ts"
+      ]
+    },
+    "search_vector_documents": {
+      "files": [
+        "db::db/vector.ts"
+      ]
+    },
+    "replace_bm25_source": {
+      "files": [
+        "lib/(root files)::lib/bm25-disk.ts"
+      ]
+    },
+    "begin_desktop_screenshot": {
+      "files": [
+        "lib/(root files)::lib/desktop-screenshot.ts"
+      ]
+    },
+    "open_developer_tools": {
+      "files": [
+        "lib/(root files)::lib/developer-tools.ts"
+      ]
+    },
+    "close_developer_tools": {
+      "files": [
+        "lib/(root files)::lib/developer-tools.ts"
+      ]
+    },
+    "is_developer_tools_open": {
+      "files": [
+        "lib/(root files)::lib/developer-tools.ts"
+      ]
+    },
+    "parse_document": {
+      "files": [
+        "lib/(root files)::lib/document-parser.ts"
+      ]
+    },
+    "track_analytics_event": {
+      "files": [
+        "lib/(root files)::lib/event-report.ts"
+      ]
+    },
+    "list_system_fonts": {
+      "files": [
+        "lib/(root files)::lib/font-settings.ts"
+      ]
+    },
+    "fuzzy_search": {
+      "files": [
+        "lib/(root files)::lib/fuzzy-search.ts"
+      ]
+    },
+    "fuzzy_search_parallel": {
+      "files": [
+        "lib/(root files)::lib/fuzzy-search.ts"
+      ]
+    },
+    "list_ocr_providers": {
+      "files": [
+        "lib/(root files)::lib/ocr-packages.ts"
+      ]
+    },
+    "run_ocr_provider": {
+      "files": [
+        "lib/(root files)::lib/ocr-packages.ts"
+      ]
+    },
+    "hide_quick_record_window": {
+      "files": [
+        "lib/(root files)::lib/quick-record-window.ts"
+      ]
+    },
+    "search_article_fuzzy": {
+      "files": [
+        "lib/(root files)::lib/rag.ts"
+      ]
+    },
+    "get_app_storefront_country_code": {
+      "files": [
+        "lib/ai::lib/ai/storefront-policy.ts"
+      ]
+    },
+    "cancel_ai_request": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_json_request": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_speech_stream": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_binary_request": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_multipart_request": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_chat_completion_stream": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_transcribe_append": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "ai_transcribe_stream": {
+      "files": [
+        "lib/ai::lib/ai/tauri-client.ts"
+      ]
+    },
+    "create_managed_backup": {
+      "files": [
+        "lib/backup::lib/backup/managed-backup.ts"
+      ]
+    },
+    "list_managed_backups": {
+      "files": [
+        "lib/backup::lib/backup/managed-backup.ts"
+      ]
+    },
+    "restore_managed_backup": {
+      "files": [
+        "lib/backup::lib/backup/managed-backup.ts"
+      ]
+    },
+    "start_mcp_stdio_server": {
+      "files": [
+        "lib/mcp::lib/mcp/client.ts"
+      ]
+    },
+    "stop_mcp_server": {
+      "files": [
+        "lib/mcp::lib/mcp/client.ts"
+      ]
+    },
+    "send_mcp_notification": {
+      "files": [
+        "lib/mcp::lib/mcp/client.ts"
+      ]
+    },
+    "send_mcp_message": {
+      "files": [
+        "lib/mcp::lib/mcp/client.ts"
+      ]
+    },
+    "inspect_mcp_runtime": {
+      "files": [
+        "lib/mcp::lib/mcp/runtime-assistant.ts"
+      ]
+    },
+    "install_mcp_runtime": {
+      "files": [
+        "lib/mcp::lib/mcp/runtime-assistant.ts"
+      ]
+    },
+    "cancel_mcp_runtime_install": {
+      "files": [
+        "lib/mcp::lib/mcp/runtime-assistant.ts"
+      ]
+    },
+    "plugin_terminal_close": {
+      "files": [
+        "lib/plugins::lib/plugins/frame-capabilities.ts"
+      ]
+    },
+    "plugin_terminal_open": {
+      "files": [
+        "lib/plugins::lib/plugins/frame-capabilities.ts"
+      ]
+    },
+    "plugin_terminal_write": {
+      "files": [
+        "lib/plugins::lib/plugins/frame-capabilities.ts"
+      ]
+    },
+    "plugin_terminal_resize": {
+      "files": [
+        "lib/plugins::lib/plugins/frame-capabilities.ts"
+      ]
+    },
+    "self_hosted_encrypt_bytes": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/blob.ts"
+      ]
+    },
+    "self_hosted_decrypt_packed_bytes": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/blob.ts"
+      ]
+    },
+    "self_hosted_sha256": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/collaboration.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/conflicts.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/files.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/outbox.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/path-move.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-apply.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-execute.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/workspaces.ts"
+      ]
+    },
+    "self_hosted_structured_object_id": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/crypto.ts"
+      ]
+    },
+    "self_hosted_encrypt": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/crypto.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/workspaces.ts"
+      ]
+    },
+    "self_hosted_decrypt": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/crypto.ts"
+      ]
+    },
+    "self_hosted_decrypt_packed": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/crypto.ts"
+      ]
+    },
+    "self_hosted_move_path": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/files.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts"
+      ]
+    },
+    "self_hosted_delete_directory": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/files.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-apply.ts"
+      ]
+    },
+    "self_hosted_delete_file": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/files.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-apply.ts"
+      ]
+    },
+    "self_hosted_recover_file_journal": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/lifecycle.ts",
+        "stores::stores/sync-platform-switch.ts"
+      ]
+    },
+    "self_hosted_import_object_id": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/outbox.ts"
+      ]
+    },
+    "self_hosted_move_source_path": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/path-move.ts",
+        "lib/sync::lib/sync/workspace-path-moves.ts"
+      ]
+    },
+    "self_hosted_generate_workspace_key": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/workspaces.ts"
+      ]
+    },
+    "self_hosted_secure_clear_session": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_secure_set": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_secure_get": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_secure_delete": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_secure_store_session": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_secure_retry_access": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_generate_device_key_pair": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/profile.ts"
+      ]
+    },
+    "self_hosted_create_directory": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/runtime.ts",
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-apply.ts"
+      ]
+    },
+    "self_hosted_flush_switch_data": {
+      "files": [
+        "lib/self-hosted-sync::lib/self-hosted-sync/switch-backup.ts",
+        "stores::stores/sync-platform-switch.ts"
+      ]
+    },
+    "remember_quick_record_foreground": {
+      "files": [
+        "lib/shortcut::lib/shortcut/quick-record-text.ts"
+      ]
+    },
+    "validate_skill_package": {
+      "files": [
+        "lib/skills::lib/skills/creator.ts"
+      ]
+    },
+    "install_skill_package": {
+      "files": [
+        "lib/skills::lib/skills/creator.ts"
+      ]
+    },
+    "search_remote_skills": {
+      "files": [
+        "lib/skills::lib/skills/remote.ts"
+      ]
+    },
+    "inspect_remote_skill": {
+      "files": [
+        "lib/skills::lib/skills/remote.ts"
+      ]
+    },
+    "install_remote_skill": {
+      "files": [
+        "lib/skills::lib/skills/remote.ts"
+      ]
+    },
+    "cancel_remote_skill_download": {
+      "files": [
+        "lib/skills::lib/skills/remote.ts"
+      ]
+    },
+    "inspect_skill_python": {
+      "files": [
+        "lib/skills::lib/skills/runtime.ts"
+      ]
+    },
+    "inspect_skill_environment": {
+      "files": [
+        "lib/skills::lib/skills/runtime.ts"
+      ]
+    },
+    "cancel_skill_script": {
+      "files": [
+        "lib/skills::lib/skills/runtime.ts"
+      ]
+    },
+    "uninstall_skill": {
+      "files": [
+        "lib/skills::lib/skills/uninstall.ts"
+      ]
+    },
+    "snapshot_android_cloud_folder_path": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder-path-move.ts"
+      ]
+    },
+    "move_android_cloud_folder_path": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder-path-move.ts"
+      ]
+    },
+    "get_icloud_sync_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "pick_ios_sync_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "restore_ios_sync_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "release_ios_sync_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "pick_android_sync_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "release_android_sync_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "test_android_cloud_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "test_cloud_folder_sync": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "write_android_cloud_folder_file": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "write_cloud_folder_sync_file": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "read_android_cloud_folder_file": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "read_cloud_folder_sync_file": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "delete_android_cloud_folder_file": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "delete_cloud_folder_sync_file": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "list_android_cloud_folder_files": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "list_cloud_folder_sync_files": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "migrate_workspace_to_cloud_folder": {
+      "files": [
+        "lib/sync::lib/sync/cloud-folder.ts"
+      ]
+    },
+    "microsoft_oauth_request": {
+      "files": [
+        "lib/sync::lib/sync/onedrive.ts"
+      ]
+    },
+    "set_android_secure_value": {
+      "files": [
+        "lib/sync::lib/sync/onedrive.ts"
+      ]
+    },
+    "get_android_secure_value": {
+      "files": [
+        "lib/sync::lib/sync/onedrive.ts"
+      ]
+    },
+    "delete_android_secure_value": {
+      "files": [
+        "lib/sync::lib/sync/onedrive.ts"
+      ]
+    },
+    "self_hosted_pending_file_journal": {
+      "files": [
+        "stores::stores/sync-platform-switch.ts"
+      ]
+    },
+    "get_desktop_update_target": {
+      "files": [
+        "stores::stores/update.ts"
+      ]
+    }
+  },
+  "groups": [
+    {
+      "group": "app/(root files)",
+      "files": 6,
+      "lines": 286,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 2,
+          "apis": {
+            "Store": 2
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 2
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 5,
+        "next/dynamic": 1,
+        "next/script": 1,
+        "next/navigation": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/(root files)",
+      "files": 1,
+      "lines": 557,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        }
+      },
+      "invoke": {
+        "drain_pending_plugin_install_requests": 1,
+        "drain_pending_open_files": 1,
+        "update_tray_record_toolbar_config": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 3
+      },
+      "sql": {},
+      "events": {
+        "window-pin-changed": 1,
+        "toolbar-shortcut-recording": 1,
+        "desktop-screenshot-trigger": 1,
+        "toolbar-shortcut-text": 1,
+        "toolbar-shortcut-link": 1,
+        "toolbar-shortcut-image": 1,
+        "toolbar-shortcut-file": 1,
+        "toolbar-shortcut-todo": 1,
+        "editor-search-trigger": 2,
+        "record-editor-save-requested": 1
+      },
+      "browser": {},
+      "next": {
+        "next/navigation": 1,
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/main/(root files)",
+      "files": 7,
+      "lines": 2355,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 2,
+          "apis": {
+            "Store": 2
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 3
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "localStorage": 1,
+        "HTML5 drag&drop": 1,
+        "contentEditable": 1
+      },
+      "next": {
+        "next-intl": 4,
+        "'use client'": 7,
+        "next/dynamic": 2,
+        "next/navigation": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/main/canvas",
+      "files": 9,
+      "lines": 5791,
+      "tauriFiles": 4,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 2,
+          "apis": {
+            "open": 2,
+            "save": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 2,
+          "apis": {
+            "BaseDirectory": 1,
+            "exists": 1,
+            "mkdir": 1,
+            "readFile": 1,
+            "readTextFile": 2,
+            "writeFile": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "convertFileSrc": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 2
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "localStorage": 1,
+        "fetch": 1,
+        "Pointer/Touch events": 2,
+        "HTML5 drag&drop": 3,
+        "Selection/Range API": 1,
+        "contentEditable": 1,
+        "IntersectionObserver": 1
+      },
+      "next": {
+        "next-intl": 6,
+        "next-themes": 1,
+        "'use client'": 8,
+        "next/image": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/main/chat",
+      "files": 77,
+      "lines": 14565,
+      "tauriFiles": 10,
+      "tauri": {
+        "@tauri-apps/plugin-fs": {
+          "files": 6,
+          "apis": {
+            "readTextFile": 3,
+            "BaseDirectory": 4,
+            "copyFile": 1,
+            "exists": 4,
+            "mkdir": 3,
+            "readFile": 2,
+            "writeFile": 2,
+            "stat": 1,
+            "readDir": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        },
+        "tauri-plugin-clipboard-api": {
+          "files": 3,
+          "apis": {
+            "clear": 2,
+            "hasImage": 1,
+            "hasText": 2,
+            "readImageBase64": 1,
+            "readText": 2,
+            "writeText": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1,
+            "UnlistenFn": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 4,
+          "apis": {
+            "Store": 4
+          }
+        }
+      },
+      "invoke": {
+        "browser_get_content": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 5
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 3,
+        "Selection/Range API": 2,
+        "input[type=file]/FileReader": 1,
+        "crypto_subtle": 1,
+        "ResizeObserver": 1,
+        "HTML5 drag&drop": 2,
+        "MediaRecorder": 1,
+        "AudioContext": 1,
+        "Canvas 2D/OffscreenCanvas": 1,
+        "Pointer/Touch events": 2
+      },
+      "next": {
+        "next-intl": 56,
+        "'use client'": 57,
+        "next/dynamic": 1,
+        "next/navigation": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/main/editor",
+      "files": 118,
+      "lines": 38710,
+      "tauriFiles": 19,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "invoke": 1,
+            "(dynamic import)": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 2,
+          "apis": {
+            "listen": 1,
+            "(dynamic import)": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 3,
+          "apis": {
+            "openUrl": 2,
+            "openPath": 2,
+            "revealItemInDir": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 6,
+          "apis": {
+            "Store": 5,
+            "(dynamic import)": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 2,
+          "apis": {
+            "getCurrentWindow": 2
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 3,
+          "apis": {
+            "platform": 2
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 14,
+          "apis": {
+            "exists": 3,
+            "readDir": 1,
+            "readFile": 5,
+            "writeFile": 1,
+            "stat": 2,
+            "watch": 1,
+            "BaseDirectory": 2,
+            "readTextFile": 5,
+            "writeTextFile": 3,
+            "(dynamic import)": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 7,
+          "apis": {
+            "(dynamic import)": 1,
+            "dirname": 1,
+            "join": 5,
+            "appDataDir": 5
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 4,
+          "apis": {
+            "open": 3,
+            "save": 1
+          }
+        },
+        "@tauri-apps/api/webviewWindow": {
+          "files": 1,
+          "apis": {
+            "(dynamic import)": 1
+          }
+        }
+      },
+      "invoke": {
+        "browser_set_visible": 1,
+        "browser_history_state": 1,
+        "browser_set_theme": 1,
+        "browser_snapshot": 1,
+        "browser_create": 1,
+        "browser_close": 2,
+        "browser_navigate": 1,
+        "browser_set_bounds": 1,
+        "browser_get_url": 1,
+        "browser_history": 1
+      },
+      "invokeDynamicFiles": 1,
+      "stores": {
+        "store.json": 9
+      },
+      "sql": {},
+      "events": {
+        "quickRecordTextHandler": 1,
+        "editor-prepare-deactivate": 1,
+        "sync-content-updated": 1,
+        "editor-file-close": 3,
+        "sync-push-started": 1,
+        "sync-push-completed": 2,
+        "sync-pulled": 1,
+        "editor-undo-redo-changed": 2,
+        "editor-agent-diff-stale": 2,
+        "editor-agent-diff-clear": 2,
+        "start-ai-streaming": 1,
+        "update-ai-streaming-content": 1,
+        "update-ai-thinking-content": 1,
+        "ai-streaming-complete": 2,
+        "accept-ai-suggestion": 1,
+        "reject-ai-suggestion": 1,
+        "abort-ai-streaming": 1,
+        "show-ai-suggestion": 2,
+        "insert-quote": 1,
+        "editor-reload-from-disk": 1,
+        "canvas-can-undo-redo": 1,
+        "editor-can-undo-redo": 1
+      },
+      "browser": {
+        "Pointer/Touch events": 16,
+        "HTML5 drag&drop": 3,
+        "ResizeObserver": 12,
+        "contentEditable": 11,
+        "matchMedia": 1,
+        "Canvas 2D/OffscreenCanvas": 2,
+        "navigator.clipboard": 5,
+        "document.execCommand": 1,
+        "input[type=file]/FileReader": 1,
+        "fetch": 1,
+        "BroadcastChannel/postMessage": 2,
+        "env(safe-area-inset)": 3,
+        "visualViewport/virtual keyboard": 2,
+        "Selection/Range API": 3,
+        "IntersectionObserver": 1
+      },
+      "next": {
+        "next/image": 3,
+        "next-intl": 50,
+        "next-themes": 2,
+        "'use client'": 74,
+        "next/dynamic": 3
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/main/file",
+      "files": 43,
+      "lines": 9593,
+      "tauriFiles": 23,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 6,
+          "apis": {
+            "confirm": 2,
+            "open": 2,
+            "ask": 2
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 7,
+          "apis": {
+            "appDataDir": 6,
+            "join": 7
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeText": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 12,
+          "apis": {
+            "exists": 6,
+            "rename": 3,
+            "BaseDirectory": 4,
+            "writeTextFile": 5,
+            "writeFile": 1,
+            "remove": 2,
+            "mkdir": 4,
+            "readDir": 3,
+            "readTextFile": 3,
+            "copyFile": 2,
+            "WriteFileOptions": 1,
+            "watch": 1,
+            "WatchEvent": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 4,
+          "apis": {
+            "platform": 3
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 3,
+          "apis": {
+            "openPath": 3,
+            "revealItemInDir": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 5,
+          "apis": {
+            "Store": 5
+          }
+        },
+        "@tauri-apps/plugin-shell": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "invoke": 2
+          }
+        }
+      },
+      "invoke": {
+        "move_paths_to_trash": 1,
+        "import_notion_zip": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 8
+      },
+      "sql": {},
+      "events": {
+        "folderSelected": 1,
+        "editor-disk-change": 1,
+        "workspace-file-changed": 1
+      },
+      "browser": {
+        "HTML5 drag&drop": 5,
+        "ResizeObserver": 1,
+        "Pointer/Touch events": 2,
+        "Selection/Range API": 1,
+        "matchMedia": 1
+      },
+      "next": {
+        "next-intl": 28,
+        "next/navigation": 1,
+        "'use client'": 17
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/main/mark",
+      "files": 49,
+      "lines": 11301,
+      "tauriFiles": 13,
+      "tauri": {
+        "tauri-plugin-clipboard-api": {
+          "files": 3,
+          "apis": {
+            "clear": 1,
+            "hasImage": 1,
+            "hasText": 3,
+            "readImageBase64": 1,
+            "readText": 3
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 9,
+          "apis": {
+            "BaseDirectory": 8,
+            "copyFile": 1,
+            "exists": 6,
+            "mkdir": 5,
+            "readFile": 7,
+            "writeFile": 5,
+            "readTextFile": 1,
+            "writeTextFile": 1,
+            "remove": 2
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 3,
+          "apis": {
+            "invoke": 3,
+            "convertFileSrc": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 5,
+          "apis": {
+            "open": 3,
+            "confirm": 2
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 3,
+          "apis": {
+            "Store": 3
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 3,
+          "apis": {
+            "appDataDir": 3
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 3,
+          "apis": {
+            "openPath": 3,
+            "revealItemInDir": 3,
+            "openUrl": 1
+          }
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        }
+      },
+      "invoke": {
+        "take_android_markdown_files": 1,
+        "pick_android_record_file": 1,
+        "browser_get_content": 1,
+        "cleanup_screenshot_cache": 1,
+        "screenshot": 1,
+        "pin_screenshot": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 8
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "fetch": 1,
+        "input[type=file]/FileReader": 2,
+        "navigator.clipboard": 3,
+        "HTML5 drag&drop": 1,
+        "env(safe-area-inset)": 2,
+        "localStorage": 1
+      },
+      "next": {
+        "next/image": 3,
+        "next-intl": 37,
+        "'use client'": 33,
+        "next/navigation": 5,
+        "next/dynamic": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/(root files)",
+      "files": 3,
+      "lines": 274,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/about",
+      "files": 3,
+      "lines": 624,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-shell": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        },
+        "@tauri-apps/plugin-process": {
+          "files": 1,
+          "apis": {
+            "relaunch": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "window.open/print": 1
+      },
+      "next": {
+        "'use client'": 3,
+        "next-intl": 2,
+        "next/image": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/ai",
+      "files": 7,
+      "lines": 2060,
+      "tauriFiles": 4,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 3,
+          "apis": {
+            "Store": 3
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "confirm": 1
+          }
+        },
+        "@tauri-apps/plugin-shell": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 7
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 7,
+        "'use client'": 5,
+        "next/image": 1,
+        "next-themes": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/audio",
+      "files": 2,
+      "lines": 149,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 2,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/backup",
+      "files": 2,
+      "lines": 364,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-process": {
+          "files": 1,
+          "apis": {
+            "relaunch": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "message": 1,
+            "open": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openPath": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 2,
+        "'use client'": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/canvas",
+      "files": 1,
+      "lines": 377,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/components",
+      "files": 6,
+      "lines": 912,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 3
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 4,
+        "'use client'": 5,
+        "next/dynamic": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/defaultModel",
+      "files": 2,
+      "lines": 48,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 2,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/editor",
+      "files": 9,
+      "lines": 525,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 9,
+        "'use client'": 9
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/file",
+      "files": 3,
+      "lines": 386,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "BaseDirectory": 1,
+            "exists": 1,
+            "mkdir": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 3,
+        "'use client'": 3
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/general",
+      "files": 20,
+      "lines": 2660,
+      "tauriFiles": 7,
+      "tauri": {
+        "@tauri-apps/api/window": {
+          "files": 2,
+          "apis": {
+            "getCurrentWindow": 2
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 3,
+          "apis": {
+            "message": 1,
+            "open": 1,
+            "save": 2
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 3,
+          "apis": {
+            "BaseDirectory": 2,
+            "exists": 1,
+            "remove": 1,
+            "copyFile": 1,
+            "readTextFile": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-process": {
+          "files": 2,
+          "apis": {
+            "exit": 1,
+            "relaunch": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 3,
+          "apis": {
+            "Store": 3
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "isTauri": 2,
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/api/app": {
+          "files": 1,
+          "apis": {
+            "getVersion": 1
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeText": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 2,
+          "apis": {
+            "arch": 1,
+            "locale": 1,
+            "platform": 2,
+            "version": 1
+          }
+        },
+        "@tauri-apps/plugin-autostart": {
+          "files": 1,
+          "apis": {
+            "disable": 1,
+            "enable": 1,
+            "isEnabled": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        },
+        "@tauri-apps/plugin-notification": {
+          "files": 1,
+          "apis": {
+            "isPermissionGranted": 1,
+            "requestPermission": 1
+          }
+        }
+      },
+      "invoke": {
+        "get_system_media_permissions": 1,
+        "request_screen_capture_permission": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 5
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "getUserMedia": 1
+      },
+      "next": {
+        "next-intl": 18,
+        "'use client'": 20,
+        "next-themes": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/imageHosting",
+      "files": 9,
+      "lines": 2371,
+      "tauriFiles": 5,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 5,
+          "apis": {
+            "Store": 5
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 11
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 7,
+        "'use client'": 9,
+        "next/navigation": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/imageMethod",
+      "files": 3,
+      "lines": 110,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 3,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/mcp",
+      "files": 8,
+      "lines": 2419,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeText": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1
+          }
+        }
+      },
+      "invoke": {
+        "get_local_mcp_status": 1,
+        "set_local_mcp_enabled": 1,
+        "get_or_create_local_mcp_connection": 1,
+        "reset_local_mcp_access_token": 1,
+        "set_local_mcp_port": 1,
+        "set_local_mcp_host": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 8,
+        "'use client'": 8
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/memories",
+      "files": 1,
+      "lines": 22,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/plugins",
+      "files": 11,
+      "lines": 2689,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {}
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 10,
+        "'use client'": 10
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/prompt",
+      "files": 2,
+      "lines": 477,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 2,
+        "next-intl": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/rag",
+      "files": 3,
+      "lines": 356,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 2,
+          "apis": {
+            "Store": 2
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "confirm": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 4
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 3,
+        "'use client'": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/readAloud",
+      "files": 2,
+      "lines": 87,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 2,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/record",
+      "files": 6,
+      "lines": 660,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        }
+      },
+      "invoke": {
+        "get_web_clipper_status": 1,
+        "set_web_clipper_enabled": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 6,
+        "'use client'": 6
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/shortcuts",
+      "files": 4,
+      "lines": 450,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 4,
+        "'use client'": 4
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/skills",
+      "files": 9,
+      "lines": 968,
+      "tauriFiles": 3,
+      "tauri": {
+        "@tauri-apps/plugin-opener": {
+          "files": 3,
+          "apis": {
+            "openUrl": 2,
+            "openPath": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1,
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "mkdir": 1
+          }
+        }
+      },
+      "invoke": {
+        "import_skill": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 9,
+        "'use client'": 9
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/sync",
+      "files": 20,
+      "lines": 5766,
+      "tauriFiles": 10,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 2,
+          "apis": {
+            "confirm": 2,
+            "open": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 7,
+          "apis": {
+            "Store": 7
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 3,
+          "apis": {
+            "(dynamic import)": 1,
+            "appDataDir": 2,
+            "join": 2
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 4,
+          "apis": {
+            "(dynamic import)": 1,
+            "openPath": 2,
+            "openUrl": 1
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 2,
+          "apis": {
+            "writeText": 2
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "exists": 1,
+            "readFile": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        }
+      },
+      "invoke": {
+        "self_hosted_portable_path": 1,
+        "self_hosted_atomic_write": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 23
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 1
+      },
+      "next": {
+        "next-intl": 18,
+        "'use client'": 20,
+        "next/navigation": 2,
+        "next/image": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/template",
+      "files": 2,
+      "lines": 445,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "confirm": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 1,
+        "next-intl": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/core/setting/webSearch",
+      "files": 1,
+      "lines": 562,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/editor-window",
+      "files": 1,
+      "lines": 316,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "readTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {
+        "editor-reload-from-disk": 1
+      },
+      "browser": {},
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/(root files)",
+      "files": 1,
+      "lines": 336,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next/navigation": 1,
+        "next/dynamic": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/canvas",
+      "files": 2,
+      "lines": 495,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 1
+      },
+      "next": {
+        "next/navigation": 2,
+        "next/dynamic": 1,
+        "next-intl": 2,
+        "'use client'": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/chat",
+      "files": 12,
+      "lines": 861,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 2
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 1,
+        "Pointer/Touch events": 1
+      },
+      "next": {
+        "next/dynamic": 2,
+        "next-intl": 11,
+        "'use client'": 12
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/components",
+      "files": 4,
+      "lines": 577,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 3,
+        "sessionStorage": 1,
+        "Pointer/Touch events": 1
+      },
+      "next": {
+        "'use client'": 4,
+        "next/navigation": 1,
+        "next-intl": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/record",
+      "files": 8,
+      "lines": 2187,
+      "tauriFiles": 3,
+      "tauri": {
+        "@tauri-apps/plugin-dialog": {
+          "files": 2,
+          "apis": {
+            "confirm": 2
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openPath": 1,
+            "openUrl": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "BaseDirectory": 1,
+            "readFile": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {
+        "open_record_file": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 2,
+        "navigator.clipboard": 1,
+        "input[type=file]/FileReader": 1,
+        "IntersectionObserver": 1,
+        "Pointer/Touch events": 1
+      },
+      "next": {
+        "next/navigation": 3,
+        "'use client'": 8,
+        "next-intl": 6,
+        "next/dynamic": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/setting",
+      "files": 33,
+      "lines": 3616,
+      "tauriFiles": 5,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 5,
+          "apis": {
+            "Store": 5
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 3,
+          "apis": {
+            "platform": 3
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeText": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 2,
+          "apis": {
+            "confirm": 2
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 11
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "sessionStorage": 3,
+        "env(safe-area-inset)": 1
+      },
+      "next": {
+        "'use client'": 30,
+        "next/navigation": 3,
+        "next-intl": 14,
+        "next/image": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/mobile/writing",
+      "files": 9,
+      "lines": 2170,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "BaseDirectory": 1,
+            "copyFile": 1,
+            "exists": 1,
+            "mkdir": 1,
+            "readDir": 1,
+            "rename": 1,
+            "stat": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "HTML5 drag&drop": 2,
+        "Pointer/Touch events": 1,
+        "contentEditable": 1
+      },
+      "next": {
+        "next/navigation": 2,
+        "next-intl": 5,
+        "'use client'": 7
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/print",
+      "files": 1,
+      "lines": 77,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {
+        "print_webview": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/quick-record",
+      "files": 1,
+      "lines": 253,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        },
+        "tauri-plugin-clipboard-api": {
+          "files": 1,
+          "apis": {
+            "hasText": 1,
+            "readText": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {
+        "quick-record-open": 1
+      },
+      "browser": {
+        "localStorage": 1
+      },
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/screenshot",
+      "files": 1,
+      "lines": 671,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "convertFileSrc": 1,
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/api/image": {
+          "files": 1,
+          "apis": {
+            "Image": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeImage": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "save": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "writeFile": 1
+          }
+        }
+      },
+      "invoke": {
+        "cancel_desktop_screenshot": 1,
+        "pin_screenshot": 1,
+        "complete_desktop_screenshot": 1,
+        "set_desktop_screenshot_dialog_mode": 1,
+        "fail_desktop_screenshot": 1,
+        "get_desktop_screenshot": 1,
+        "ready_desktop_screenshot": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "Canvas 2D/OffscreenCanvas": 1,
+        "ResizeObserver": 1,
+        "Pointer/Touch events": 1,
+        "contentEditable": 1
+      },
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "app/screenshot-pin",
+      "files": 1,
+      "lines": 349,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "convertFileSrc": 1,
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "UnlistenFn": 1
+          }
+        },
+        "@tauri-apps/api/image": {
+          "files": 1,
+          "apis": {
+            "Image": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "currentMonitor": 1,
+            "getCurrentWindow": 1,
+            "LogicalSize": 1,
+            "PhysicalPosition": 1
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeImage": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "save": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "writeFile": 1
+          }
+        }
+      },
+      "invoke": {
+        "ready_pinned_screenshot": 1,
+        "save_pinned_screenshot": 1,
+        "read_pinned_screenshot": 1,
+        "get_pinned_screenshot": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "Pointer/Touch events": 1
+      },
+      "next": {
+        "next-intl": 1,
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/(root files)",
+      "files": 46,
+      "lines": 8140,
+      "tauriFiles": 17,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 7,
+          "apis": {
+            "Store": 7
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 6,
+          "apis": {
+            "isTauri": 1,
+            "invoke": 5
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 5,
+          "apis": {
+            "getCurrentWindow": 5
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 4,
+          "apis": {
+            "BaseDirectory": 2,
+            "readFile": 2,
+            "mkdir": 1,
+            "writeFile": 1,
+            "exists": 2,
+            "remove": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 5,
+          "apis": {
+            "listen": 4,
+            "UnlistenFn": 1
+          }
+        },
+        "@tauri-apps/plugin-process": {
+          "files": 2,
+          "apis": {
+            "exit": 1,
+            "relaunch": 1
+          }
+        },
+        "@tauri-apps/api/app": {
+          "files": 1,
+          "apis": {
+            "getVersion": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appConfigDir": 1,
+            "appDataDir": 1,
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 2,
+          "apis": {
+            "platform": 2,
+            "version": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 2,
+          "apis": {
+            "openPath": 1,
+            "openUrl": 2,
+            "revealItemInDir": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "save": 1
+          }
+        },
+        "@tauri-apps/plugin-shell": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        }
+      },
+      "invoke": {
+        "remove_desktop_screenshot_result": 1,
+        "fail_pinned_screenshot_record": 1,
+        "drain_desktop_screenshot_results": 1,
+        "delete_local_database": 1,
+        "export_app_data": 1,
+        "resolve_local_mcp_request": 1,
+        "set_local_mcp_ready": 1,
+        "set_mobile_system_bars": 1,
+        "resolve_web_clipper_request": 1,
+        "set_web_clipper_ready": 1
+      },
+      "invokeDynamicFiles": 1,
+      "stores": {
+        "store.json": 12,
+        "desktop-screenshot.json": 2
+      },
+      "sql": {},
+      "events": {
+        "close-behavior-requested": 1,
+        "window-pin-changed": 1
+      },
+      "browser": {
+        "Pointer/Touch events": 3,
+        "env(safe-area-inset)": 3,
+        "contentEditable": 2,
+        "navigator.clipboard": 2,
+        "localStorage": 1,
+        "IntersectionObserver": 2,
+        "Selection/Range API": 1,
+        "ResizeObserver": 2,
+        "visualViewport/virtual keyboard": 1,
+        "matchMedia": 1
+      },
+      "next": {
+        "next/navigation": 5,
+        "next/dynamic": 1,
+        "next-intl": 18,
+        "'use client'": 39,
+        "next/image": 2,
+        "next-themes": 2,
+        "next/link": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/activity",
+      "files": 5,
+      "lines": 504,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "ResizeObserver": 1
+      },
+      "next": {
+        "'use client'": 5,
+        "next-intl": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/chat-ui",
+      "files": 12,
+      "lines": 1636,
+      "tauriFiles": 3,
+      "tauri": {
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "readTextFile": 1,
+            "stat": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "convertFileSrc": 1
+          }
+        },
+        "tauri-plugin-clipboard-api": {
+          "files": 1,
+          "apis": {
+            "writeText": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {
+        "chat-schedule-tick": 1
+      },
+      "browser": {},
+      "next": {
+        "'use client'": 12,
+        "next-intl": 8,
+        "next/navigation": 3
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/initial-setup",
+      "files": 9,
+      "lines": 968,
+      "tauriFiles": 3,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 2,
+          "apis": {
+            "Store": 2
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 2,
+          "apis": {
+            "platform": 2
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1,
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "open": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "lstat": 1,
+            "readDir": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 3
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 1
+      },
+      "next": {
+        "next/navigation": 1,
+        "next/image": 1,
+        "next/dynamic": 1,
+        "next-intl": 8,
+        "'use client'": 9
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/markdown",
+      "files": 6,
+      "lines": 583,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 1,
+        "'use client'": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/memories",
+      "files": 5,
+      "lines": 712,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "env(safe-area-inset)": 2
+      },
+      "next": {
+        "next-intl": 5,
+        "'use client'": 5
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/plugins",
+      "files": 33,
+      "lines": 2502,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 1,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "IntersectionObserver": 2,
+        "Pointer/Touch events": 2,
+        "contentEditable": 1,
+        "BroadcastChannel/postMessage": 2,
+        "HTML5 drag&drop": 2
+      },
+      "next": {
+        "next-intl": 19,
+        "'use client'": 32,
+        "next-themes": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/providers",
+      "files": 2,
+      "lines": 72,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "localStorage": 1
+      },
+      "next": {
+        "next-intl": 2,
+        "'use client'": 2,
+        "next/dynamic": 1,
+        "process.env": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/ui",
+      "files": 56,
+      "lines": 8178,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "ResizeObserver": 1,
+        "Pointer/Touch events": 2,
+        "contentEditable": 1
+      },
+      "next": {
+        "'use client'": 42,
+        "next-intl": 1,
+        "next-themes": 1,
+        "next/navigation": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "components/wiki",
+      "files": 17,
+      "lines": 1473,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 2,
+          "apis": {
+            "lstat": 1,
+            "mkdir": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 15,
+        "next-intl": 10,
+        "next/navigation": 4
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "config",
+      "files": 4,
+      "lines": 487,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "contexts",
+      "files": 1,
+      "lines": 69,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "db",
+      "files": 20,
+      "lines": 6352,
+      "tauriFiles": 7,
+      "tauri": {
+        "@tauri-apps/plugin-sql": {
+          "files": 1,
+          "apis": {
+            "QueryResult": 1,
+            "default:Database": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 3,
+          "apis": {
+            "invoke": 3
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 3,
+          "apis": {
+            "Store": 3
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 3,
+          "apis": {
+            "BaseDirectory": 2,
+            "exists": 3,
+            "mkdir": 3,
+            "remove": 1,
+            "copyFile": 1,
+            "lstat": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1,
+            "join": 1
+          }
+        }
+      },
+      "invoke": {
+        "execute_record_transaction": 1,
+        "self_hosted_portable_path": 1,
+        "read_vector_documents": 1,
+        "write_vector_documents": 1,
+        "search_vector_documents": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 4
+      },
+      "sql": {
+        "sqlite:note.db": 1
+      },
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "hooks",
+      "files": 18,
+      "lines": 1394,
+      "tauriFiles": 9,
+      "tauri": {
+        "@tauri-apps/plugin-os": {
+          "files": 3,
+          "apis": {
+            "platform": 2,
+            "Platform": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 5,
+          "apis": {
+            "Store": 5
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "readFile": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 4,
+        "self-hosted-sync-ui.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "matchMedia": 1,
+        "localStorage": 1
+      },
+      "next": {
+        "next-intl": 2,
+        "'use client'": 9
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "i18n",
+      "files": 2,
+      "lines": 155,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {
+        "next-intl": 2,
+        "next/navigation": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/(root files)",
+      "files": 91,
+      "lines": 12874,
+      "tauriFiles": 41,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 16,
+          "apis": {
+            "Store": 14,
+            "(dynamic import)": 2
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 20,
+          "apis": {
+            "BaseDirectory": 11,
+            "exists": 8,
+            "readDir": 5,
+            "readTextFile": 7,
+            "stat": 5,
+            "FileInfo": 1,
+            "copyFile": 1,
+            "lstat": 2,
+            "readFile": 2,
+            "writeTextFile": 2,
+            "(dynamic import)": 1,
+            "DirEntry": 2,
+            "writeFile": 3,
+            "mkdir": 4,
+            "remove": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 13,
+          "apis": {
+            "invoke": 12,
+            "transformCallback": 1,
+            "convertFileSrc": 1
+          }
+        },
+        "@tauri-apps/plugin-sql": {
+          "files": 1,
+          "apis": {
+            "default:Database": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 10,
+          "apis": {
+            "join": 7,
+            "appDataDir": 4,
+            "basename": 1,
+            "normalize": 1,
+            "sep": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "save": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openPath": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 4,
+          "apis": {
+            "platform": 4
+          }
+        },
+        "@tauri-apps/api/webviewWindow": {
+          "files": 1,
+          "apis": {
+            "(dynamic import)": 1
+          }
+        },
+        "@tauri-apps/api/app": {
+          "files": 2,
+          "apis": {
+            "getVersion": 2
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 2,
+          "apis": {
+            "emitTo": 1,
+            "Event": 1,
+            "EventCallback": 1,
+            "EventName": 1,
+            "EventTarget": 1,
+            "UnlistenFn": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/plugin-notification": {
+          "files": 1,
+          "apis": {
+            "isPermissionGranted": 1
+          }
+        }
+      },
+      "invoke": {
+        "replace_bm25_source": 1,
+        "begin_desktop_screenshot": 1,
+        "open_developer_tools": 1,
+        "close_developer_tools": 1,
+        "is_developer_tools_open": 1,
+        "parse_document": 1,
+        "track_analytics_event": 1,
+        "list_system_fonts": 1,
+        "fuzzy_search": 1,
+        "fuzzy_search_parallel": 1,
+        "list_ocr_providers": 1,
+        "run_ocr_provider": 1,
+        "hide_quick_record_window": 1,
+        "search_article_fuzzy": 1
+      },
+      "invokeDynamicFiles": 2,
+      "stores": {
+        "store.json": 26
+      },
+      "sql": {
+        "sqlite:bm25.db": 1
+      },
+      "events": {
+        "main": 1
+      },
+      "browser": {
+        "crypto_subtle": 3,
+        "AudioContext": 1,
+        "speechSynthesis": 1,
+        "input[type=file]/FileReader": 2,
+        "Canvas 2D/OffscreenCanvas": 3,
+        "fetch": 1,
+        "contentEditable": 1
+      },
+      "next": {
+        "process.env": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/activity",
+      "files": 4,
+      "lines": 244,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/agent",
+      "files": 28,
+      "lines": 9169,
+      "tauriFiles": 3,
+      "tauri": {
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/plugin-notification": {
+          "files": 1,
+          "apis": {
+            "isPermissionGranted": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "exists": 1,
+            "mkdir": 1,
+            "readTextFile": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {}
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 1,
+      "stores": {
+        "agent_debug_logs.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "localStorage": 1
+      },
+      "next": {
+        "process.env": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/agent/tools",
+      "files": 21,
+      "lines": 7539,
+      "tauriFiles": 7,
+      "tauri": {
+        "@tauri-apps/plugin-fs": {
+          "files": 7,
+          "apis": {
+            "readDir": 2,
+            "exists": 5,
+            "readTextFile": 3,
+            "mkdir": 3,
+            "remove": 2,
+            "BaseDirectory": 3,
+            "writeTextFile": 1,
+            "rename": 1,
+            "copyFile": 2,
+            "stat": 1,
+            "lstat": 2,
+            "open": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 4,
+          "apis": {
+            "join": 2,
+            "appDataDir": 2
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {
+        "editor-file-content-updated": 3,
+        "external-content-update": 5,
+        "editor-agent-file-lock": 2,
+        "editor-file-path-changed": 2
+      },
+      "browser": {
+        "input[type=file]/FileReader": 1
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/ai",
+      "files": 27,
+      "lines": 6218,
+      "tauriFiles": 9,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 8,
+          "apis": {
+            "Store": 8
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "invoke": 2,
+            "Channel": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 2,
+          "apis": {
+            "locale": 1,
+            "platform": 2
+          }
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "readFile": 1
+          }
+        }
+      },
+      "invoke": {
+        "get_app_storefront_country_code": 1,
+        "cancel_ai_request": 1,
+        "ai_json_request": 1,
+        "ai_speech_stream": 1,
+        "ai_binary_request": 1,
+        "ai_multipart_request": 1,
+        "ai_chat_completion_stream": 1,
+        "ai_transcribe_append": 1,
+        "ai_transcribe_stream": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 15
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "localStorage": 1
+      },
+      "next": {
+        "next-intl": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/backup",
+      "files": 1,
+      "lines": 187,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {
+        "create_managed_backup": 1,
+        "list_managed_backups": 1,
+        "restore_managed_backup": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 5
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/canvas",
+      "files": 13,
+      "lines": 1493,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1,
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "exists": 1,
+            "mkdir": 1,
+            "remove": 1,
+            "writeFile": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "HTML5 drag&drop": 1,
+        "Canvas 2D/OffscreenCanvas": 1
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/chat-schedule",
+      "files": 6,
+      "lines": 682,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "lstat": 1,
+            "mkdir": 1,
+            "readDir": 1,
+            "readTextFile": 1,
+            "writeTextFile": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "chat-schedule-preferences.json": 1
+      },
+      "sql": {},
+      "events": {
+        "article-saved": 1
+      },
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/chat-ui",
+      "files": 15,
+      "lines": 1928,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-fs": {
+          "files": 2,
+          "apis": {
+            "readDir": 1,
+            "lstat": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "crypto_subtle": 1
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/config-center",
+      "files": 2,
+      "lines": 191,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/context",
+      "files": 1,
+      "lines": 326,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/diagnostics",
+      "files": 2,
+      "lines": 212,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/imageHosting",
+      "files": 9,
+      "lines": 1659,
+      "tauriFiles": 7,
+      "tauri": {
+        "@tauri-apps/plugin-http": {
+          "files": 5,
+          "apis": {
+            "fetch": 5,
+            "Proxy": 4
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 7,
+          "apis": {
+            "Store": 7
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "mkdir": 1,
+            "exists": 1,
+            "writeFile": 1,
+            "remove": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 22
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "fetch": 6,
+        "crypto_subtle": 2
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/local-mcp",
+      "files": 3,
+      "lines": 714,
+      "tauriFiles": 1,
+      "tauri": {
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "exists": 1,
+            "lstat": 1,
+            "readDir": 1,
+            "readTextFile": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "crypto_subtle": 1
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/markdown",
+      "files": 3,
+      "lines": 592,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "fetch": 1
+      },
+      "next": {
+        "'use client'": 2
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/mcp",
+      "files": 11,
+      "lines": 1403,
+      "tauriFiles": 3,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "invoke": 2
+          }
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1
+          }
+        }
+      },
+      "invoke": {
+        "start_mcp_stdio_server": 1,
+        "stop_mcp_server": 1,
+        "send_mcp_notification": 1,
+        "send_mcp_message": 1,
+        "inspect_mcp_runtime": 1,
+        "install_mcp_runtime": 1,
+        "cancel_mcp_runtime_install": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/memory",
+      "files": 5,
+      "lines": 653,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/plugins",
+      "files": 32,
+      "lines": 8566,
+      "tauriFiles": 6,
+      "tauri": {
+        "@tauri-apps/api/app": {
+          "files": 1,
+          "apis": {
+            "getVersion": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "invoke": 2
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 2,
+          "apis": {
+            "platform": 2
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "appDataDir": 1,
+            "join": 1
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 2,
+          "apis": {
+            "save": 2
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 2,
+          "apis": {
+            "writeFile": 2
+          }
+        },
+        "@tauri-apps/plugin-clipboard-manager": {
+          "files": 1,
+          "apis": {
+            "writeHtml": 1,
+            "writeText": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1,
+            "UnlistenFn": 1
+          }
+        }
+      },
+      "invoke": {
+        "plugin_terminal_close": 1,
+        "plugin_terminal_open": 1,
+        "plugin_terminal_write": 1,
+        "plugin_terminal_resize": 1
+      },
+      "invokeDynamicFiles": 1,
+      "stores": {},
+      "sql": {},
+      "events": {
+        "editor-file-content-updated": 1,
+        "editor-file-close": 1,
+        "editor-file-path-changed": 1,
+        "article-saved": 1,
+        "editor-insert": 1
+      },
+      "browser": {
+        "fetch": 1,
+        "Selection/Range API": 2,
+        "Canvas 2D/OffscreenCanvas": 1,
+        "localStorage": 2,
+        "BroadcastChannel/postMessage": 4,
+        "navigator.clipboard": 1,
+        "crypto_subtle": 1
+      },
+      "next": {
+        "next-intl": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/self-hosted-sync",
+      "files": 38,
+      "lines": 14135,
+      "tauriFiles": 21,
+      "tauri": {
+        "@tauri-apps/api/path": {
+          "files": 11,
+          "apis": {
+            "appDataDir": 4,
+            "join": 11,
+            "dirname": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 12,
+          "apis": {
+            "exists": 8,
+            "mkdir": 6,
+            "readDir": 5,
+            "readFile": 9,
+            "readTextFile": 5,
+            "remove": 1,
+            "rename": 1,
+            "writeFile": 5,
+            "writeTextFile": 1,
+            "BaseDirectory": 4,
+            "lstat": 2
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 16,
+          "apis": {
+            "invoke": 16
+          }
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 12,
+          "apis": {
+            "Store": 12
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "listen": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/plugin-opener": {
+          "files": 1,
+          "apis": {
+            "openUrl": 1
+          }
+        }
+      },
+      "invoke": {
+        "self_hosted_encrypt_bytes": 1,
+        "self_hosted_decrypt_packed_bytes": 1,
+        "self_hosted_atomic_write": 6,
+        "self_hosted_sha256": 9,
+        "self_hosted_portable_path": 10,
+        "self_hosted_structured_object_id": 1,
+        "self_hosted_encrypt": 3,
+        "self_hosted_decrypt": 1,
+        "self_hosted_decrypt_packed": 1,
+        "self_hosted_move_path": 2,
+        "self_hosted_delete_directory": 3,
+        "self_hosted_delete_file": 3,
+        "self_hosted_recover_file_journal": 1,
+        "self_hosted_import_object_id": 1,
+        "self_hosted_move_source_path": 1,
+        "self_hosted_generate_workspace_key": 2,
+        "self_hosted_secure_clear_session": 1,
+        "self_hosted_secure_set": 1,
+        "self_hosted_secure_get": 1,
+        "self_hosted_secure_delete": 1,
+        "self_hosted_secure_store_session": 1,
+        "self_hosted_secure_retry_access": 1,
+        "self_hosted_generate_device_key_pair": 1,
+        "self_hosted_create_directory": 2,
+        "self_hosted_flush_switch_data": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 24
+      },
+      "sql": {},
+      "events": {
+        "self-hosted-conflicts-changed": 2,
+        "self-hosted-conflict-resolved": 1,
+        "self-hosted-note-collaboration-reset": 1,
+        "self-hosted-app-resumed": 1,
+        "self-hosted-library-activity": 1,
+        "sync-engine-completed": 2,
+        "self-hosted-workspaces-discovered": 2,
+        "self-hosted-binding-ready": 2,
+        "editor-file-path-changed": 1,
+        "sync-content-updated": 1,
+        "editor-file-close": 3
+      },
+      "browser": {
+        "crypto_subtle": 3,
+        "fetch": 1,
+        "localStorage": 1,
+        "WebSocket": 1
+      },
+      "next": {
+        "process.env": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/shortcut",
+      "files": 2,
+      "lines": 176,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 1,
+          "apis": {
+            "invoke": 1
+          }
+        },
+        "@tauri-apps/api/window": {
+          "files": 1,
+          "apis": {
+            "getCurrentWindow": 1
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 1,
+          "apis": {
+            "emitTo": 1
+          }
+        },
+        "@tauri-apps/api/webviewWindow": {
+          "files": 2,
+          "apis": {
+            "WebviewWindow": 1,
+            "getCurrentWebviewWindow": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {
+        "remember_quick_record_foreground": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 1
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/skills",
+      "files": 13,
+      "lines": 3957,
+      "tauriFiles": 8,
+      "tauri": {
+        "@tauri-apps/api/core": {
+          "files": 4,
+          "apis": {
+            "invoke": 4
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 3,
+          "apis": {
+            "BaseDirectory": 3,
+            "readFile": 2,
+            "readDir": 2,
+            "lstat": 1,
+            "open": 1,
+            "DirEntry": 1,
+            "exists": 2,
+            "mkdir": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 3,
+          "apis": {
+            "Store": 3
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 2,
+          "apis": {
+            "appDataDir": 2
+          }
+        }
+      },
+      "invoke": {
+        "validate_skill_package": 1,
+        "install_skill_package": 1,
+        "search_remote_skills": 1,
+        "inspect_remote_skill": 1,
+        "install_remote_skill": 1,
+        "cancel_remote_skill_download": 1,
+        "inspect_skill_python": 1,
+        "inspect_skill_environment": 1,
+        "cancel_skill_script": 1,
+        "uninstall_skill": 1
+      },
+      "invokeDynamicFiles": 1,
+      "stores": {
+        "store.json": 4
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "crypto_subtle": 2
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/speech",
+      "files": 10,
+      "lines": 671,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {
+        "SpeechRecognition": 1,
+        "speechSynthesis": 1,
+        "AudioContext": 3,
+        "MediaRecorder": 1
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/sync",
+      "files": 67,
+      "lines": 28033,
+      "tauriFiles": 49,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 37,
+          "apis": {
+            "Store": 37
+          }
+        },
+        "@tauri-apps/api/app": {
+          "files": 1,
+          "apis": {}
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 17,
+          "apis": {
+            "fetch": 14,
+            "Proxy": 13,
+            "ClientOptions": 4
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 16,
+          "apis": {
+            "readFile": 13,
+            "writeTextFile": 1,
+            "stat": 1,
+            "mkdir": 8,
+            "exists": 9,
+            "remove": 5,
+            "(dynamic import)": 1,
+            "BaseDirectory": 7,
+            "writeFile": 7,
+            "readTextFile": 1,
+            "readDir": 3,
+            "lstat": 3,
+            "rename": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 5,
+          "apis": {
+            "invoke": 5
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 3,
+          "apis": {
+            "platform": 3
+          }
+        },
+        "@tauri-apps/plugin-dialog": {
+          "files": 1,
+          "apis": {
+            "confirm": 1
+          }
+        },
+        "@tauri-apps/api/path": {
+          "files": 3,
+          "apis": {
+            "appDataDir": 1,
+            "join": 2,
+            "dirname": 2
+          }
+        }
+      },
+      "invoke": {
+        "snapshot_android_cloud_folder_path": 1,
+        "move_android_cloud_folder_path": 1,
+        "get_icloud_sync_folder": 1,
+        "pick_ios_sync_folder": 1,
+        "restore_ios_sync_folder": 1,
+        "release_ios_sync_folder": 1,
+        "pick_android_sync_folder": 1,
+        "release_android_sync_folder": 1,
+        "test_android_cloud_folder": 1,
+        "test_cloud_folder_sync": 1,
+        "write_android_cloud_folder_file": 1,
+        "write_cloud_folder_sync_file": 1,
+        "read_android_cloud_folder_file": 1,
+        "read_cloud_folder_sync_file": 1,
+        "delete_android_cloud_folder_file": 1,
+        "delete_cloud_folder_sync_file": 1,
+        "list_android_cloud_folder_files": 1,
+        "list_cloud_folder_sync_files": 1,
+        "migrate_workspace_to_cloud_folder": 1,
+        "microsoft_oauth_request": 1,
+        "set_android_secure_value": 1,
+        "get_android_secure_value": 1,
+        "delete_android_secure_value": 1,
+        "self_hosted_move_source_path": 1,
+        "self_hosted_portable_path": 1
+      },
+      "invokeDynamicFiles": 2,
+      "stores": {
+        "store.json": 152,
+        "onedrive_data_sync_recovery.json": 2,
+        "sync_file_proofs.json": 2,
+        "sync_remote_content_cache.json": 2,
+        "sync_config.json": 2,
+        "sync_logs.json": 3,
+        "sync_timing_logs.json": 1,
+        "workspace_path_moves.json": 1
+      },
+      "sql": {},
+      "events": {
+        "auto-data-sync-state-changed": 1,
+        "workspace-file-changed": 2,
+        "sync-pulled": 1,
+        "sync-directory-completed": 1
+      },
+      "browser": {
+        "fetch": 16,
+        "crypto_subtle": 11,
+        "input[type=file]/FileReader": 2
+      },
+      "next": {
+        "'use client'": 3,
+        "process.env": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/web-capture",
+      "files": 4,
+      "lines": 1012,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-fs": {
+          "files": 1,
+          "apis": {
+            "BaseDirectory": 1,
+            "mkdir": 1,
+            "remove": 1,
+            "writeFile": 1
+          }
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 2,
+          "apis": {
+            "fetch": 2
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/web-clipper",
+      "files": 1,
+      "lines": 56,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/web-search",
+      "files": 5,
+      "lines": 1093,
+      "tauriFiles": 2,
+      "tauri": {
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 1,
+          "apis": {
+            "Store": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 2
+      },
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "lib/wiki",
+      "files": 21,
+      "lines": 5937,
+      "tauriFiles": 10,
+      "tauri": {
+        "@tauri-apps/plugin-store": {
+          "files": 9,
+          "apis": {
+            "Store": 9
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 5,
+          "apis": {
+            "exists": 4,
+            "mkdir": 1,
+            "readTextFile": 3,
+            "remove": 1,
+            "stat": 2,
+            "writeTextFile": 1,
+            "lstat": 1,
+            "readFile": 3,
+            "FileInfo": 1
+          }
+        }
+      },
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 18,
+        "sync_config.json": 2
+      },
+      "sql": {},
+      "events": {},
+      "browser": {
+        "crypto_subtle": 1
+      },
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "stores",
+      "files": 39,
+      "lines": 15718,
+      "tauriFiles": 20,
+      "tauri": {
+        "@tauri-apps/api/path": {
+          "files": 1,
+          "apis": {
+            "join": 1,
+            "appDataDir": 1
+          }
+        },
+        "@tauri-apps/plugin-fs": {
+          "files": 2,
+          "apis": {
+            "BaseDirectory": 2,
+            "DirEntry": 1,
+            "exists": 1,
+            "mkdir": 1,
+            "readDir": 1,
+            "readTextFile": 1,
+            "writeTextFile": 1,
+            "stat": 1,
+            "readFile": 1,
+            "writeFile": 1
+          }
+        },
+        "@tauri-apps/plugin-store": {
+          "files": 19,
+          "apis": {
+            "Store": 19
+          }
+        },
+        "@tauri-apps/api/event": {
+          "files": 2,
+          "apis": {
+            "emit": 2,
+            "listen": 1
+          }
+        },
+        "@tauri-apps/api/app": {
+          "files": 1,
+          "apis": {
+            "getVersion": 1
+          }
+        },
+        "@tauri-apps/plugin-global-shortcut": {
+          "files": 1,
+          "apis": {
+            "isRegistered": 1,
+            "register": 1,
+            "unregister": 1
+          }
+        },
+        "@tauri-apps/plugin-os": {
+          "files": 1,
+          "apis": {
+            "platform": 1
+          }
+        },
+        "@tauri-apps/api/core": {
+          "files": 2,
+          "apis": {
+            "invoke": 2
+          }
+        },
+        "@tauri-apps/plugin-updater": {
+          "files": 1,
+          "apis": {
+            "check": 1,
+            "Update": 1
+          }
+        },
+        "@tauri-apps/plugin-http": {
+          "files": 1,
+          "apis": {
+            "fetch": 1
+          }
+        }
+      },
+      "invoke": {
+        "self_hosted_recover_file_journal": 1,
+        "self_hosted_pending_file_journal": 1,
+        "self_hosted_flush_switch_data": 1,
+        "get_desktop_update_target": 1
+      },
+      "invokeDynamicFiles": 0,
+      "stores": {
+        "store.json": 173
+      },
+      "sql": {},
+      "events": {
+        "article-opened": 2,
+        "editor-navigation-path-deleted": 2,
+        "editor-navigation-path-moved": 1,
+        "sync-directory-completed": 4,
+        "editor-content-from-remote": 2,
+        "editor-external-change-preserved": 1,
+        "article-saved": 1,
+        "editor-save-failed": 1,
+        "editor-file-close": 2
+      },
+      "browser": {
+        "MediaRecorder": 1,
+        "getUserMedia": 1,
+        "localStorage": 2,
+        "SpeechRecognition": 1,
+        "crypto_subtle": 1
+      },
+      "next": {
+        "'use client'": 1
+      },
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    },
+    {
+      "group": "types",
+      "files": 5,
+      "lines": 834,
+      "tauriFiles": 0,
+      "tauri": {},
+      "invoke": {},
+      "invokeDynamicFiles": 0,
+      "stores": {},
+      "sql": {},
+      "events": {},
+      "browser": {},
+      "next": {},
+      "apiRoutes": [],
+      "dynamicRouteDirs": []
+    }
+  ]
+}

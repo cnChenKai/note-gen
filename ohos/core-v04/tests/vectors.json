@@ -1,0 +1,170 @@
+{
+ "sha256": [
+  {
+   "input": "abc",
+   "b64u": "ungWv48Bz-pBQUDeXa4iI7ADYaOWF3qctBD_YfIAFa0"
+  },
+  {
+   "input": "",
+   "b64u": "47DEQpj8HBSa-_TImW-5JCeuQeRkm5NMpJWZG3hSuFU"
+  },
+  {
+   "input": "中文",
+   "b64u": "cnJtiBj2kwZs62mvo2Qhi2kuYuqSs4V4I2N4D0dSnCE"
+  }
+ ],
+ "aead": [
+  {
+   "key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+   "plaintext": "hello",
+   "aad": "",
+   "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYX",
+   "ciphertext": "ELW36fLsjcfthWAwccTZfrlWc1au",
+   "ciphertext_hash": "hqUI6KmOkcTxQ5Hl0r3Qc4YUQzNFan4KI2zLQTu9PwI",
+   "packed": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXELW36fLsjcfthWAwccTZfrlWc1au",
+   "packed_hash": "W4UNPo0JqSyCjo7RBVzZnC6YHR61he3E70OxT5TQg0Q"
+  },
+  {
+   "key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+   "plaintext": "中文明文，含 emoji ✈️ 与换行\n第二行",
+   "aad": "object:v1:abc",
+   "nonce": "HyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2",
+   "ciphertext": "JLW2vXvLaCV1bNVqvmKjBm_Cv1kMQic3p9qqVwDd9hUMr1X83nEhkhhipq_J9TIUwgaZTJZmsPfDICkrUN8UCgGdRQ",
+   "ciphertext_hash": "JYdZJP6jSbRSIDgrXt49d2Wuks7fSJu2CiayZoORStY",
+   "packed": "HyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2JLW2vXvLaCV1bNVqvmKjBm_Cv1kMQic3p9qqVwDd9hUMr1X83nEhkhhipq_J9TIUwgaZTJZmsPfDICkrUN8UCgGdRQ",
+   "packed_hash": "dxuRDHB8bVnguJkJgON2i_AjEg-D4v8TdVFjcQShWWk"
+  },
+  {
+   "key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+   "plaintext": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "aad": "workspace-name:v1",
+   "nonce": "Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RV",
+   "ciphertext": "Ka3cBQ7NshkWfzbqnnKGj5gSv58Wz9z0IoNoLrCG5RXl4-kUTNlqij1PrIPk0h1ESQlzWad7iUyeTzH7-zrQ2Oy4ZTwdHXH5mf1ptHqZV_IyIyvLk7x9DbMCcIjFG4oAm5uBT2fGySfEpXUAaxD5CGImEf1u8kaRYw_IIBBpMNRTRcwn0Mm4DX9sJKkdNDKRPPrnaWMjuUKmG69gPtVKQ9jKQYXIwN2GS4Izpad_g865wPXHCACAr_s1zydZMKwqI3bn704HMYfsaez9Qe8zLeoE7iN2g096k55ha0vT3njH3gfHjurNqggncQCN3TTK8J2OiFWPPF45uXJESrX5J8p4uKkNX0w2JmV422sZ_7XScg7O8noq9fCRRCnqYEHswkThYHVPHTJOncUd-BF-PYUIZR-IJA2N1hvbObiHeMjx8KkfeSCYRt9UyIQ-XaPYSWYd-bCYorNUOc4_zgyQt6P2OdhUnmYHghfzLVc6DrKOE7ekvqAFi_dyTBORTL6Guf2Cwe8OBlactO9NwyFpFo3iTyu5lIusjKEeqm6MQUdOfY87iONQBzNugZZAl4UdTidtxD4STFMXYKuYbl_UOm00HLKAiYJBv5cmaj4ZIPf3vT34QlAKw-Cpkc_U9uOkeZelcbzR8y4eyRYe0L3UvkBqUH0Iit38KOBw4_9Vtdj382O2nA5Ie8OHOiG_crefx_LTT_HzBma-KYRJd5qvKQe4Iagh_I3sQKSoOzOtRrhcD_xhNtRL_EGdRieY1biDhAxnzAwKNELEy3Qr4KnxAm_FIBXiXwaI3-4JEXWHqA6EUnVINEexd2UTugqN030M8Q_SGoGb2lDn_Cq5nxsaYmY8VL8AObjSxmWBs7LIzNP7w-cWKs3AZ49ybn_Zut2W1NlCZ3kq7j7Rb960Oaxn0JPiOoV_euePEzafffoEo9dXKXwq6SeYfE2Qhe2dZSTBbXvgvMhB8uTKGW0YW0RIWMh2IM_BZmaZRii64Yt5UAnPlKB44FswC5Yxg1CIq01YQkdjdp82VYBQeEhTEFysUxIo3LZ4jccslIn3ZGEYY76OinNz1RfsamDTG6OpS3m2Ixucbm96T9Brld1RqlnkTbOoC9j6GJdyi_qTmKehNo6i-XwcooljPpvxY7-SO4KT4sc5EZ4NlvF52lRjxWg0owMJqAfxZ8nM1DU46WKoHNGxwxHsqijiaLHwTVrbW3_8U2_gRbZuEfrLuzD73_LGXcmG7Y3wB_ceJRLQMVCucGqoZHnMYD3zDqHuNf3rngx66BNCujToa274ebKaCKFZA6FkY3Ro4TtYt7lq-tE6uUGGc6fMTS934JZVTA76qzrIxCoqyGInPjQ",
+   "ciphertext_hash": "EgLsTToEKsZgmAw6LOahcKFvCORWbwW-cgiT1B-xQZQ",
+   "packed": "Pj9AQUJDREVGR0hJSktMTU5PUFFSU1RVKa3cBQ7NshkWfzbqnnKGj5gSv58Wz9z0IoNoLrCG5RXl4-kUTNlqij1PrIPk0h1ESQlzWad7iUyeTzH7-zrQ2Oy4ZTwdHXH5mf1ptHqZV_IyIyvLk7x9DbMCcIjFG4oAm5uBT2fGySfEpXUAaxD5CGImEf1u8kaRYw_IIBBpMNRTRcwn0Mm4DX9sJKkdNDKRPPrnaWMjuUKmG69gPtVKQ9jKQYXIwN2GS4Izpad_g865wPXHCACAr_s1zydZMKwqI3bn704HMYfsaez9Qe8zLeoE7iN2g096k55ha0vT3njH3gfHjurNqggncQCN3TTK8J2OiFWPPF45uXJESrX5J8p4uKkNX0w2JmV422sZ_7XScg7O8noq9fCRRCnqYEHswkThYHVPHTJOncUd-BF-PYUIZR-IJA2N1hvbObiHeMjx8KkfeSCYRt9UyIQ-XaPYSWYd-bCYorNUOc4_zgyQt6P2OdhUnmYHghfzLVc6DrKOE7ekvqAFi_dyTBORTL6Guf2Cwe8OBlactO9NwyFpFo3iTyu5lIusjKEeqm6MQUdOfY87iONQBzNugZZAl4UdTidtxD4STFMXYKuYbl_UOm00HLKAiYJBv5cmaj4ZIPf3vT34QlAKw-Cpkc_U9uOkeZelcbzR8y4eyRYe0L3UvkBqUH0Iit38KOBw4_9Vtdj382O2nA5Ie8OHOiG_crefx_LTT_HzBma-KYRJd5qvKQe4Iagh_I3sQKSoOzOtRrhcD_xhNtRL_EGdRieY1biDhAxnzAwKNELEy3Qr4KnxAm_FIBXiXwaI3-4JEXWHqA6EUnVINEexd2UTugqN030M8Q_SGoGb2lDn_Cq5nxsaYmY8VL8AObjSxmWBs7LIzNP7w-cWKs3AZ49ybn_Zut2W1NlCZ3kq7j7Rb960Oaxn0JPiOoV_euePEzafffoEo9dXKXwq6SeYfE2Qhe2dZSTBbXvgvMhB8uTKGW0YW0RIWMh2IM_BZmaZRii64Yt5UAnPlKB44FswC5Yxg1CIq01YQkdjdp82VYBQeEhTEFysUxIo3LZ4jccslIn3ZGEYY76OinNz1RfsamDTG6OpS3m2Ixucbm96T9Brld1RqlnkTbOoC9j6GJdyi_qTmKehNo6i-XwcooljPpvxY7-SO4KT4sc5EZ4NlvF52lRjxWg0owMJqAfxZ8nM1DU46WKoHNGxwxHsqijiaLHwTVrbW3_8U2_gRbZuEfrLuzD73_LGXcmG7Y3wB_ceJRLQMVCucGqoZHnMYD3zDqHuNf3rngx66BNCujToa274ebKaCKFZA6FkY3Ro4TtYt7lq-tE6uUGGc6fMTS934JZVTA76qzrIxCoqyGInPjQ",
+   "packed_hash": "x-XJjHMB9-kWmtz8lxN_wzrd-p7TKWGUf_awUhmlcFQ"
+  },
+  {
+   "key": "AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE",
+   "plaintext": "",
+   "aad": "blob:v1:00000000-0000-4000-8000-000000000001",
+   "nonce": "XV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0",
+   "ciphertext": "Iq9d7NufSJchBCrrHG6-hw",
+   "ciphertext_hash": "hNTeYuGJtO0JwtnnHQB3r0CmGP2KFfKzn8nlg_DZtmU",
+   "packed": "XV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0Iq9d7NufSJchBCrrHG6-hw",
+   "packed_hash": "XpdrzNciKHLg9YTyuM0wEl5JY1r8DmOgu3IRvHJP9bg"
+  }
+ ],
+ "argon2id": [
+  {
+   "passphrase": "correct horse battery staple",
+   "salt": "AAECAwQFBgcICQoLDA0ODw",
+   "memory_kib": 19456,
+   "iterations": 2,
+   "parallelism": 1,
+   "key": "gYJZtjEAJqjg26xdLmknq8_bB7MiWPrE9hsYuA-SkIU"
+  },
+  {
+   "passphrase": "口令-中文",
+   "salt": "ZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1-f4CBgoM",
+   "memory_kib": 8192,
+   "iterations": 3,
+   "parallelism": 1,
+   "key": "tLcAKYi6AZ7A4T7Rg5aF_MDgY5l57FrBgHpPrYhyJcc"
+  }
+ ],
+ "wrap": {
+  "recipient_private": "ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8",
+  "recipient_public": "NYBy1jZYgNGu6jKa35EhODhR7SGijjt16WXQ0s0WYlQ",
+  "ephemeral_public": "eaYx7t4b-cmPEgMs3q3Q56B5OY_HhriMyEbsia-FpRo",
+  "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYX",
+  "ciphertext": "-N9S7_7GwciepFeoBH045Nf3izBq_7zc_rYXz462X15nIpQ6FhL009Q4Myef2DdQ",
+  "aad": "workspace-key:v1:00000000-0000-4000-8000-000000000001",
+  "workspace_key": "yMnKy8zNzs_Q0dLT1NXW19jZ2tvc3d7f4OHi4-Tl5uc"
+ },
+ "workspace_id": "00000000-0000-4000-8000-000000000001",
+ "paths": [
+  {
+   "input": "笔记/旅行✈️.md",
+   "normalized": "笔记/旅行✈️.md",
+   "case_folded_python_lower": "笔记/旅行✈️.md",
+   "import_object_id": "e4bee070-97ef-5a69-b6eb-f996853669fc"
+  },
+  {
+   "input": "café.md",
+   "normalized": "café.md",
+   "case_folded_python_lower": "café.md",
+   "import_object_id": "524765b7-116d-57d2-8727-f629ab13c42e"
+  },
+  {
+   "input": "café.md",
+   "normalized": "café.md",
+   "case_folded_python_lower": "café.md",
+   "import_object_id": "524765b7-116d-57d2-8727-f629ab13c42e"
+  },
+  {
+   "input": "A/Readme.md",
+   "normalized": "A/Readme.md",
+   "case_folded_python_lower": "a/readme.md",
+   "import_object_id": "bd927b01-dec2-54da-97ee-292cebd6f1d7"
+  },
+  {
+   "input": "B/README.md",
+   "normalized": "B/README.md",
+   "case_folded_python_lower": "b/readme.md",
+   "import_object_id": "132bd8b1-99c8-50d2-b6d6-ea76b4f6550d"
+  },
+  {
+   "input": "dir\\sub\\x.md",
+   "normalized": "dir/sub/x.md",
+   "case_folded_python_lower": "dir/sub/x.md",
+   "import_object_id": "85f290e3-b2d5-56d9-bce5-7a4f6797dbb1"
+  },
+  {
+   "input": "İstanbul/ΣΊΣΥΦΟΣ.md",
+   "normalized": "İstanbul/ΣΊΣΥΦΟΣ.md",
+   "case_folded_python_lower": "i̇stanbul/σίσυφοσ.md",
+   "import_object_id": "ce194f8e-d86c-583d-837f-7342f4c0e6dd"
+  },
+  {
+   "input": "Straße.md",
+   "normalized": "Straße.md",
+   "case_folded_python_lower": "straße.md",
+   "import_object_id": "715671bd-0d2b-5c7f-adf0-e188ca88ba31"
+  }
+ ],
+ "structured": [
+  {
+   "domain": "tag",
+   "local_key": "工作/项目",
+   "id": "bdf180ba-0551-56aa-a862-87112c187027"
+  },
+  {
+   "domain": "mark",
+   "local_key": "42",
+   "id": "dfc5e20d-7fda-52cf-9376-4fce78f6911f"
+  },
+  {
+   "domain": "conversation",
+   "local_key": "quick-record:9f1c",
+   "id": "af77b798-c244-5e4d-94ff-b00139148673"
+  },
+  {
+   "domain": "setting",
+   "local_key": "theme",
+   "id": "f7178e41-ff98-598c-af17-1ebd99540a18"
+  }
+ ],
+ "rejected_paths": [
+  "",
+  "/abs",
+  "../up",
+  "a/../b",
+  "CON.md",
+  "com1.txt",
+  "x:y.md",
+  "trail.",
+  "trail ",
+  "a\u0001b"
+ ]
+}

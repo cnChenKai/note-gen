@@ -1,0 +1,34 @@
+{
+  // 依据: 「module.json5配置文件」 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/module-configuration-file (API 26.0.0)
+  // requestPermissions: 「声明权限」 https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/declare-permissions
+  //   INTERNET is declared on purpose: V-05 must show that the probe's own interceptor (not a missing permission)
+  //   is what keeps the page off the network. system_grant, so reason/usedScene are optional.
+  "module": {
+    "name": "entry",
+    "type": "entry",
+    "description": "$string:module_desc",
+    "mainElement": "EntryAbility",
+    // tablet / 2in1 for V-13 on the tablet and 2in1 emulators (deviceTypes, module-configuration-file, API 26.0.0)
+    "deviceTypes": ["phone", "tablet", "2in1"],
+    "deliveryWithInstall": true,
+    "installationFree": false,
+    "pages": "$profile:main_pages",
+    "requestPermissions": [{ "name": "ohos.permission.INTERNET" }],
+    "abilities": [
+      {
+        "name": "EntryAbility",
+        "srcEntry": "./ets/entryability/EntryAbility.ets",
+        "description": "$string:module_desc",
+        "icon": "$media:layered_image",
+        "label": "$string:app_name",
+        "startWindowIcon": "$media:startIcon",
+        "startWindowBackground": "$color:start_window_background",
+        // V-13: follow device rotation (orientation "auto_rotation", module-configuration-file / FAQ
+        // arkui-screenmana-faq-0003, API 26.0.0).
+        "orientation": "auto_rotation",
+        "exported": true,
+        "skills": [{ "entities": ["entity.system.home"], "actions": ["action.system.home"] }]
+      }
+    ]
+  }
+}

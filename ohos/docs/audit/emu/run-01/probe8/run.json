@@ -1,0 +1,12 @@
+{
+  "hap": "C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\arkweb\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap",
+  "size": 10470569,
+  "target": "127.0.0.1:5555",
+  "uninstall": "[Info]App uninstall path: msg:uninstall bundle successfully. \r\r\nAppMod finish",
+  "install": "[Info]App install path:C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\arkweb\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap msg:install bundle successfully. \r\nAppMod finish",
+  "start": "start ability successfully.",
+  "waited": 95,
+  "screenCap": "ScreenCap saved to /data/local/tmp/jb-2e249f.png",
+  "recv": "FileTransfer finish, Size:546526, File count = 1, time:22ms rate:24842.09kB/s",
+  "bundle": "\"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 1000010, \"versionName\": \"0.1.0-probe8\" \"compatibleVersion\": 260000026, \"versionCode\": 1000010, \"targetVersion\": 260000026, \"versionCode\": 1000010, \"versionName\": \"0.1.0-probe8\""
+}

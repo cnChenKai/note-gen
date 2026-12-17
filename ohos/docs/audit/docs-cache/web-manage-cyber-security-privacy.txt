@@ -1,0 +1,10 @@
+# objectId=web-manage-cyber-security-privacy catalog=harmonyos-guides title=管理Web组件的网络安全与隐私 version=V257 updated=2026-10-10 12:02:54 url=https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/web-manage-cyber-security-privacy
+管理Web组件的网络安全与隐私
+
+   解决Web组件本地资源跨域问题
+
+ 使用智能防跟踪功能
+
+ 使用Web组件的广告过滤功能
+
+ 坚盾守护模式

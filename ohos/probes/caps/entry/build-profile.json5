@@ -1,0 +1,6 @@
+{
+  // ArkWeb probe: ArkTS only, no native part.
+  "apiType": "stageMode",
+  "buildOption": {},
+  "targets": [{ "name": "default" }]
+}

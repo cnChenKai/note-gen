@@ -1,0 +1,42 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NoteGen ArkWeb diag</title>
+<style>body{font:14px/1.5 monospace;padding:12px;background:#fff;color:#111}.ok{color:#0a0}.bad{color:#c00}
+@media (prefers-color-scheme:dark){body{background:#111;color:#eee}}</style></head>
+<body><h3>ArkWeb 兼容性自检</h3><pre id="o"></pre>
+<script>
+var out = [];
+function t(name, fn) { var r; try { r = fn(); out.push('<span class="' + (r === false ? 'bad' : 'ok') + '">' + (r === false ? 'FAIL ' : 'ok   ') + name + (typeof r === 'string' ? ' = ' + r : '') + '</span>'); } catch (e) { out.push('<span class="bad">FAIL ' + name + ' : ' + e + '</span>'); } }
+t('userAgent', function () { return navigator.userAgent; });
+t('Chrome major', function () { var m = /Chrome\/(\d+)/.exec(navigator.userAgent); return m ? m[1] : false; });
+t('structuredClone', function () { return typeof structuredClone === 'function'; });
+t('Array.at / Object.hasOwn / replaceAll', function () { return [1].at(0) === 1 && Object.hasOwn({a:1}, 'a') && 'a'.replaceAll('a','b') === 'b'; });
+t('Array.findLast / toSorted', function () { return typeof [].findLast === 'function' && typeof [].toSorted === 'function'; });
+t('Promise.withResolvers', function () { return typeof Promise.withResolvers === 'function'; });
+t('CSS @property', function () { return typeof CSS !== 'undefined' && CSS.registerProperty != null; });
+t('CSS :has()', function () { return CSS.supports('selector(:has(a))'); });
+t('CSS color-mix', function () { return CSS.supports('color', 'color-mix(in srgb, red, blue)'); });
+t('CSS @layer', function () { return typeof CSSLayerBlockRule !== 'undefined'; });
+t('CSS container queries', function () { return CSS.supports('container-type', 'inline-size'); });
+t('CSS dvh', function () { return CSS.supports('height', '100dvh'); });
+t('WebCrypto subtle', function () { return !!(window.crypto && crypto.subtle); });
+t('crypto.randomUUID', function () { return typeof crypto.randomUUID === 'function'; });
+t('Web Worker', function () { return typeof Worker === 'function'; });
+t('Module worker', function () { try { new Worker(URL.createObjectURL(new Blob([''], {type:'text/javascript'})), {type:'module'}).terminate(); return true; } catch (e) { return false; } });
+t('WebAssembly', function () { return typeof WebAssembly === 'object'; });
+t('Clipboard API', function () { return !!navigator.clipboard; });
+t('ResizeObserver / IntersectionObserver', function () { return !!(window.ResizeObserver && window.IntersectionObserver); });
+t('visualViewport', function () { return !!window.visualViewport; });
+t('IndexedDB', function () { return !!window.indexedDB; });
+t('localStorage', function () { localStorage.setItem('k','v'); return localStorage.getItem('k') === 'v'; });
+t('secure context', function () { return window.isSecureContext; });
+t('Intl.Segmenter', function () { return typeof Intl.Segmenter === 'function'; });
+t('ohosBridge', function () { return !!window.ohosBridge; });
+t('__TAURI_INTERNALS__', function () { return !!window.__TAURI_INTERNALS__; });
+t('viewport', function () { return innerWidth + 'x' + innerHeight + ' dpr ' + devicePixelRatio; });
+document.getElementById('o').innerHTML = out.join('\n');
+if (window.__TAURI_INTERNALS__) {
+  window.__TAURI_INTERNALS__.invoke('plugin:path|join', { paths: ['/a', '../b', 'c'] }).then(function (r) { document.getElementById('o').innerHTML += '\n<span class="ok">ok   path.join = ' + r + '</span>'; });
+  window.__TAURI_INTERNALS__.invoke('plugin:path|resolve_directory', { directory: 14 }).then(function (r) { document.getElementById('o').innerHTML += '\n<span class="ok">ok   AppData = ' + r + '</span>'; }, function (e) { document.getElementById('o').innerHTML += '\n<span class="bad">FAIL AppData ' + e + '</span>'; });
+}
+</script></body></html>

@@ -1,0 +1,13 @@
+{
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "V-03 probe",
+  "main": "",
+  "author": "",
+  "license": "GPL-3.0",
+  // 依据: 「同步方式动态加载Native模块」中的模块级 dependencies 写法 (API 26.0.0)
+  // https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/js-apis-load-native-module
+  "dependencies": {
+    "libentry.so": "file:./src/main/cpp/types/libentry"
+  }
+}

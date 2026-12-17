@@ -1,0 +1,15 @@
+{
+  // 依据: 「配置CPP」externalNativeOptions / nativeLib.debugSymbol (API 26.0.0)
+  // https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/ide-hmos-hvigor-cpp
+  "apiType": "stageMode",
+  "buildOption": {
+    "externalNativeOptions": {
+      "path": "./src/main/cpp/CMakeLists.txt",
+      "arguments": "",
+      "cppFlags": "",
+      // x86_64 for the Windows x86 emulator (「设备支持类型」: 使用x86模拟器时需要编译出x86_64版本的so, API 26.0.0)
+      "abiFilters": ["arm64-v8a", "x86_64"]
+    }
+  },
+  "targets": [{ "name": "default" }]
+}

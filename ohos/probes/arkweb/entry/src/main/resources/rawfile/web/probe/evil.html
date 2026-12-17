@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>evil.local</title></head>
+<body>
+<p>Second origin (https://evil.local). It must NOT reach the native bridge.</p>
+<script>
+  (function () {
+    var b = window.ohosBridge;
+    var r = { origin: location.origin, inFrame: window.parent !== window, type: typeof b };
+    if (b) {
+      ['ping', 'echo', 'denied', 'call'].forEach(function (m) { r[m] = typeof b[m]; });
+      try { r.ping = b.ping(); } catch (e) { r.pingErr = String(e); }
+    }
+    if (r.inFrame) {
+      r.probeFrame = 'evil-iframe';
+      parent.postMessage(r, '*');
+    } else {
+      console.log('[PROBE] V07 evil-main ' + JSON.stringify(r));
+      console.log('[PROBE] DONE evil');
+    }
+  })();
+</script>
+</body>
+</html>

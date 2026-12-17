@@ -1,0 +1,48 @@
+== 16764
+state=closed merged=false base=dev user=kk580kk closed=2026-12-09T09:20:32Z title=feat(ohos): OpenHarmony/HarmonyOS runtime and build support
+## Motivation
+
+OpenHarmony (HarmonyOS NEXT) ships on phones, tablets and PCs, and its system WebView is ArkWeb. Tauri currently has no way to target `aarch64-unknown-linux-ohos`: the target reports `target_os = "linux"`, so the GTK/WebKitGTK desktop path is selected and fails to build, and there is no project scaffolding to produce a HAP.
+
+This PR adds first-class OpenHarmony support so a Tauri application can be built, packaged and run on OpenHarmony devices using the platform WebView, while keeping desktop behaviour untouched.
+
+## Branch status
+
+This branch has been updated with the latest `dev` and includes hygiene fixes for upstream review: SPDX license headers on the new source files, a `.changes` entry, a `Cargo.lock` regenerated on top of `dev` (the only dependency that moves backwards relative to `dev` is `cargo-mobile2` 0.23.0 鈫?0.22.4, which is required by the stacked `feat/ohos` fork that ships the OpenHarmony module), the inadvertently removed `RunMode` enum restored, and the `napi-build-ohos` setup gated by `CARGO_CFG_TARGET_ENV` so cross-compilation works. The `openharmony-ability` dependency is pinned to the revision the branch was locked to (`0.3.0`), because the upstream repository's main branch no longer exposes the `webview` feature.
+
+## What's included
+
+- **Target plumbing** 鈥?`Target::OpenHarmony` in `tauri-utils`, plus `--target` handling in the CLI (`build`, `dev`, `init`, `dev-eco-studio-script`). OHOS environment detection (`OHOS_*`) and target installation on init.
+- **Project scaffolding** 鈥?a complete OpenHarmony project template under `crates/tauri-cli/templates/mobile/open-harmony` (AppScope, entry module, hvigor build scripts, ArkTS `EntryAbility`, resources) generated from the Tauri config, with bundle name / version / icon synchronisatio
+== 16694 comments
+331afk 2026-12-01 ### Describe the problem
+
+When will the OpenHarmony branch be merged into the main branch?
+
+### Describe the solution you'd like
+
+When will the OpenHarmony branch be merged into the main branch?
+
+### Alternatives considered
+
+_No response_
+
+### Additional context
+
+_No response_
+--- FabianLars 2026-12-01: No ETA at all, we first have to resume the work on the branch which also has no ETA (but we want to soon).
+
+I would not label it my usual "soon" though, so prepare to wait for a while, sorry.
+== 16764 comments
+--- socket-security[bot] 2026-12-09: **Review the following changes in direct dependencies.** Learn more about [Socket for GitHub](https://socket.dev?utm_medium=gh).
+
+<table>
+<thead>
+<tr>
+<th>Diff</th>
+<th width="200px">Package</th>
+<th align="left" width="100px">Supply Chain<br/>Security</th>
+<th align="left" width="100px">Vulnerability</th>
+<th align="left" width="100px">Quality</th>
+<th align="left" width="100px">Maintenance</th>
+<th align="left" width="100px">License</th>

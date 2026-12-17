@@ -1,0 +1,8 @@
+{"mode":"atomic","iterations":250,"store_bytes":32768,"seconds":33.0,"store_bad":0,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":101,"max_n":719}
+{"mode":"atomic","iterations":250,"store_bytes":32768,"seconds":33.0,"store_bad":0,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":103,"max_n":722}
+{"mode":"atomic","iterations":250,"store_bytes":32768,"seconds":30.5,"store_bad":0,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":110,"max_n":706}
+{"mode":"atomic","iterations":250,"store_bytes":32768,"seconds":31.0,"store_bad":0,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":98,"max_n":691}
+{"mode":"plain","iterations":250,"store_bytes":32768,"seconds":33.8,"store_bad":2,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":0,"max_n":3608}
+{"mode":"plain","iterations":250,"store_bytes":32768,"seconds":34.5,"store_bad":3,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":0,"max_n":3833}
+{"mode":"plain","iterations":250,"store_bytes":32768,"seconds":37.6,"store_bad":2,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":0,"max_n":2646}
+{"mode":"plain","iterations":250,"store_bytes":32768,"seconds":33.3,"store_bad":2,"store_missing":0,"note_bad":0,"db_bad":0,"db_mismatch":0,"leftover_tmp":0,"max_n":3539}
