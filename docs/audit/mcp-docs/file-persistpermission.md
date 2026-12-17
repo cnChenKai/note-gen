@@ -1,4 +1,4 @@
-<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/file-persistpermission; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/file-persistpermission; fetched: 2026-12-16T13:09:21.1523853+08:00 -->
+<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/file-persistpermission; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/file-persistpermission; fetched: 2026-12-17T12:54:08.5353057+08:00 -->
 # 授权持久化
 
 # 授权持久化

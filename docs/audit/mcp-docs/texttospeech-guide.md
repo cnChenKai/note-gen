@@ -1,4 +1,4 @@
-<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/texttospeech-guide; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/texttospeech-guide; fetched: 2026-12-16T13:13:33.0233119+08:00 -->
+<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/texttospeech-guide; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/texttospeech-guide; fetched: 2026-12-17T12:54:08.5239230+08:00 -->
 # 文本转语音
 
 # 文本转语音

@@ -1,4 +1,4 @@
-<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/speechrecognizer-guide; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/speechrecognizer-guide; fetched: 2026-12-16T13:13:33.0399291+08:00 -->
+<!-- source: huawei-dev-knowledge MCP getDocumentsById; name: alliance/document/cn/harmonyos-guides/speechrecognizer-guide; uri: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/speechrecognizer-guide; fetched: 2026-12-17T12:54:08.5323203+08:00 -->
 # 语音识别
 
 # 语音识别
