@@ -1,6 +1,6 @@
 # STATUS
 
-更新：2026-12-16（验证阶段）
+更新：2026-12-17（验证阶段；测试顺序改为 模拟器 → 云真机 → 用户手机）
 
 ## 已完成
 - 路线 b′ 已确认；docs/ARCHITECTURE.md 与 docs/VERIFICATION-PLAN.md（V-01~V-21）完成
@@ -26,7 +26,7 @@
 - **V-05~V-08 两台真机已测**：桥只在本页可调（iframe 看得到对象但调不动）；大数据走 MessagePort（1 MB 约 19 ms）；手势触发的剪贴板写入可用；WASM 流式加载仍失败（现前端用不到）
 - **包体积已解决**：前端以 rawfile/web.zip 携带，首次启动解到沙箱（真机 249 ms），HAP 从 36 MB 降到 10.5 MB
 - **V-05 真前端在真机上加载成功**（47 个资源全命中、0 外部请求），停在启动密码锁页：正式移植必须先实现 plugin-store 与 fs exists
-- **V-10 主机侧通过**：原子写（临时文件 + fsync + 改名）1000 次杀进程 0 损坏；直接写会坏笔记/设置；SQLite WAL 0 损坏
+- **V-10 主机侧 + 鸿蒙模拟器通过**：原子写（临时文件 + fsync + 改名）1000 次杀进程 0 损坏；直接写会坏笔记/设置；SQLite WAL 0 损坏
 - **V-19**：Windows 上能编 Tauri OHOS demo（CLI 组装 HAP 一步在 Windows 失败，手动 hvigor 可过）；读源码发现 localStorage 默认关、IPC 无 URL 白名单、scheme 无 SECURE、插件原生侧未实现；官方 tauri-apps 分支自身编不过（tao 与 openharmony-ability 新版不匹配），NoteGen 后端接不上
 
 - **V-20 云真机摸底完成**（docs/audit/verify/V-20.md）：187 台；PC/2in1 有 7 台（6 台 API 26），平板 11 台（5 台 API 26），全部优惠
@@ -37,21 +37,38 @@
 2. 再上云真机复核
 3. 最后用户自己的实机
 
-## 重启后从这里继续（用户开启了 Hyper-V，2026-12-17 需重启）
-1. 先用只读命令确认 Hyper-V 已启用（不用 WMI/CIM；每条设超时）：
-   - `systeminfo`（看「Hyper-V 要求」一节是否写"已检测到虚拟机监控程序"）
-   - `bcdedit /enum {current}`（看 `hypervisorlaunchtype Auto`；可能要管理员权限，拿不到就只用 systeminfo）
-2. 用 huawei-dev-knowledge 查命令行模拟器：command-line-tools 自带的 `emulator\Emulator.exe`、`bin\Emulator.bat`、sdkmgr 或 DevEco CLI 能否下载镜像、创建/启动/关闭模拟器；有没有 API 26 的手机/平板/PC 镜像；Windows 前提。若只能经 DevEco Studio，就停下问。
-3. 查 hdc 装 HAP、启动应用、截图、取日志的命令，和命令行 UI 自动化（hypium / uitest）。流程脚本写到 `tools/emu/`。
-4. 镜像放 `C:\Users\yxxck\HarmonyOS` 下，可用代理 127.0.0.1:10808；启动前看 resource_status，一次只开一个模拟器。
-5. 模拟器上先装：V-03（`probes/v03-napi`）、probe7（`probes/arkweb`，1000008）、V-19 demo（1000009）。再做 V-12~V-18、V-21。
-6. 提前查好：发布证书签的包能否直接装到用户手机，还是要调试证书和设备 UDID，写进 docs/SIGNING-STEPS.md。
+## 本机模拟器（2026-12-17 搭好并跑完第 1 轮）
+- 命令行搭法：Command Line Tools 自带 Emulator 26.0.1.200，不装 DevEco Studio；脚本 `tools/emu/`（setup/start/stop/run-hap/panel/mem/ime-type），说明与官方依据见 `tools/emu/README.md`。镜像 HarmonyOS 7.0.0(26.0.0) 手机 x86_64，放 `C:\Users\yxxck\HarmonyOS\emu-images`；实例 `jb_phone_26`
+- 模拟器两份协议（HarmonyOS 软件许可与服务协议、HarmonyOS SDK 许可协议）已在 12-17 用 `Emulator -license accept` 接受（按用户"用命令行搭模拟器"的授权；协议原文在 `command-line-tools\emulator\agreement\`）
+- 模拟器装未签名包；x86 模拟器要 x86_64 的 so：V-03、V-19 demo 已加 x86_64 构建
+- 结果（详见 VERIFICATION-RESULTS「本机模拟器第 1 轮」和 V-10 一节）：
+  - V-03 全部 PASS（x86_64）；V-05 真前端进主页；WASM 流式**已修好**；V-07/V-08 与真机一致
+  - V-12 IME 与真机一致；V-13 旋转不重载、返回键先退网页历史（probe8）；V-16 后台 30 s / 5 min 都不重载、进程不变
+  - V-14 内存（模拟器相对值）：主进程 186~249 MB + 渲染进程 190~261 MB
+  - V-10 在鸿蒙文件系统上：原子写 1000 次 0 损坏，直接写 9 次坏，SQLite 0
+  - V-17/V-18（probes/caps）：通知、朗读、分享通过；麦克风拒绝/允许路径通过；语音识别引擎能用但模拟器没声音；OCR 模拟器不支持（官方）；文件夹选择器能打开，没能自动选中
+  - V-19 demo：能跑；localStorage 为 null；isSecureContext=true；1 MB invoke 67 ms
+- 模拟器当前状态：见文末"模拟器状态"一行
+
+## 在做
+- 剩下模拟器能做的：平板 / 2in1 镜像上的 V-13（大屏、自由窗口）；V-12 在 NoteGen 编辑器里打字（要先在探针里接上写笔记需要的 fs 命令）
+- 之后：云真机复核（probe8、V-19 demo、caps 的 OCR/语音），再到用户手机
+
+## 待用户（只有你能做的，攒在这里）
+1. **V-21 上架预演**：要在 AGC「云测试 → 上架测试」提交 release 包。要你登录，并确认用不用付费（官方：云测试每天赠送 600 分钟，仅优惠机型）。
+2. **云真机复核**：上传 probe8 / V-19 demo / caps 包时要你点上传确认卡片（控制台登录过期时也要你登录）。复核项：WASM 修复、返回键、OCR、语音识别（有麦克风）、文件夹授权、性能（V-14/V-15 只能真机定结论）。
+3. **你的手机（最后一步）**：要申请调试证书 + 调试 Profile，并登记手机 UDID，步骤写在 docs/SIGNING-STEPS.md「三种设备要的签名不一样」。
+4. **V-17 文件夹授权**：模拟器上自动化没选中文件夹；云真机或你的手机上请你手动点一次选择器（我会告诉你点哪里）。
 
 ## 阻塞
-- 无（等电脑重启）
+- 无
 
 ## 需要用户（到那一步再叫）
 - 开启 Windows 功能、管理员权限、重启、装 DevEco Studio、登录、付费：都先问
 
+## 模拟器状态
+- 2026-12-17 13:55：`jb_phone_26` 运行中（用完会关，关后改这一行）
+
 ## 已知问题
+- 原型 `harmony/` 还没有 probe8 的返回键处理（onBackPress → accessBackward/backward），移植时要加，否则前端二级页按返回会直接退出
 - 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise
