@@ -1,0 +1,25 @@
+# notegen-core: the HarmonyOS port's Rust core (M1: SQLite + atomic file writes).
+# Built as a staticlib and linked by the NDK CMake build into harmony/entry's libentry.so
+# (same route as V-03: probes/v03-napi). No HarmonyOS API is used in this crate.
+[package]
+name = "notegen-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "GPL-3.0-only"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+# rusqlite 0.32 links libsqlite3-sys 0.30.1 (bundled) = the SQLite copy sqlx 0.8.6 uses on the desktop
+# (upstream src-tauri/Cargo.lock), so the engine and compile options match (V-09).
+rusqlite = { version = "0.32", features = ["bundled"] }
+# preserve_order: select rows keep column order, like tauri-plugin-sql's IndexMap rows.
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
