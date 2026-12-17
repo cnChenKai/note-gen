@@ -11,6 +11,10 @@ harmony/local.properties
 .emulator/
 
 harmony/entry/src/main/resources/rawfile/
+harmony/entry/src/main/cpp/libs/
+harmony/**/.cxx/
+harmony/**/oh-package-lock.json5
+core/target/
 
 
 .toolchain/

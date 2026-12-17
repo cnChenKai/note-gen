@@ -4,6 +4,7 @@
 (function () {
   if (window.__TAURI_INTERNALS__) return;
 
+  var INFO = window.__OHOS_INFO__ || {};
   var callbacks = {};
   var nextId = 1;
   var listeners = {}; // event -> { id: handlerCallbackId }
@@ -132,10 +133,11 @@
       case 'plugin:event|emit': emitLocal(args.event, args.payload); return Promise.resolve(null);
       case 'plugin:event|emit_to': emitLocal(args.event, args.payload); return Promise.resolve(null);
 
-      case 'plugin:app|version': return Promise.resolve(window.__OHOS_INFO__ ? window.__OHOS_INFO__.version : '0.0.0');
-      case 'plugin:app|name': return Promise.resolve('NoteGen');
+      // __OHOS_INFO__ is written by the host before this script (pages/Index.ets, from the bundle info).
+      case 'plugin:app|version': return Promise.resolve(INFO.version || '0.0.0');
+      case 'plugin:app|name': return Promise.resolve(INFO.name || 'JotBrew');
       case 'plugin:app|tauri_version': return Promise.resolve('2.0.0');
-      case 'plugin:app|identifier': return Promise.resolve('app.notegen.harmony');
+      case 'plugin:app|identifier': return Promise.resolve(INFO.bundleName || '');
       case 'plugin:app|app_hide':
       case 'plugin:app|app_show':
       case 'plugin:app|set_app_theme':
@@ -165,7 +167,8 @@
       currentWindow: { label: 'main' },
       currentWebview: { windowLabel: 'main', label: 'main' },
     },
-    plugins: {},
+    // @tauri-apps/api path.js sep()/delimiter() read these synchronously.
+    plugins: { path: { sep: '/', delimiter: ':' } },
   };
   // 事件模块在注销时会读它
   window.__TAURI_EVENT_PLUGIN_INTERNALS__ = {
@@ -182,13 +185,68 @@
     platform: 'ohos',
     family: 'unix',
     os_type: 'linux',
-    version: (/HarmonyOS[ /]?([\d.]+)/i.exec(ua) || [])[1] || '7.0.0',
-    arch: 'aarch64',
+    version: INFO.osVersion || (/OpenHarmony[ /]?([\d.]+)/i.exec(ua) || [])[1] || '7.0.0',
+    arch: INFO.arch || 'aarch64',
     exe_extension: '',
   };
+
+  // ---------- Back key ----------
+  // The host calls onBack() on every system Back and acts on the answer: 'handled' (done here), 'exit' (move the
+  // app to the background, the system default at an app's root) or 'history' (go back in web history).
+  // Tab roots answer 'exit': behind them in history is only '/', which redirects straight back to the tab.
+  var ROOTS = ['/', '/mobile/chat', '/mobile/writing', '/mobile/record', '/mobile/canvas'];
+  function visible(el) { return !!(el && el.offsetParent !== null); }
+  function onBack() {
+    // 1. An open dialog, sheet, drawer or menu (Radix-based) closes on Escape, like a desktop Esc.
+    var open = document.querySelector('[role="dialog"][data-state="open"],[role="alertdialog"][data-state="open"],' +
+      '[role="menu"][data-state="open"],[role="listbox"][data-state="open"]');
+    if (open) {
+      var target = document.activeElement || document.body;
+      target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, bubbles: true, cancelable: true }));
+      return 'handled';
+    }
+    var path = location.pathname.replace(/\/+$/, '').replace(/\.html$/, '') || '/';
+    // 2. Writing tab with a note open: the editor is a view, not a route; use its own back button.
+    if (path === '/mobile/writing') {
+      // The file list has a header too; the editor's is the visible one next to the editor surface.
+      var heads = document.querySelectorAll('#mobile-writing header.mobile-page-header');
+      for (var i = 0; i < heads.length; i++) {
+        var h = heads[i];
+        if (visible(h) && h.parentElement && h.parentElement.querySelector('[contenteditable]')) {
+          var btn = h.querySelector('button');
+          if (visible(btn)) { btn.click(); return 'handled'; }
+        }
+      }
+    }
+    if (ROOTS.indexOf(path) >= 0) return 'exit';
+    return 'history';
+  }
+
+  // ---------- Cold-start marker ----------
+  // Tell the host once when the mobile shell (<main class="mobile-app-main">) has rendered: end of the
+  // "cold start to home" measurement (PLAN M1 performance baseline).
+  function watchHome() {
+    var done = false;
+    function check() {
+      if (done || !document.querySelector('main.mobile-app-main')) return;
+      done = true;
+      obs.disconnect();
+      requestAnimationFrame(function () {
+        if (window.ohosBridge) {
+          Promise.resolve(window.ohosBridge.call('ohos:perf|home', JSON.stringify({ path: location.pathname, t: performance.now() })))
+            .then(function (txt) { window.__OHOS__.coldStartMs = JSON.parse(txt).ok; })
+            .catch(function () {});
+        }
+      });
+    }
+    var obs = new MutationObserver(check);
+    obs.observe(document, { childList: true, subtree: true });
+  }
+  watchHome();
 
   // 原生 -> 前端：事件 / 窗口尺寸等
   window.__OHOS__ = {
     emit: function (event, payload) { emitLocal(event, payload); },
+    onBack: onBack,
   };
 })();

@@ -1,0 +1,76 @@
+12-17 20:17:44.782 12313 12313 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:17:45.597 12313 12313 I A03d00/JSAPP: [jotbrew] frontend unpacked in 876 ms
+12-17 20:17:48.055 12313 12313 I A03d00/JSAPP: [jotbrew] cold start to home 3981 ms (path /mobile/chat)
+12-17 20:17:48.660 12313 12313 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:17:48.660 12313 12313 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:17:48.673 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:17:48.679 12313 12313 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:17:48.679 12313 12313 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:17:48.682 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:17:52.297 12313 12313 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state
+12-17 20:18:02.807 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Warning: Missing `Description` or `aria-describedby={undefined}` for {DialogContent}.", source: https://appassets.local/_next/static/chunks/f894588f13a0daa8.js (1)
+12-17 20:18:16.570 12313 12313 W A03d00/JSAPP: [bridge] not implemented: plugin:fs|watch
+12-17 20:18:45.774 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Error: FORMATTING_ERROR: The intl string context variable "count" was not provided to the string "已连续活跃 {count} 天"", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:18:45.775 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Error: FORMATTING_ERROR: The intl string context variable "total" was not provided to the string "当天共 {total} 条活动，含 {record} 条记录、{writing} 条写作、{chat} 条对话、{canvas} 条绘图。"", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:18:45.876 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Error: FORMATTING_ERROR: The intl string context variable "count" was not provided to the string "已连续活跃 {count} 天"", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:18:45.876 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Error: FORMATTING_ERROR: The intl string context variable "total" was not provided to the string "当天共 {total} 条活动，含 {record} 条记录、{writing} 条写作、{chat} 条对话、{canvas} 条绘图。"", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:18:49.666 12313 12313 W A03d00/JSAPP: [bridge] not implemented: list_system_fonts
+12-17 20:18:49.678 12313 12313 W A03d00/JSAPP: [bridge] not implemented: get_system_media_permissions
+12-17 20:18:49.736 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:59] "Failed to load system fonts: command not implemented on HarmonyOS: list_system_fonts", source: https://appassets.local/_next/static/chunks/fa263839d7fb806c.js (59)
+12-17 20:18:56.203 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Error: FORMATTING_ERROR: The intl string context variable "count" was not provided to the string "已连续活跃 {count} 天"", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:18:56.203 12313 12313 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "Error: FORMATTING_ERROR: The intl string context variable "total" was not provided to the string "当天共 {total} 条活动，含 {record} 条记录、{writing} 条写作、{chat} 条对话、{canvas} 条绘图。"", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:19:07.347 12313 12313 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack 876 ms | cold start to home 3981 ms || blocked web 0 http 2 | http allowed 0 ||   http https://download.notegen.top/config/v1/notegen-model-policy.json ||   http https://download.notegen.top/config/v1/config-manifest.json || not implemented (4): plugin_read_host_state, plugin:fs|watch, list_system_fonts, get_system_media_permissions || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:19:55.919 12700 12700 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:19:58.648 12700 12700 I A03d00/JSAPP: [jotbrew] cold start to home 3521 ms (path /mobile/writing)
+12-17 20:19:59.721 12700 12700 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:19:59.722 12700 12700 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:19:59.777 12700 12700 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:19:59.804 12700 12700 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:19:59.804 12700 12700 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:19:59.815 12700 12700 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:20:01.927 12700 12700 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state
+12-17 20:20:06.535 13342 13342 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:20:08.095 13342 13342 I A03d00/JSAPP: [jotbrew] cold start to home 1829 ms (path /mobile/writing)
+12-17 20:20:08.922 13342 13342 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:20:08.923 13342 13342 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:20:08.969 13342 13342 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:20:08.992 13342 13342 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:20:08.992 13342 13342 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:20:09.002 13342 13342 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:20:11.018 13342 13342 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state
+12-17 20:20:17.103 13487 13487 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:20:18.827 13487 13487 I A03d00/JSAPP: [jotbrew] cold start to home 2048 ms (path /mobile/writing)
+12-17 20:20:19.887 13487 13487 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:20:19.887 13487 13487 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:20:19.928 13487 13487 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:20:19.954 13487 13487 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:20:19.954 13487 13487 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:20:19.965 13487 13487 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:20:22.074 13487 13487 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state
+12-17 20:20:37.267 13620 13620 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:20:38.727 13620 13620 I A03d00/JSAPP: [jotbrew] cold start to home 1733 ms (path /mobile/writing)
+12-17 20:20:39.593 13620 13620 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:20:39.593 13620 13620 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:20:39.649 13620 13620 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:20:39.673 13620 13620 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:20:39.673 13620 13620 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:20:39.682 13620 13620 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:20:41.764 13620 13620 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state
+12-17 20:20:59.025 13775 13775 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:21:00.500 13775 13775 I A03d00/JSAPP: [jotbrew] cold start to home 1785 ms (path /mobile/writing)
+12-17 20:21:01.342 13775 13775 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:21:01.342 13775 13775 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:21:01.394 13775 13775 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:21:01.416 13775 13775 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:21:01.417 13775 13775 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:21:01.424 13775 13775 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:21:03.428 13775 13775 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state
+12-17 20:21:09.236 13952 13952 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 20:21:10.737 13952 13952 I A03d00/JSAPP: [jotbrew] cold start to home 1777 ms (path /mobile/writing)
+12-17 20:21:11.561 13952 13952 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 20:21:11.562 13952 13952 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:21:11.611 13952 13952 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 20:21:11.633 13952 13952 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 20:21:11.633 13952 13952 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 20:21:11.645 13952 13952 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
+12-17 20:21:13.720 13952 13952 W A03d00/JSAPP: [bridge] not implemented: plugin_read_host_state

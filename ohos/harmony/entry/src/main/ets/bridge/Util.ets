@@ -33,12 +33,23 @@ export class BridgeError extends Error {
   }
 }
 
+// Base64Helper refuses empty input ("The type of Parameter must be string and the length greater than 0",
+// emulator run M1-01: creating an empty note), so empty data is handled here.
 export function toB64(data: Uint8Array): string {
-  return new util.Base64Helper().encodeToStringSync(data, util.Type.BASIC);
+  return data.byteLength === 0 ? '' : new util.Base64Helper().encodeToStringSync(data, util.Type.BASIC);
 }
 
 export function fromB64(s: string): Uint8Array {
-  return new util.Base64Helper().decodeSync(s, util.Type.BASIC);
+  return s.length === 0 ? new Uint8Array(0) : new util.Base64Helper().decodeSync(s, util.Type.BASIC);
+}
+
+/** A result that is already JSON text (from the Rust core): the bridge splices it in without re-encoding. */
+export class RawJson {
+  readonly text: string;
+
+  constructor(text: string) {
+    this.text = text;
+  }
 }
 
 /** 约定的二进制返回值格式，shim 会还原成 ArrayBuffer */

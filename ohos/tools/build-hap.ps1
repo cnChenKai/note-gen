@@ -1,4 +1,2 @@
-﻿. "$PSScriptRoot\env.ps1"
-Set-Location "$PSScriptRoot\..\harmony"
-hvigorw.bat assembleHap --mode module -p product=default -p module=entry@default --no-daemon
-Get-ChildItem -Recurse -Filter *.hap | ForEach-Object { "$($_.FullName) $($_.Length)" }
+# Kept for old notes: the app build is tools/build-app.ps1 (Rust core + frontend zip + hvigor). Same parameters.
+& "$PSScriptRoot\build-app.ps1" @args

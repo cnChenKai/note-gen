@@ -16,6 +16,9 @@ $rows = @(
 $pos = @{}
 foreach ($r in $rows) { for ($i = 0; $i -lt $r.keys.Length; $i++) { $pos["$($r.keys[$i])"] = @([int]($r.x[$i] * $s), [int]($r.y * $s)) } }
 $pos[' '] = @([int](452 * $s), [int](1820 * $s))
+# M1: '#' = the 中/英 switch key, '<' = backspace (same screenshot scale, measured 2026-12-17 evening).
+$pos['#'] = @([int](198 * $s), [int](1820 * $s))
+$pos['<'] = @([int](833 * $s), [int](1690 * $s))
 foreach ($ch in $Pinyin.ToLower().ToCharArray()) {
   $p = $pos["$ch"]
   if (-not $p) { throw "no key for '$ch'" }

@@ -1,0 +1,62 @@
+12-17 19:19:19.084  1533  1533 W A04200/WMS: [a92ab1c5347a70d, 10b4ea, c07644] SCBSCS --> [SCBScenePanelViewModel] border radius from topLeft: 45, topRight: 45, bottomLeft: 45, bottomRight: 45 to 0. reason: sceneContainerZoomIn, extra: EntryAbility/com.mubibai.jotbrew/entry/0(persistentId: 28)(containerId: 3)
+12-17 19:19:19.434  2786  3226 I A06666/AppGallery: random:1797507326309, index:0,[PrivacyManagerTask]:task clear privacy bundleName: com.mubibai.jotbrew
+12-17 19:19:19.995  3363  3363 I A03d00/JSAPP: [DIAG] JotBrew 0.1.0-b1-diag | notegen-core 0.1.0 | web 0672425372860 || unpack -1 ms | cold start to home -1 ms || blocked web 0 http 0 | http allowed 0 || not implemented (0):  || kill test:  ||   runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
+12-17 19:19:20.073  1533  1533 I A04200/WMS: SCBSceneSession --> onBufferAvailableChange, isBufferAvailable: true, id: 28,      bundleName: com.mubibai.jotbrew
+12-17 19:19:20.077  1533  1533 W A01a00/SYS_UI: StatusBarBridgeView: onPluginContentColorChange #FF000000
+12-17 19:19:20.085  1533  1533 I A01a00/SYS_UI: StatusBarBridgeView: FrameCallback do
+12-17 19:19:20.673  3363  3363 I A03d00/JSAPP: [jotbrew] frontend unpacked in 699 ms
+12-17 19:19:21.695  3363  3363 I A04500/chromium: [../../arkweb/chromium_ext/chrome/browser/notifications/notification_platform_bridge_ohos.cc:350] NotificationPlatformBridgeOhos::Close: id=app.background.crashed.ahfgeienlihckogmohjhadlkjgocpleb
+12-17 19:19:21.697  3363  3363 I A04500/chromium: [../../arkweb/chromium_ext/chrome/browser/notifications/notification_platform_bridge_ohos.cc:350] NotificationPlatformBridgeOhos::Close: id=app.background.crashed.mhjfbmdgcfjbbpaeojofohoefgiehjai
+12-17 19:19:22.106  3363  3363 I A04500/chromium: [../../ohos_nweb/src/cef_delegate/nweb_delegate.cc:3097] RegisterArkJSfunction name : ohosBridge
+12-17 19:19:22.151  3363  3590 I C04500/webadapter: StartChildProcess: AafwkAppMgrClientAdapterImpl::StartChildProcess, renderParamNew = /system/bin/web_render#--type=renderer#--enable-crash-reporter=,#--user-data-dir=/data/storage/el2/base#--disable-3d-apis#--user-data-dir=/data/storage/el2/base/files/__arkweb#--log-severity=info#--ohos-scheme-handler-custom-scheme={}#--user-hap-path=/data/storage/el1/bundle/entry.hap#--no-sandbox#--enable-viewport#--no-zygote#--use-mobile-user-agent#--ozone-platform=headless#--bundle-installation-dir=/data/storage/el1/bundle#--bundle-name=com.mubibai.jotbrew#--virtual-pixel-ratio=3.500000#--ohos-enable-gwp-asan-type=renderer#--lang=zh-CN#--num-raster-threads=2#--gpu-rasterization-msaa-sample-count=1#--enable-main-frame-before-activation#--renderer-client-id=3#--time-ticks-at-unix-epoch=-1797506253731139#--launch-time-ticks=108416473#--shared-files#--field-trial-handle=3,i,8974655114178666587,17005192188960922247,262144#--enable-features=ForceScrollbar,OverlayScrollbar,UseOzonePlatform#--disable-features=BackForwardCache,FencedFrames,GlicActorUi,LensOverlay,SideBySide#--variations-seed-version#--trace-process-track-uuid=3190708989122997041#--enable-logging=stderr#--v=2#--v=2#--appEngineVersion=3#--appBundleName=com.mubibai.jotbrew#--appApiVersion=260000026#--appVersion=0.1.0-b1-diag, renderPid = 0
+12-17 19:19:22.152   743  1056 I C02c11/APPSPAWN_CLIENT: AppSpawnClientSendMsg reqId:33 msgLen:3480 fd:-1 com.mubibai.jotbrew:render
+12-17 19:19:22.155  1417  1417 I C02c11/APPSPAWN: Recv msgHeader magic:0xef201234 type:0 id:1 len:3480 com.mubibai.jotbrew:render
+12-17 19:19:22.158  1417  1417 I C02c11/APPSPAWN: AppSpawn msgId:1 msgLen:3480 tlvCount:14 processName:com.mubibai.jotbrew:render
+12-17 19:19:22.158  1417  1417 I C02c11/APPSPAWN: com.mubibai.jotbrew:render App flags 0x0 0x100
+12-17 19:19:22.158  1417  1417 I C02c11/APPSPAWN: com.mubibai.jotbrew:render App permission bits flags 0x0 0x0
+12-17 19:19:22.158  1417  1417 I C02c11/APPSPAWN: com.mubibai.jotbrew index:0 apl:normal hapFlags:0x0
+12-17 19:19:22.171  3591     1 I C02d33/HitraceOption: FilterAppTrace com.mubibai.jotbrew:render 1
+12-17 19:19:22.172  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /system/etc/hosts to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/data/service/el1/public/hosts_user/hosts
+12-17 19:19:22.172  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /data/app/el1/bundle/public/com.huawei.hmos.arkwebcorelegacy to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/data/storage/el1/bundle/arkwebcorelegacy
+12-17 19:19:22.172  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /system/app/com.huawei.hmos.arkwebcore to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/system/app/com.huawei.hmos.arkwebcore
+12-17 19:19:22.172  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /vendor/lib to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/vendor/lib
+12-17 19:19:22.173  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /data/app/el1/bundle/public/com.huawei.hmos.arkwebcorelegacy to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/data/app/el1/bundle/public/com.huawei.hmos.arkwebcorelegacy
+12-17 19:19:22.173  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /system/app/NWeb to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/system/app/NWeb
+12-17 19:19:22.173  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /module_update/ArkWebCore/app/com.huawei.hmos.arkwebcore to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/module_update/ArkWebCore/app/com.huawei.hmos.arkwebcore
+12-17 19:19:22.173  3591     1 W C02c11/APPSPAWN: errno:2 bind mount /system/app/ArkWebCoreLegacy to /mnt/sandbox/com.ohos.render/com.mubibai.jotbrew/system/app/ArkWebCoreLegacy
+12-17 19:19:22.175  3591     1 I C05a03/Selinux: Hap setcon finish, context for com.mubibai.jotbrew is relabeled to o:r:isolated_render:s0:x95,x334,x512,x868,x1024
+12-17 19:19:22.182  1417  1417 I C02c11/APPSPAWN: Child process:com.mubibai.jotbrew:render success pid:3591 appId:1 result:0
+12-17 19:19:22.183  1417  1417 I C02c11/APPSPAWN: Add com.mubibai.jotbrew,pid=3591 success
+12-17 19:19:22.183  1417  1417 I C02c11/APPSPAWN: SendMessageComplete connectionId:1 result:0 app:com.mubibai.jotbrew pid:3591
+12-17 19:19:22.185   237  3416 I C02699/MM: OnProcessCreated 20020063,3591,com.mubibai.jotbrew:render,com.mubibai.jotbrew,0,-1,2,3363,20100001,-1,0
+12-17 19:19:22.185   276   343 I C01718/StandbyService: [OnProcessStatusChanged:938] process status change, uid: 20020063, pid: 3591, name: com.mubibai.jotbrew, alive: 1
+12-17 19:19:22.186   276   838 I C01731/SUSPEND_MSG: [a92abec53a2d463] 20020063_com.mubibai.jotbrew_3591 create, type:2_255_0, host:3363
+12-17 19:19:22.186   276   838 I C01702/CgroupEventHandler: [a92abec53a2d463] HandleProcessCreated : 20020063, 3591, 3363, 2, com.mubibai.jotbrew, 255, com.mubibai.jotbrew:render
+12-17 19:19:22.189   276  3106 I C01702/CgroupEventHandler: [a92abfc53a2df9a] HandleReportKeyThread : appName: com.mubibai.jotbrew, uid: 20020063, pid: 3591, keyTid: 3591
+12-17 19:19:22.189   276  3106 I C01702/CgroupEventHandler: [a92ab0c53a2e033] HandleReportWindowState : render process name: com.mubibai.jotbrew, uid: 20020063, pid: 3591, state: 0
+12-17 19:19:22.277   276   838 I C01702/CgroupEventHandler: [a92ab3c53a439cb] HandleReportKeyThread : appName: com.mubibai.jotbrew, uid: 20020063, pid: 3363, keyTid: 3594
+12-17 19:19:22.607  3591     1 I C02c11/APPSPAWN: [nwebspawn_adapter.cpp:194]RunChildProcessorNweb /system/bin/web_render#--type=renderer#--enable-crash-reporter=,#--user-data-dir=/data/storage/el2/base#--disable-3d-apis#--user-data-dir=/data/storage/el2/base/files/__arkweb#--log-severity=info#--ohos-scheme-handler-custom-scheme={}#--user-hap-path=/data/storage/el1/bundle/entry.hap#--no-sandbox#--enable-viewport#--no-zygote#--use-mobile-user-agent#--ozone-platform=headless#--bundle-installation-dir=/data/storage/el1/bundle#--bundle-name=com.mubibai.jotbrew#--virtual-pixel-ratio=3.500000#--ohos-enable-gwp-asan-type=renderer#--lang=zh-CN#--num-raster-threads=2#--gpu-rasterization-msaa-sample-count=1#--enable-main-frame-before-activation#--renderer-client-id=3#--time-ticks-at-unix-epoch=-1797506253731139#--launch-time-ticks=108416473#--shared-files#--field-trial-handle=3,i,8974655114178666587,17005192188960922247,262144#--enable-features=ForceScrollbar,OverlayScrollbar,UseOzonePlatform#--disable-features=BackForwardCache,FencedFrames,GlicActorUi,LensOverlay,SideBySide#--variations-seed-version#--trace-process-track-uuid=3190708989122997041#--enable-logging=stderr#--v=2#--v=2#--ipc-fd=-1#--shared-fd=-1#--crash-fd=-1
+12-17 19:19:22.621   276  3106 I C01702/CgroupEventHandler: [a92ab5c53a97bb6] HandleReportKeyThread : appName: com.mubibai.jotbrew, uid: 20020063, pid: 3363, keyTid: 3598
+12-17 19:19:22.662  3591     1 E C04501/webview: ArkWebBridgeHelperLoadLibFile: dlns_create failed for '/data/storage/el1/bundle/arkwebcore/libs/x86_64': Invalid argument (errno=17)
+12-17 19:19:22.662  3591     1 I C04501/webview: ArkWebBridgeHelperLoadLibFile: succeed to load lib file /data/storage/el1/bundle/arkwebcore/libs/x86_64/libarkweb_engine.so
+12-17 19:19:22.662  3591     1 I C04501/webview: ArkWebBridgeHelperSharedInit: g_webEngineInitFlag set to true. setActiveWebEngineVersion will be ignored.
+12-17 19:19:22.710   276   838 I C01702/CgroupEventHandler: [a92ab6c53aad5e6] HandleReportKeyThread : appName: com.mubibai.jotbrew, uid: 20020063, pid: 3591, keyTid: 3605
+12-17 19:19:22.788   276   838 I C01702/CgroupEventHandler: [a92ab9c53ac049f] HandleReportKeyThread : appName: com.mubibai.jotbrew, uid: 20020063, pid: 3591, keyTid: 3606
+12-17 19:19:22.815   276  3106 I C01702/CgroupEventHandler: [a92abbc53ac6faa] HandleReportKeyThread : appName: com.mubibai.jotbrew, uid: 20020063, pid: 3591, keyTid: 3591
+12-17 19:19:24.617  3363  3363 I A03d00/JSAPP: [jotbrew] cold start to home 6564 ms (path /mobile/chat)
+12-17 19:19:24.677  1533  1533 W A01a00/SYS_UI: StatusBarBridgeView: onPluginContentColorChange #E5000000
+12-17 19:19:24.694  1533  1533 I A01a00/SYS_UI: StatusBarBridgeView: FrameCallback do
+12-17 19:19:25.181  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: ragSources
+12-17 19:19:25.186  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: agentHistory
+12-17 19:19:25.190  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: uiBlocks
+12-17 19:19:25.195  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: images
+12-17 19:19:25.200  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: imageAnalyses
+12-17 19:19:25.213  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: attachments
+12-17 19:19:25.217  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: thinking
+12-17 19:19:25.221  3363  3363 E A03d00/JSAPP: [bridge] plugin:sql|execute failed: error returned from database: (code: 1) duplicate column name: quoteData
+12-17 19:19:25.232  3363  3363 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/notegen-model-policy.json
+12-17 19:19:25.232  3363  3363 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 19:19:25.242  3363  3363 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-model-policy] using default token allowance: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/9d45eee6c5da6e1c.js (1)
+12-17 19:19:25.250  3363  3363 W A03d00/JSAPP: [jotbrew] blocked http https://download.notegen.top/config/v1/config-manifest.json
+12-17 19:19:25.250  3363  3363 E A03d00/JSAPP: [bridge] plugin:http|fetch failed: request blocked by JotBrew: download.notegen.top is an upstream NoteGen service
+12-17 19:19:25.253  3363  3363 I A01194/ARKWEB-CONSOLE: [CONSOLE:1] "[notegen-default-models] failed to fetch config center models request blocked by JotBrew: download.notegen.top is an upstream NoteGen service", source: https://appassets.local/_next/static/chunks/11eb65810fc45cf6.js (1)
