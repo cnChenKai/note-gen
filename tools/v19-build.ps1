@@ -2,7 +2,8 @@
 # Steps follow the demo README (pnpm install; OHOS_HOME = SDK dir with ets/js/native/toolchains;
 # cargo tauri ohos build). Caches stay in .toolchain/ (pnpm store, cargo home).
 # compatibleSdkVersion/targetSdkVersion "26.0.0": AGENTS.md baseline (HarmonyOS 7 = API 26.0.0, docs/PLAN.md §4).
-param([switch]$SkipPnpm)
+# -Target: aarch64 for devices, x86_64 for the Windows x86 emulator (「设备支持类型」: x86 模拟器要 x86_64 的 so, API 26.0.0).
+param([switch]$SkipPnpm, [string[]]$Target = @('aarch64'))
 $root = Split-Path $PSScriptRoot
 $demo = "$root\probes\v19-tauri-ohos"
 $log = "$root\.toolchain\v19-build.log"
@@ -24,7 +25,7 @@ if (-not $SkipPnpm) {
 }
 Push-Location "$demo\src-tauri"
 $cfg = '{"build":{"beforeBuildCommand":"pnpm --dir ' + ($demo -replace '\\','/') + ' build"}}'
-cargo tauri ohos build --ci --target aarch64 --config $cfg *>> $log
+cargo tauri ohos build --ci --target @Target --config $cfg *>> $log
 "tauri ohos build exit=$LASTEXITCODE $(Get-Date -Format o)" | Add-Content $log
 Pop-Location
 # tauri-cli spawns `ohpm` without the .bat suffix, so on Windows HAP assembly fails with os error 2

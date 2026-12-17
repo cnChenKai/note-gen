@@ -139,11 +139,18 @@ const IME_HOOK: string = '(function(){if(window.__ime)return "already";var L=win
   '["compositionstart","compositionupdate","compositionend","beforeinput","input","keydown","focusin","selectionchange"]' +
   '.forEach(function(t){document.addEventListener(t,rec,true);});' +
   'if(window.visualViewport)visualViewport.addEventListener("resize",function(){L.vv.push(Math.round(visualViewport.height));' +
-  'if(L.vv.length>10)L.vv.shift();});return "ok";})()';
+  'if(L.vv.length>10)L.vv.shift();});' +
+  // V-13/V-16: window size, visibility and history events reach the page without a reload (the hook object
+  // survives only if the document is not reloaded). Web standard events.
+  'L.win=[];function w(e){L.win.push(e.type+":"+innerWidth+"x"+innerHeight+":"+document.visibilityState+":"+location.pathname);' +
+  'if(L.win.length>30)L.win.shift();}' +
+  '["resize","visibilitychange","pagehide","pageshow","popstate","focus","blur"].forEach(function(t){window.addEventListener(t,w,true);});' +
+  'return "ok";})()';
 const IME_REPORT: string = '(function(){var L=window.__ime;if(!L)return "no hook";var a=document.activeElement;' +
   'var s=getSelection(),c=null;if(s&&s.rangeCount){var r=s.getRangeAt(0).getBoundingClientRect();' +
   'c={top:Math.round(r.top),bottom:Math.round(r.bottom)};}' +
-  'return JSON.stringify({n:L.n,seq:L.seq.slice(-30),vv:L.vv,innerH:innerHeight,' +
+  'return JSON.stringify({n:L.n,seq:L.seq.slice(-30),vv:L.vv,win:L.win,size:innerWidth+"x"+innerHeight,' +
+  'orient:screen.orientation?screen.orientation.type:null,path:location.pathname,hist:history.length,innerH:innerHeight,' +
   'vvH:window.visualViewport?Math.round(visualViewport.height):null,caret:c,' +
   'active:a?(a.tagName+"."+String(a.className||"").slice(0,40)):null,' +
   'text:a?String(a.innerText||a.value||"").slice(0,80):null});})()';
@@ -471,6 +478,31 @@ struct Index {
     }
   }
 
+  // V-13: system back goes to the web history first (accessBackward/backward in onBackPress, ArkWeb FAQ
+  // arkweb-kit-faq-0007; onBackPress returns true = handled, arkts-routing 页面生命周期, API 26.0.0).
+  onBackPress(): boolean {
+    try {
+      if (this.controller.accessBackward()) {
+        this.controller.backward();
+        this.add('V13 back -> web history');
+        return true;
+      }
+    } catch (e) {
+      this.add('V13 back FAIL ' + JSON.stringify(e));
+    }
+    this.add('V13 back -> system (no web history)');
+    return false;
+  }
+
+  // V-16: page shown/hidden on foreground/background (onPageShow/onPageHide, arkts-routing, API 26.0.0).
+  onPageShow(): void {
+    this.add('V16 onPageShow ' + new Date().toISOString());
+  }
+
+  onPageHide(): void {
+    this.add('V16 onPageHide ' + new Date().toISOString());
+  }
+
   build() {
     Column() {
       Web({ src: ORIGIN + '/probe/index.html', controller: this.controller })
@@ -509,6 +541,11 @@ struct Index {
         })
         .onRenderExited((event: OnRenderExitedEvent) => {
           this.add('RENDER-EXITED reason=' + event.renderExitReason);
+        })
+        // V-13: native size of the Web area in vp (onAreaChange, ts-universal-component-area-change-event, API 26.0.0).
+        .onAreaChange((oldValue: Area, newValue: Area) => {
+          this.add('V13 area ' + Math.round(Number(oldValue.width)) + 'x' + Math.round(Number(oldValue.height)) + ' -> ' +
+            Math.round(Number(newValue.width)) + 'x' + Math.round(Number(newValue.height)));
         })
         .width('100%')
         .height('55%')
