@@ -38,38 +38,51 @@ JotBrew is Jot (write it down quickly) plus Brew. "Brew" also feels at home in o
 | --- | --- |
 | OS | HarmonyOS 7 (API 26.0.0) |
 | Phone | First priority |
-| Tablet, PC | Planned |
+| Tablet, PC | Planned (development milestone M2) |
 
 ## Status
 
-**Verification stage. Not usable yet.** There is no installable build.
+**Verification complete; development has started. Not usable yet.** There is no installable build.
 
-Checks that have passed so far (full records are in a local VERIFICATION-RESULTS document, not yet published in this repository):
+The verification stage (V-01 to V-21) ended on 2026-12-17. Per-check verdicts, test environments and evidence are in the [verification summary `ohos/docs/VERIFICATION-SUMMARY.md`](./ohos/docs/VERIFICATION-SUMMARY.md) (Chinese); raw records are in [`ohos/docs/VERIFICATION-RESULTS.md`](./ohos/docs/VERIFICATION-RESULTS.md). Highlights:
 
-| ID | What | Result |
-| --- | --- | --- |
-| V-01 | Rust cross-compiles to `aarch64-unknown-linux-ohos` on a Windows host | Passed |
-| V-02 | The Tauri-independent dependencies of the upstream Rust backend build for HarmonyOS | Passed (2 TLS config changes needed) |
-| V-03 | Rust → N-API → HAP, called on a cloud device (Mate 90, HarmonyOS 7.0.0.130) | Passed |
-| V-04 | Host-side unit tests and golden vectors for core logic | Passed (15/15; one Unicode version difference found) |
-| V-06/07/08 | ArkWeb capabilities, bridge security, bridge throughput (device probes) | Mostly passed; 3 open issues |
-| V-09 | SQLite engine consistency | Passed on host; device side pending review |
+- Route confirmed: ArkWeb hosts the original front end, an ArkTS host provides system features, and a Rust core is called through N-API. The Tauri HarmonyOS branch was compared and will not be used.
+- Working on cloud devices and the emulator: calling the Rust core through N-API; loading the original front end offline into its home page (0 external requests by default); the bridge allowlist (iframes cannot reach native features); atomic writes with 0 corruptions across 1000 forced kills; notifications, text-to-speech, sharing, OCR.
+- Only partly verified, or moved to the development stage: data interoperability with the desktop app, input methods inside the editor, performance on real devices, folder picking, speech recognition with real audio, tablet and PC layouts, the store pre-submission test.
 
-Not yet verified: running the original front end fully offline in ArkWeb (V-05), data interoperability with the desktop app (V-11), input methods, performance, background resume, and more.
+The next step is development milestone M1: a minimal build that can create, edit and save notes offline. The draft scope is in [`ohos/docs/PLAN.md`](./ohos/docs/PLAN.md) §8 (Chinese).
 
-The `harmony/port` branch currently holds the upstream source plus a few port patches. The HarmonyOS host project is not published here yet (planned).
+## Repository layout
+
+| Path | Contents |
+| --- | --- |
+| root | NoteGen 0.41.0 upstream source plus a few port patches (see [Modifications](#modifications)) |
+| [`ohos/`](./ohos/) | HarmonyOS port workspace: host prototype, probes, scripts and docs |
+| [`ohos/harmony/`](./ohos/harmony/) | HarmonyOS host project prototype (ArkTS + ArkWeb); not a usable app yet |
+| [`ohos/probes/`](./ohos/probes/) | Probe projects from the verification stage (N-API, ArkWeb, system features, SQLite, crash tests) |
+| [`ohos/core-v02/`](./ohos/core-v02/), [`ohos/core-v04/`](./ohos/core-v04/) | Build probe and unit tests for the Rust core |
+| [`ohos/tools/`](./ohos/tools/) | Build, signing, emulator and official-docs lookup scripts |
+| [`ohos/docs/`](./ohos/docs/) | Architecture, plan, verification, status and store checklist (Chinese) |
 
 ## Architecture
 
-ArkWeb hosts the original NoteGen front end, an ArkTS host provides system features, and a Rust core reuses the upstream backend logic (called through N-API).
+ArkWeb hosts the original NoteGen front end, an ArkTS host provides system features, and a Rust core reuses the upstream backend logic (called through N-API). Details: [`ohos/docs/ARCHITECTURE.md`](./ohos/docs/ARCHITECTURE.md) (Chinese).
 
 ## Data interoperability with the desktop app (goal)
 
-The goal is to share data with the NoteGen desktop app: notes stay plain Markdown files, and the database schema and sync protocol stay the same. This is still being verified (V-11) and is not guaranteed today.
+The goal is to share data with the NoteGen desktop app: notes stay plain Markdown files, and the database schema and sync protocol stay the same. The verification stage covered only part of this (a desktop backup reads back byte for byte, and an old database accepts the current schema code). Full interoperability will be tested during development and is not guaranteed today.
 
 ## Building
 
-Build instructions are not published in this repository yet (planned).
+Only the host prototype and the probes can be built today, and the result is not a usable app.
+
+- Requirements: Windows; Huawei Command Line Tools 26.0.1 (DevEco Studio is not needed); Rust with the `aarch64-unknown-linux-ohos` target.
+- Environment: `. ohos/tools/env.ps1` (sets variables for the current PowerShell process only; the tool paths inside are the author's and need to be changed to yours).
+- Build the prototype HAP: `ohos/tools/build-hap.ps1`.
+- Signing: `ohos/tools/sign-hap.ps1`. Certificates and passwords are not in the repository; see [`ohos/docs/SIGNING-STEPS.md`](./ohos/docs/SIGNING-STEPS.md) for how to get them.
+- Local emulator: see [`ohos/tools/emu/README.md`](./ohos/tools/emu/README.md).
+
+Note: these scripts follow the author's local workspace layout, where the upstream source sits in an `upstream/` subfolder. In this repository the upstream source is the root, so the front-end build (`build-arkweb.ps1 -WithFrontend`) and the unit tests that compile upstream Rust files (`core-v04`) need path changes before they run here.
 
 ## Modifications
 
@@ -80,8 +93,10 @@ As required by GPL-3.0 section 5(a), the changes to the original work are:
 | 2026-12-16 | Created the `harmony/port` branch from NoteGen 0.41.0 (upstream commit `5247db2`) |
 | 2026-12-16 | `src/lib/check.ts`: treat the `ohos` platform as mobile (prototype) |
 | 2026-12-16 | Replaced the README with this port's description (Chinese `README.md`, English `README.en.md`); removed upstream `README.zh-CN.md` |
+| 2026-12-17 | Added the `ohos/` folder: HarmonyOS host prototype, verification probes, scripts and docs (the verification-stage workspace). No upstream files changed |
+| 2026-12-17 | README: status set to "verification complete, development started"; build notes and docs now point to `ohos/` |
 
-Planned changes: add a HarmonyOS host (ArkTS + ArkWeb), adapt the upstream Rust backend into a core library that runs on HarmonyOS, and change the app name and icon.
+Planned changes: turn the `ohos/harmony/` prototype into the real app, adapt the upstream Rust backend into a core library that runs on HarmonyOS, and replace the icon (currently a placeholder).
 
 ## License
 
