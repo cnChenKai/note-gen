@@ -8,7 +8,8 @@
     "type": "entry",
     "description": "$string:module_desc",
     "mainElement": "EntryAbility",
-    "deviceTypes": ["phone"],
+    // tablet / 2in1 for V-13 on the tablet and 2in1 emulators (deviceTypes, module-configuration-file, API 26.0.0)
+    "deviceTypes": ["phone", "tablet", "2in1"],
     "deliveryWithInstall": true,
     "installationFree": false,
     "pages": "$profile:main_pages",

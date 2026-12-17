@@ -10,14 +10,16 @@ param(
   [string]$Name = '',
   [int]$MemoryGB = 4,                               # 文档默认 4G，可选 2-32
   [int]$StorageGB = 8,                              # 26.0.0 起可选 2-100
-  [int]$DownloadTimeoutSec = 3600
+  [int]$DownloadTimeoutSec = 3600,
+  [string]$Proxy = ''                               # e.g. http://127.0.0.1:10808 if the direct download stalls
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\emu-env.ps1"
+if ($Proxy) { $EmuProxy = $Proxy }
 if (-not $Name) { $Name = "jb_$($DeviceType.ToLower())_26" }
-$proxy = if ($EmuProxy) { @('-http_proxy', $EmuProxy) } else { @() }
+$proxyArgs = if ($EmuProxy) { @('-http_proxy', $EmuProxy) } else { @() }
 
-$list = Invoke-Emu (@('-imageList', '-deviceType', $DeviceType) + $proxy) 120
+$list = Invoke-Emu (@('-imageList', '-deviceType', $DeviceType) + $proxyArgs) 120
 $images = @($list.Text.Substring([Math]::Max(0, $list.Text.IndexOf('['))) | ConvertFrom-Json)
 $img = $images | Where-Object { $_.osVersion -eq $OsVersion } | Select-Object -First 1
 if (-not $img) { throw "no image '$OsVersion' for $DeviceType; available: $(($images | ForEach-Object osVersion) -join ', ')" }
@@ -28,8 +30,8 @@ $haveLocal = @(Get-ChildItem "$EmuImageRoot\system-image" -Recurse -Filter sdk-p
 if (-not $haveLocal) {
   $log = Join-Path $EmuLogDir "install-$DeviceType-$($img.SoftWareVersion).log"
   "downloading $DeviceType $OsVersion ($($img.SoftWareVersion)) -> $EmuImageRoot (log $log)"
-  $args = @('-install', '-deviceType', $DeviceType, '-osVersion', $OsVersion, '-imageRoot', $EmuImageRoot, '-force') + $proxy
-  $p = Start-Process $EmuExe -ArgumentList (($args | ForEach-Object { Format-EmuArg $_ }) -join ' ') -NoNewWindow -PassThru -RedirectStandardInput $script:EmuEmptyIn -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+  $installArgs = @('-install', '-deviceType', $DeviceType, '-osVersion', $OsVersion, '-imageRoot', $EmuImageRoot, '-force') + $proxyArgs
+  $p = Start-Process $EmuExe -ArgumentList (($installArgs | ForEach-Object { Format-EmuArg $_ }) -join ' ') -NoNewWindow -PassThru -RedirectStandardInput $script:EmuEmptyIn -RedirectStandardOutput $log -RedirectStandardError "$log.err"
   if (-not $p.WaitForExit($DownloadTimeoutSec * 1000)) { $p.Kill(); throw "download timeout; partial log: $log" }
   Get-Content $log -Tail 3 -Encoding utf8
 }

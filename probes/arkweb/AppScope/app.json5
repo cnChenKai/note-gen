@@ -2,8 +2,8 @@
     "app":  {
                 "bundleName":  "com.mubibai.jotbrew",
                 "vendor":  "mubibai",
-                "versionCode":  1000010,
-                "versionName":  "0.1.0-probe8",
+                "versionCode":  1000013,
+                "versionName":  "0.1.0-probe9",
                 "icon":  "$media:app_icon",
                 "label":  "$string:app_name"
             }
