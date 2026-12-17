@@ -74,6 +74,10 @@ struct Index {
     const shim = new util.TextDecoder('utf-8').decodeToString(
       this.ctx.resourceManager.getRawFileContentSync('shim/tauri-shim.js'));
     this.scripts = [{ script: `window.__OHOS_INFO__=${JSON.stringify(this.info())};\n${shim}`, scriptRules: [ORIGIN] }];
+    if (AppEnv.diag) {
+      // Before the cleanup below: the kill test counts the temp files a killed process left behind.
+      this.startDiag();
+    }
     // First job in the core's queue, so no write of ours is in flight while stray temp files are removed.
     Core.cleanup(this.bridge.paths.appData).then((n: string) => {
       if (n !== '0') {
@@ -93,9 +97,6 @@ struct Index {
         this.failed = `Could not unpack the app's pages: ${e.message}`;
         console.error(`[jotbrew] unpack failed: ${JSON.stringify(e)}`);
       });
-    }
-    if (AppEnv.diag) {
-      this.startDiag();
     }
   }
 

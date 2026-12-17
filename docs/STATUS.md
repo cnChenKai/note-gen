@@ -1,11 +1,36 @@
 # STATUS
 
-更新：2026-12-17 晚（**验证阶段完成**，下一阶段 = 正式开发 M1）
+更新：2026-12-17 20:30（**正式开发 M1 进行中**：做的 6 条都完成，模拟器上功能和强杀测试通过；下一步云真机）
 
-## 当前阶段
+## M1 进度（范围与完成标准：`docs/PLAN.md` §8，用户 2026-12-17 确认）
+
+做的 6 条：
+
+| # | 内容 | 状态 | 在哪 |
+|---|---|---|---|
+| 1 | 正式外壳：前端 `web.zip` + 构建号 `web.ver`，每个构建首次启动解到沙箱（`web.new` 换入，中途被杀会重来）；拦截层供文件、只给文本设编码、JS 带 `ResponseDataID` 走 CodeCache；外站请求 403、外站导航拦下 | 完成 | `harmony/entry/src/main/ets/web/WebAssets.ets`、`pages/Index.ets` |
+| 2 | 已知问题：返回键（关对话框 → 关编辑器 → 网页历史 → 标签页根退到后台）；桥方法放 `methodList` 返回 Promise；`permission` 只放行本源 | 完成 | `pages/Index.ets`、`harmony/shim/tauri-shim.js`、`bridge/Bridge.ets` |
+| 3 | 首屏命令：`plugin:store`、`plugin:fs`（读写/建目录/列目录/删除/改名/stat 等）、`plugin:sql`、`plugin:os` locale、`plugin:http` fetch（上游 notegen.top 服务一律拦）、`close_developer_tools`、`track_analytics_event`（空实现）、`set_mobile_system_bars`、`get_app_storefront_country_code`；另加首屏要用的 `execute_record_transaction` | 完成 | `bridge/*.ets` |
+| 4 | Rust 核心 `notegen-core`：自带 SQLite（与电脑版同一份 3.46.0）+ 原子写，N-API，staticlib 链进 `libentry.so`、隐藏 Rust 符号 | 完成（主机 12 个单测） | `core/`、`harmony/entry/src/main/cpp/` |
+| 5 | 没实现的命令统一回「command not implemented on HarmonyOS」并记一次日志 | 完成 | `bridge/Bridge.ets` |
+| 6 | 用到的鸿蒙接口在注释里写官方依据（API 26.0.0，huawei-dev-knowledge MCP，整篇缓存 `docs/audit/mcp-docs/`） | 完成 | 各文件头 |
+
+完成标准：
+
+| 标准 | 模拟器 | 云真机 | 证据 |
+|---|---|---|---|
+| 启动进主页；新建笔记、中英文输入、保存；划掉重开笔记和设置都在；二级页返回不退出；0 外部请求；无崩溃 | **通过** | 待测 | `docs/audit/emu/m1/README.md`、`docs/audit/emu/m1-func/20261217-2017/` |
+| 保存中强杀 100 次，设置和笔记 0 损坏 | **通过**（2 轮各 100 次，0 损坏，60~70 次落在写入中途） | 待测（应用内 restartApp 自重启方式） | `docs/audit/emu/m1-killtest/` |
+| 首个性能基线：云真机冷启动到主页时间、内存 | 模拟器参考：冷启动中位 1785 ms；PSS 199 + 244 MB（只看相对值） | 待测 | 同上 |
+| 包体积记在 PUBLISH.md | 已记：arm64 release HAP 12,283,817 B | — | `docs/PUBLISH.md` |
+| 用户实机装上一次 | — | — | 要调试证书和 UDID（`docs/SIGNING-STEPS.md`），最后一步 |
+
+构建：`.\tools\build-app.ps1 [-Abi arm64-v8a|x86_64] [-Mode release] [-Diag] [-Build n]`（诊断包带 DevTools、右侧「D」面板和强杀测试，只用于测试，不发布）。
+模拟器测试：`.\tools\emu\m1-func.ps1 -Hap <诊断包>`、`.\tools\emu\m1-killtest.ps1`。
+
+## 验证阶段（已完成）
 - 验证阶段（V-01~V-21）2026-12-17 收尾。逐项结论、路线结论、被推翻的假设、已知问题：`docs/VERIFICATION-SUMMARY.md`。
 - 路线确认：自建宿主（ArkTS + ArkWeb + N-API + Rust 核心）。Tauri OHOS 分支对照后不采用。
-- 下一阶段：正式开发 M1（能离线记笔记的最小可用版），范围与完成标准草案在 `docs/PLAN.md` §8，等用户确认。
 - 移到开发阶段的真机项：选文件夹、有声音的语音识别、真机性能、用户实机安装、2in1 上的 V-13、V-21 上架预演（等正式版 HAP，只选 1 台优惠机型）。朗读、分享已在第 7 次云调试测过并通过。
 - 第 7 次云调试（2026-12-17 两段会话，免费额度内）：WASM 流式、返回键、OCR、通知、朗读、分享在真机确认；详见 `docs/audit/device/run-07/README.md`。云调试免费额度剩 268 分钟。
 
@@ -58,11 +83,11 @@
 - 模拟器当前状态：见文末"模拟器状态"一行
 
 ## 在做
-- 验证阶段收尾：总结文档、STATUS/PLAN 已更新；工作区带完整历史并入 fork `cnChenKai/note-gen` 的 `harmony/port` 分支 `ohos/` 子目录（2026-12-17，用户选方案 B：历史里带账号名的截图和提交作者邮箱随之公开，用户已同意；`run-07/11` 截图只留本机）
-- 之后：等用户确认 M1 范围，开始正式开发
+- M1：云真机复核（OSTA O1 Pro 优先），之后用户实机
+- 工作区带完整历史并入 fork `cnChenKai/note-gen` 的 `harmony/port` 分支 `ohos/` 子目录（2026-12-17，用户选方案 B）；M1 里程碑点再同步一次
 
 ## 待用户（只有你能做的，攒在这里）
-1. **确认 M1 范围与完成标准**（`docs/PLAN.md` §8）。
+1. ~~确认 M1 范围与完成标准~~（2026-12-17 已确认）。
 2. **你的手机（M1 结束时）**：要申请调试证书 + 调试 Profile，并登记手机 UDID，步骤写在 docs/SIGNING-STEPS.md「三种设备要的签名不一样」。
 3. **V-17 文件夹授权（M2）**：云真机或你的手机上请你手动点一次选择器（我会告诉你点哪里）。
 4. **V-21 上架预演（有正式版 HAP 时）**：只选 1 台优惠机型（约 310 分钟，在每天 600 分钟免费额度内），提交前再问你。
@@ -74,12 +99,13 @@
 - 开启 Windows 功能、管理员权限、重启、装 DevEco Studio、登录、付费：都先问
 
 ## 模拟器状态
-- 2026-12-17 晚：模拟器已关（没有 Emulator 进程）。实例 `jb_phone_26`、`jb_tablet_26` 保留在 `C:\Users\yxxck\HarmonyOS\emu-instances`
+- 2026-12-17 20:25：M1 测完已关（没有 Emulator 进程）。实例 `jb_phone_26`、`jb_tablet_26` 保留在 `C:\Users\yxxck\HarmonyOS\emu-instances`
+- 测试时把模拟器 hilog 缓冲调到 16M、关了流控（`hilog -G 16M`、`-Q pidoff/domainoff`），只影响模拟器
+- `hdc fport ls/rm` 偶尔卡住 10~20 s，脚本已带超时并重试
 
-## 已知问题（全表与处理办法见 `docs/VERIFICATION-SUMMARY.md` §4，M1 先修前三条）
-- 原型 `harmony/` 还没有 probe8 的返回键处理（onBackPress → accessBackward/backward），移植时要加，否则前端二级页按返回会直接退出
-- 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；改为 `methodList` 返回 Promise
-- 原型 `StoreService` 写文件没有 fsync；按 V-10 改为 临时文件 → fsync → 改名
+## 已知问题（全表与处理办法见 `docs/VERIFICATION-SUMMARY.md` §4）
+- ~~返回键、asyncMethodList、原子写没有 fsync~~：M1 已修（见上表第 2、4 条）
+- 前端还会调 4 个没实现的命令：`plugin_read_host_state`、`plugin:fs|watch`、`list_system_fonts`、`get_system_media_permissions`（回「未实现」，前端自己降级，不卡）；M2 按需要实现
 - 上游 `isMobileDevice()` 把 `ohos` 一律当手机，平板/2in1 也进手机界面
 - 小艺输入法没有组字（composition）事件，依赖它的上游逻辑不会触发
 - 包体：前端 `web.zip` 已解决；Rust so 约 9.7 MB 不压缩，应用市场下载是否再压缩未验证

@@ -234,6 +234,7 @@
       requestAnimationFrame(function () {
         if (window.ohosBridge) {
           Promise.resolve(window.ohosBridge.call('ohos:perf|home', JSON.stringify({ path: location.pathname, t: performance.now() })))
+            .then(function (txt) { window.__OHOS__.coldStartMs = JSON.parse(txt).ok; })
             .catch(function () {});
         }
       });

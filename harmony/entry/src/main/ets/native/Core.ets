@@ -29,6 +29,9 @@ export class Core {
   }
 
   static writeText(path: string, text: string): Promise<string> {
+    if (text.length === 0) {
+      return Core.writeFile(path, new ArrayBuffer(0)); // encodeInto('') gives no buffer (emulator run M1-01)
+    }
     const bytes = new util.TextEncoder().encodeInto(text);
     return Core.writeFile(path, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer);
   }

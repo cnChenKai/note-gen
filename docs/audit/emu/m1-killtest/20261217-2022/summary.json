@@ -1,0 +1,20 @@
+{
+  "kills": 100,
+  "method": {
+    "aa force-stop": 100
+  },
+  "checked": 100,
+  "storeBad": 0,
+  "storeMissing": 0,
+  "noteBad": 0,
+  "noteMissing": 0,
+  "realStoreBad": 0,
+  "killedMidWrite": 60,
+  "maxN": 4254.0,
+  "delayMs": {
+    "min": 1225.0,
+    "max": 3978.0
+  },
+  "seconds": 380,
+  "pass": true
+}

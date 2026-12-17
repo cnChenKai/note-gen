@@ -29,7 +29,7 @@ export class HostCommands {
           AppEnv.homeAt = Date.now();
           console.info(`[jotbrew] cold start to home ${AppEnv.homeAt - AppEnv.createdAt} ms (path ${str(a, 'path')})`);
         }
-        return null;
+        return AppEnv.homeAt - AppEnv.createdAt; // the shim keeps it as __OHOS__.coldStartMs
       default:
         return undefined;
     }

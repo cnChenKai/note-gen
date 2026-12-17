@@ -5,7 +5,9 @@
   "buildOption": {
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
-      "arguments": "",
+      // libentry.so is the app's only native library, so the C++ runtime is linked in statically instead of
+      // shipping libc++_shared.so (1.3 MB). 「使用CMake构建NDK工程」: OHOS_STL=c++_static 静态链接c++库 (API 26.0.0)
+      "arguments": "-DOHOS_STL=c++_static",
       "cppFlags": "",
       // Devices: arm64-v8a. tools/build-app.ps1 -Abi x86_64 switches this line for the x86 emulator for one build
       // (「设备支持类型」: 使用x86模拟器时需要编译出x86_64版本的so, API 26.0.0) and puts it back afterwards.

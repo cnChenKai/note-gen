@@ -196,15 +196,19 @@ export class KillTest {
     return s;
   }
 
+  private async writeOnce(): Promise<void> {
+    const entries: Map<string, Object | null> = new Map();
+    entries.set('n', this.n);
+    entries.set('pad', 'x'.repeat(STORE_PAD));
+    entries.set('note', '设置 settings ' + this.n);
+    await this.store.saveFor(this.path('store.json'), entries);
+    await Core.writeText(this.path('note.md'), noteText(this.n));
+  }
+
   private async loop(): Promise<void> {
     while (!this.stopped) {
       this.n++;
-      const entries: Map<string, Object | null> = new Map();
-      entries.set('n', this.n);
-      entries.set('pad', 'x'.repeat(STORE_PAD));
-      entries.set('note', '设置 settings ' + this.n);
-      await this.store.saveFor(this.path('store.json'), entries);
-      await Core.writeText(this.path('note.md'), noteText(this.n));
+      await this.writeOnce();
       if (this.n % 50 === 0) {
         this.status = `writing n=${this.n}`;
       }
@@ -226,8 +230,10 @@ export class KillTest {
     s.total = total;
     s.remaining = total;
     await this.writeState(s);
-    await this.record(this.verify(0));
+    // Both files exist from here on, so a later "missing" is a lost file, not a run killed before its first save.
     this.n = 0;
+    await this.writeOnce();
+    await this.record(this.verify(0));
     return s;
   }
 

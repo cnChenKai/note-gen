@@ -1,0 +1,105 @@
+{
+  "hap": "C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\harmony\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap",
+  "started": "2026-12-17T20:17:40.5045219+08:00",
+  "checks": {
+    "install": {
+      "ok": true,
+      "detail": "[Info]App install path:C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\harmony\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap msg:install bundle successfully. \r\nAppMod finish"
+    },
+    "first start reaches home": {
+      "ok": true,
+      "detail": "/mobile/chat"
+    },
+    "note name typed (IME)": {
+      "ok": true,
+      "detail": "测试"
+    },
+    "editor opens": {
+      "ok": true,
+      "detail": "[\"测试.md\"]"
+    },
+    "typed Chinese + English": {
+      "ok": true,
+      "detail": "你好世界hello world"
+    },
+    "Back closes editor, app stays": {
+      "ok": true,
+      "detail": [
+        "visible editor=true [\"测试.md\"]",
+        "visible editor=false [\"根目录\"]"
+      ]
+    },
+    "note saved on disk": {
+      "ok": true,
+      "detail": "你好世界hello world"
+    },
+    "setting changed (dark theme)": {
+      "ok": true,
+      "detail": "/mobile/setting/pages/general"
+    },
+    "Back on sub-page stays in app": {
+      "ok": true,
+      "detail": "/mobile/writing visible"
+    },
+    "Back on tab root -> background": {
+      "ok": true,
+      "detail": [
+        "visible 0 dialog(s)",
+        "hidden 0 dialog(s)"
+      ]
+    },
+    "resume from background": {
+      "ok": true,
+      "detail": "/mobile/writing"
+    },
+    "0 external requests": {
+      "ok": true,
+      "detail": [
+        "blocked web 0 http 2 | http allowed 0",
+        "not implemented (4): plugin_read_host_state, plugin:fs|watch, list_system_fonts, get_system_media_permissions"
+      ]
+    },
+    "after restart: home": {
+      "ok": true,
+      "detail": "/mobile/writing"
+    },
+    "after restart: note + text": {
+      "ok": true,
+      "detail": [
+        "根目录\r\n\r\n测试.md\r\n\r\n仅本地 · 2026/12/17 20:18 · 23 B",
+        "你好世界hello world"
+      ]
+    },
+    "after restart: setting kept": {
+      "ok": true,
+      "detail": "true"
+    },
+    "cold start to home (ms)": {
+      "ok": true,
+      "detail": {
+        "runs": [
+          1829,
+          2048,
+          1733,
+          1785,
+          1777
+        ],
+        "median": 1785,
+        "firstInstall": "3981"
+      }
+    },
+    "no crash in hilog": {
+      "ok": true,
+      "detail": []
+    }
+  },
+  "coldStartFirstInstallMs": "3981",
+  "notImplemented": [
+    "get_system_media_permissions",
+    "list_system_fonts",
+    "plugin_read_host_state",
+    "plugin:fs|watch"
+  ],
+  "finished": "2026-12-17T20:21:58.6895786+08:00",
+  "passed": true
+}

@@ -1,0 +1,8 @@
+JotBrew 0.1.0-b6-diag | notegen-core 0.1.0 | web 0672425372860
+unpack 876 ms | cold start to home 3981 ms
+blocked web 0 http 2 | http allowed 0
+  http https://download.notegen.top/config/v1/notegen-model-policy.json
+  http https://download.notegen.top/config/v1/config-manifest.json
+not implemented (4): plugin_read_host_state, plugin:fs|watch, list_system_fonts, get_system_media_permissions
+kill test: 
+  runs 0 | store bad 0 missing 0 | note bad 0 missing 0 | settings bad 0 | killed mid-write 0
