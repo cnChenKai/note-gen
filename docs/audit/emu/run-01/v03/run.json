@@ -1,0 +1,12 @@
+{
+  "hap": "C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\v03-napi\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap",
+  "size": 22776639,
+  "target": "127.0.0.1:5555",
+  "uninstall": "[Info]App uninstall path: msg:uninstall bundle successfully. \r\r\nAppMod finish",
+  "install": "[Info]App install path:C:\\Users\\yxxck\\Workspaces\\NoteGen-Harmony\\probes\\v03-napi\\entry\\build\\default\\outputs\\default\\entry-default-unsigned.hap msg:install bundle successfully. \r\nAppMod finish",
+  "start": "start ability successfully.",
+  "waited": 25,
+  "screenCap": "ScreenCap saved to /data/local/tmp/jb-2d15c4.png",
+  "recv": "FileTransfer finish, Size:746350, File count = 1, time:29ms rate:25736.21kB/s",
+  "bundle": "\"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 0, \"versionName\": \"\" \"versionCode\": 1000000, \"versionName\": \"0.1.0\" \"compatibleVersion\": 260000026, \"versionCode\": 1000000, \"targetVersion\": 260000026, \"versionCode\": 1000000, \"versionName\": \"0.1.0\""
+}

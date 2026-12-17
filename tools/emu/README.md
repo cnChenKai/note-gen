@@ -4,7 +4,7 @@
 
 ```powershell
 cd C:\Users\yxxck\Workspaces\NoteGen-Harmony
-.\tools\emu\setup.ps1                  # 下载手机镜像 HarmonyOS 7.0.0(26.0.0)、创建实例 jb-phone-26（已有就跳过）
+.\tools\emu\setup.ps1                  # 下载手机镜像 HarmonyOS 7.0.0(26.0.0)、创建实例 jb_phone_26（已有就跳过）
 .\tools\emu\start.ps1                  # 启动并等到 hdc 能用（一次只开一个）
 .\tools\emu\run-hap.ps1 -Hap probes\arkweb\entry\build\default\outputs\default\entry-default-unsigned.hap -Out docs\audit\emu\probe7 -LogFilter '\[PROBE\]'
 .\tools\emu\stop.ps1                   # 用完就关

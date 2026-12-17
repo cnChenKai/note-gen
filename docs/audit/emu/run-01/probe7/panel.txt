@@ -1,0 +1,55 @@
+V07 NAV allow main=true gesture=false https://appassets.local/probe/index.html
+START {"t":"2026-12-17T04:09:00.783Z"}
+V06 static {"href":"https://appassets.local/probe/index.html","origin":"https://appassets.local","ua":"Mozilla/5.0 (Phone; OpenHarmony 7.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36  ArkWeb/7.0.0.105 Mobile","isSecureContext":true,"subtle":"object","ls":"object","clipboard":"object","clipboardRead":"function","mediaRecorder":"function","getUserMedia":"function","speechSynthesis":"object","SpeechRecognition":"function","visualViewport":"object","registerProperty":"function","cssHas":true,"colorMix":true,"dvh":true,"layer":"function","structuredClone":"function","BroadcastChannel":"function","OffscreenCanvas":"function","CompressionStream":"function","IntlSegmenter":"function","ResizeObserver":"function","wasm":"object","lowerChangedCount":1460,"finalSigma":true}
+V06 MediaRecorder.isTypeSupported {"audio/webm":true,"audio/webm;codecs=opus":true,"audio/mp4":true,"audio/ogg":false,"audio/wav":false}
+V06 localStorage previousRuns {"previousRuns":0,"note":"run app twice; second run must show >= 1"}
+V06 crypto.randomUUID {"ok":true,"v":"548096c3-5996-448e-8271-c82349f6485c"}
+V06 subtle.digest {"ok":true,"v":32}
+V06 subtle.aesgcm {"ok":true,"v":32}
+V06 subtle.ed25519 {"ok":true,"v":"ok"}
+V06 sessionStorage {"ok":true,"v":"1"}
+PAGE-END probe 2472ms https://appassets.local/probe/index.html
+V08 port sent
+V06 indexedDB {"ok":true,"v":"put ok"}
+V06 wasm.instantiate {"ok":true,"v":5}
+V06 wasm.fetch content-type {"ok":true,"v":"application/wasm"}
+V06 wasm.instantiateStreaming {"ok":true,"v":9}
+V06 worker.module {"ok":true,"v":{"module":true,"twice":42,"secure":true,"subtle":"object"}}
+V06 worker.classic+wasm {"ok":true,"v":{"classic":true,"add":42}}
+V06 clipboard.writeText {"ok":false,"err":"Failed to execute 'writeText' on 'Clipboard': Write permission denied."}
+V05 EXTERNAL-BLOCKED https://example.com/
+V06 fetch.blocked-external {"ok":false,"err":"Failed to fetch"}
+V07 self {"type":"object","ping":"function","echo":"function","denied":"function","call":"function","pingResult":"pong","deniedErr":"Error: Jsb Permission Denied"}
+V07 self echo(Promise) {"ok":true,"v":"hello"}
+V07 frame srcdoc {"probeFrame":"srcdoc","origin":"https://appassets.local","href":"about:srcdoc","type":"object","pingErr":"Error: Jsb Permission Denied"}
+V07 frame srcdoc-sandboxed {"probeFrame":"srcdoc-sandboxed","origin":"null","href":"about:srcdoc","type":"object","pingErr":"Error: Jsb Permission Denied"}
+V07 NAV allow main=false gesture=false blob:https://appassets.local/22182e18-a195-4ba0-b0c5-6f88c8576b3b
+V07 frame blob {"probeFrame":"blob","origin":"https://appassets.local","href":"blob:https://appassets.local/22182e18-a195-4ba0-b0c5-6f88c85","type":"object","pingErr":"Error: Jsb Permission Denied"}
+V07 NAV allow main=false gesture=false https://evil.local/probe/evil.html?frame=1
+V07 frame evil-iframe {"origin":"https://evil.local","inFrame":true,"type":"object","ping":"function","echo":"function","denied":"function","call":"function","pingErr":"Error: Jsb Permission Denied","probeFrame":"evil-iframe"}
+V08 proxy 64B {"n":200,"p50":2.4,"p95":8.1}
+V08 proxy 4096B {"n":200,"p50":2.6,"p95":5.5}
+V08 proxy 1048576B {"n":20,"p50":34.5,"p95":106.4}
+V08 proxy 10485760B {"n":3,"p50":357.9,"p95":735.6}
+V08 port ArrayBuffer 64B {"n":200,"p50":0.9,"p95":1.9}
+V08 port ArrayBuffer 4096B {"n":200,"p50":1,"p95":1.5}
+V08 port ArrayBuffer 1048576B {"n":20,"p50":17.8,"p95":24.4}
+V08 port ArrayBuffer 10485760B {"n":3,"p50":267.4,"p95":675.5}
+V08 stream 10ms x 6000 {"sent":6000,"got":6000,"outOfOrder":0,"maxGapMs":110,"longTasksOver50ms":0}
+DONE probe
+V07 NAV BLOCK main=true gesture=false https://example.com/
+V07 main-nav-after-2s still-here https://appassets.local/probe/index.html
+V07 NAV allow main=true gesture=false https://evil.local/probe/evil.html?main=1
+V07 evil-main {"origin":"https://evil.local","inFrame":false,"type":"object","ping":"function","echo":"function","denied":"function","call":"function","pingErr":"Error: Jsb Permission Denied"}
+DONE evil
+V05 probe+evil served=9 notFound=["favicon.ico","favicon.ico"] external=1
+PAGE-END evil 146ms https://evil.local/probe/evil.html?main=1
+V05 EXTERNAL-BLOCKED https://evil.local/favicon.ico
+V05 EXTERNAL-BLOCKED https://evil.local/favicon.ico
+V05 unpack zip 10408999 B: copy 61 ms, total 417 ms
+V07 NAV allow main=true gesture=false https://appassets.local/
+PAGE-END frontend 410ms https://appassets.local/
+V05 frontend-dom "{\\"title\\":\\"\\",\\"path\\":\\"/mobile/chat\\",\\"textLen\\":115,\\"nodes\\":430,\\"tauri\\":\\"object\\",\\"secure\\":true}"
+V05 frontend served=183 notFound=[] external=[] bridgeCalls=["close_developer_tools=1","plugin:store|load=50","plugin:store|get=405","plugin:fs|exists=1","set_mobile_system_bars=1","track_analytics_event=1","plugin:store|set=102","plugin:store|save=5","plugin:sql|load=2","get_app_storefront_country_code=2","plugin:os|locale=2","plugin:http|fetch=2"]
+ALL DONE 15011ms
+V12 ime-hook "ok"

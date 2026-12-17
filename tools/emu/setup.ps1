@@ -1,6 +1,6 @@
 # 下载镜像并创建模拟器实例（已存在就跳过）。用法:
-#   .\tools\emu\setup.ps1                                   # 手机，HarmonyOS 7.0.0(26.0.0)，实例名 jb-phone-26
-#   .\tools\emu\setup.ps1 -DeviceType tablet -Name jb-tablet-26
+#   .\tools\emu\setup.ps1                                   # 手机，HarmonyOS 7.0.0(26.0.0)，实例名 jb_phone_26
+#   .\tools\emu\setup.ps1 -DeviceType tablet -Name jb_tablet_26
 # 命令与参数: 「通过命令行使用模拟器」查询/下载镜像、创建模拟器（-imageList/-install/-create），API 26.0.0。
 # 第一次使用要同意两份协议（HarmonyOS 软件许可与服务协议、HarmonyOS SDK 许可协议），协议原文在
 # command-line-tools\emulator\agreement\。2026-12-17 已按用户授权用 `Emulator -license accept` 接受，记录见 docs/STATUS.md。
@@ -14,15 +14,17 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\emu-env.ps1"
-if (-not $Name) { $Name = "jb-$($DeviceType.ToLower())-26" }
+if (-not $Name) { $Name = "jb_$($DeviceType.ToLower())_26" }
 $proxy = if ($EmuProxy) { @('-http_proxy', $EmuProxy) } else { @() }
 
 $list = Invoke-Emu (@('-imageList', '-deviceType', $DeviceType) + $proxy) 120
 $images = @($list.Text.Substring([Math]::Max(0, $list.Text.IndexOf('['))) | ConvertFrom-Json)
 $img = $images | Where-Object { $_.osVersion -eq $OsVersion } | Select-Object -First 1
 if (-not $img) { throw "no image '$OsVersion' for $DeviceType; available: $(($images | ForEach-Object osVersion) -join ', ')" }
-# downloaded=true means present in the tool's default image root; our root is separate, so also check the folder.
-$haveLocal = (Get-ChildItem $EmuImageRoot -Recurse -Filter '*.img' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match [regex]::Escape($img.SoftWareVersion) -or $_.FullName -match $DeviceType }).Count -gt 0
+# downloaded=true refers to the tool's default image root; ours is separate, so read the downloaded image's
+# sdk-pkg.json (system-image\<HarmonyOS-x>\<type>_all_x86\sdk-pkg.json, data.version = SoftWareVersion).
+$haveLocal = @(Get-ChildItem "$EmuImageRoot\system-image" -Recurse -Filter sdk-pkg.json -ErrorAction SilentlyContinue | Where-Object {
+  $_.Directory.Name -like "$($DeviceType.ToLower())_*" -and (Get-Content $_.FullName -Raw | ConvertFrom-Json).data.version -eq $img.SoftWareVersion }).Count -gt 0
 if (-not $haveLocal) {
   $log = Join-Path $EmuLogDir "install-$DeviceType-$($img.SoftWareVersion).log"
   "downloading $DeviceType $OsVersion ($($img.SoftWareVersion)) -> $EmuImageRoot (log $log)"

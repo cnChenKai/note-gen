@@ -29,7 +29,8 @@ function Invoke-Tool {
     try { $p.Kill() } catch {}
     throw "timeout after $TimeoutSec s: $(Split-Path $Exe -Leaf) $argLine"
   }
-  $text = ((Get-Content $out -Raw -Encoding utf8) + (Get-Content $err -Raw -Encoding utf8)).Trim()
+  $o = Get-Content $out -Raw -Encoding utf8; $e = Get-Content $err -Raw -Encoding utf8
+  $text = "$o`n$e".Trim()
   Remove-Item $out, $err -ErrorAction SilentlyContinue
   [pscustomobject]@{ Code = $p.ExitCode; Text = $text }
 }
@@ -37,9 +38,43 @@ function Invoke-Tool {
 function Invoke-Emu([string[]]$EmuArgs, [int]$TimeoutSec = 120) { Invoke-Tool -Exe $EmuExe -ToolArgs $EmuArgs -TimeoutSec $TimeoutSec }
 function Invoke-Hdc([string[]]$HdcArgs, [int]$TimeoutSec = 60) { Invoke-Tool -Exe $Hdc -ToolArgs $HdcArgs -TimeoutSec $TimeoutSec }
 
+function Get-EmuTarget { (Get-Content (Join-Path $EmuLogDir 'target.txt')).Trim() }
+
+# Current UI tree as a flat list of {text, type, bounds, cx, cy} (uitest dumpLayout -p, uitest-guidelines API 26.0.0).
+function Get-UiNodes {
+  $t = Get-EmuTarget
+  Invoke-Hdc @('-t', $t, 'shell', 'uitest', 'dumpLayout', '-p', '/data/local/tmp/jb-ui.json') 60 | Out-Null
+  $f = Join-Path $EmuLogDir 'ui.json'
+  Invoke-Hdc @('-t', $t, 'file', 'recv', '/data/local/tmp/jb-ui.json', $f) 60 | Out-Null
+  $root = Get-Content $f -Raw -Encoding utf8 | ConvertFrom-Json -Depth 200
+  $acc = [System.Collections.Generic.List[object]]::new()
+  $stack = [System.Collections.Generic.Stack[object]]::new(); $stack.Push($root)
+  while ($stack.Count) {
+    $n = $stack.Pop(); $a = $n.attributes
+    if ($a -and $a.bounds -match '\[(\d+),(\d+)\]\[(\d+),(\d+)\]') {
+      $acc.Add([pscustomobject]@{ text = $a.text; type = $a.type; id = $a.id; bounds = $a.bounds
+        cx = [int](([int]$Matches[1] + [int]$Matches[3]) / 2); cy = [int](([int]$Matches[2] + [int]$Matches[4]) / 2) })
+    }
+    foreach ($c in $n.children) { $stack.Push($c) }
+  }
+  $acc
+}
+
+# Tap the first node whose text equals (or with -Like, matches) $Text. Returns the node, or throws.
+function Invoke-UiTap([string]$Text, [switch]$Like, [string]$Type = '') {
+  $n = Get-UiNodes | Where-Object { ($Like ? ($_.text -like $Text) : ($_.text -eq $Text)) -and (-not $Type -or $_.type -eq $Type) } | Select-Object -First 1
+  if (-not $n) { throw "no UI node with text '$Text'" }
+  Invoke-Hdc @('-t', (Get-EmuTarget), 'shell', 'uitest', 'uiInput', 'click', "$($n.cx)", "$($n.cy)") 30 | Out-Null
+  $n
+}
+
+function Invoke-UiClick([int]$X, [int]$Y) { Invoke-Hdc @('-t', (Get-EmuTarget), 'shell', 'uitest', 'uiInput', 'click', "$X", "$Y") 30 | Out-Null }
+
 # Instances as objects (Emulator -list -details prints JSON).
 function Get-EmuInstances {
-  $r = Invoke-Emu @('-list', '-details') 60
+  # -list alone only sees the default (DevEco Studio) instance path; with our own -instancePath it must be passed
+  # here too (accepted by Emulator 26.0.1.200 though `-help -list` does not show it).
+  $r = Invoke-Emu @('-list', '-details', '-instancePath', $EmuInstancePath) 60
   $i = $r.Text.IndexOf('[')
   if ($i -lt 0) { return @() }
   try { @($r.Text.Substring($i) | ConvertFrom-Json) } catch { @() }

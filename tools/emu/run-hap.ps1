@@ -33,6 +33,9 @@ $shot = "/data/local/tmp/jb-$([guid]::NewGuid().ToString('N').Substring(0,6)).pn
 $sum.screenCap = (Invoke-Hdc @('-t', $t, 'shell', 'uitest', 'screenCap', '-p', $shot) 60).Text
 $sum.recv = (Invoke-Hdc @('-t', $t, 'file', 'recv', $shot, (Join-Path (Resolve-Path $Out) 'screen.png')) 60).Text
 Invoke-Hdc @('-t', $t, 'shell', 'rm', $shot) 20 | Out-Null
+# hilog drops lines under its per-process flow control, so also read the probe's on-screen panel from the UI tree
+# (uitest dumpLayout -p, uitest-guidelines API 26.0.0): the longest "text" attribute is the log panel.
+& "$PSScriptRoot\panel.ps1" -Out $Out | Out-Null
 $log = (Invoke-Hdc @('-t', $t, 'shell', 'hilog', '-x') 120).Text
 $log | Set-Content (Join-Path $Out 'hilog-all.txt') -Encoding utf8
 if ($LogFilter) { ($log -split "`n" | Select-String -Pattern $LogFilter | ForEach-Object { $_.Line }) | Set-Content (Join-Path $Out 'hilog-filtered.txt') -Encoding utf8 }

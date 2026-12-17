@@ -1,0 +1,18 @@
+12-17 12:10:14.351  3744  3744 I A03d00/JSAPP: [PROBE] 0 V08 stream 10ms x 6000 {"sent":6000,"got":6000,"outOfOrder":0,"maxGapMs":110,"longTasksOver50ms":0}
+12-17 12:10:14.352  3744  3744 I A03d00/JSAPP: [PROBE] 0 DONE probe
+12-17 12:10:14.558  3744  3744 I A03d00/JSAPP: [PROBE] 0 V07 NAV BLOCK main=true gesture=false https://example.com/
+12-17 12:10:16.553  3744  3744 I A03d00/JSAPP: [PROBE] 0 V07 main-nav-after-2s still-here https://appassets.local/probe/index.html
+12-17 12:10:17.364  3744  3744 I A03d00/JSAPP: [PROBE] 0 V07 NAV allow main=true gesture=false https://evil.local/probe/evil.html?main=1
+12-17 12:10:17.427  3744  3744 I A03d00/JSAPP: [PROBE] 0 V07 evil-main {"origin":"https://evil.local","inFrame":false,"type":"object","ping":"function","echo":"function","denied":"function","call":"function","pingErr":"Error: Jsb Permission Denied"}
+12-17 12:10:17.428  3744  3744 I A03d00/JSAPP: [PROBE] 0 DONE evil
+12-17 12:10:17.428  3744  3744 I A03d00/JSAPP: [PROBE] 0 V05 probe+evil served=9 notFound=["favicon.ico","favicon.ico"] external=1
+12-17 12:10:17.500  3744  3744 I A03d00/JSAPP: [PROBE] 0 PAGE-END evil 146ms https://evil.local/probe/evil.html?main=1
+12-17 12:10:17.510  3744  3744 I A03d00/JSAPP: [PROBE] 0 V05 EXTERNAL-BLOCKED https://evil.local/favicon.ico
+12-17 12:10:17.511  3744  3744 I A03d00/JSAPP: [PROBE] 0 V05 EXTERNAL-BLOCKED https://evil.local/favicon.ico
+12-17 12:10:17.845  3744  3744 I A03d00/JSAPP: [PROBE] 0 V05 unpack zip 10408999 B: copy 61 ms, total 417 ms
+12-17 12:10:17.854  3744  3744 I A03d00/JSAPP: [PROBE] 0 V07 NAV allow main=true gesture=false https://appassets.local/
+12-17 12:10:18.257  3744  3744 I A03d00/JSAPP: [PROBE] 0 PAGE-END frontend 410ms https://appassets.local/
+12-17 12:10:32.856  3744  3744 I A03d00/JSAPP: [PROBE] 0 V05 frontend-dom "{\"title\":\"\",\"path\":\"/mobile/chat\",\"textLen\":115,\"nodes\":430,\"tauri\":\"object\",\"secure\":true}"
+12-17 12:10:32.857  3744  3744 I A03d00/JSAPP: [PROBE] 0 V05 frontend served=183 notFound=[] external=[] bridgeCalls=["close_developer_tools=1","plugin:store|load=50","plugin:store|get=405","plugin:fs|exists=1","set_mobile_system_bars=1","track_analytics_event=1","plugin:store|set=102","plugin:store|save=5","plugin:sql|load=2","get_app_storefront_country_code=2","plugin:os|locale=2","plugin:http|fetch=2"]
+12-17 12:10:32.857  3744  3744 I A03d00/JSAPP: [PROBE] 0 ALL DONE 15011ms
+12-17 12:10:32.859  3744  3744 I A03d00/JSAPP: [PROBE] 0 V12 ime-hook "ok"

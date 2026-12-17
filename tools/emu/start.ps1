@@ -1,8 +1,8 @@
 # 启动一个模拟器并等到能用 hdc 操作。一次只开一个: 已有实例在运行就停下。
-#   .\tools\emu\start.ps1 [-Name jb-phone-26] [-BootTimeoutSec 300]
+#   .\tools\emu\start.ps1 [-Name jb_phone_26] [-BootTimeoutSec 300]
 # 依据: 「通过命令行使用模拟器」启动模拟器（-start/-instancePath/-imageRoot）；「模拟器工具（Emulator）」在模拟器上推包调试
 # （模拟器 hdc 地址 127.0.0.1:5555，占用时 +2 递增；未连接时 hdc tconn）。API 26.0.0。
-param([string]$Name = 'jb-phone-26', [int]$BootTimeoutSec = 300)
+param([string]$Name = 'jb_phone_26', [int]$BootTimeoutSec = 300)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\emu-env.ps1"
 $all = Get-EmuInstances
@@ -21,10 +21,11 @@ $deadline = (Get-Date).AddSeconds($BootTimeoutSec)
 while ((Get-Date) -lt $deadline) {
   Start-Sleep 5
   if ($p.HasExited) { throw "emulator exited ($($p.ExitCode)); see $log" }
-  $port = if ($me.'hw.hdc.port') { $me.'hw.hdc.port' } else { 5555 }
+  $port = if ("$($me.'hw.hdc.port')" -match '^\d+$') { $me.'hw.hdc.port' } else { 5555 }   # "notset" -> default 5555
   $t = "127.0.0.1:$port"
-  $l = (Invoke-Hdc @('list', 'targets') 20).Text
-  if ($l -notmatch [regex]::Escape($t)) { Invoke-Hdc @('tconn', $t) 20 | Out-Null; continue }
+  # The first hdc call also starts the hdc server, which can take longer than later calls.
+  $l = (Invoke-Hdc @('list', 'targets') 60).Text
+  if ($l -notmatch [regex]::Escape($t)) { Invoke-Hdc @('tconn', $t) 60 | Out-Null; continue }
   # Ready when the bundle manager answers. shortcut: a boot-completed system parameter would be cleaner, but its
   # name is not in the docs we have (param tool doc lists only get/set); upgrade when a documented one is found.
   $b = Invoke-Hdc @('-t', $t, 'shell', 'bm', 'dump', '-a') 30

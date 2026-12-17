@@ -1,6 +1,6 @@
-# 关闭模拟器。  .\tools\emu\stop.ps1 [-Name jb-phone-26]
+# 关闭模拟器。  .\tools\emu\stop.ps1 [-Name jb_phone_26]
 # 依据: 「通过命令行使用模拟器」关闭模拟器（Emulator -stop {名称}），API 26.0.0。
-param([string]$Name = 'jb-phone-26')
+param([string]$Name = 'jb_phone_26')
 . "$PSScriptRoot\emu-env.ps1"
 $r = Invoke-Emu @('-stop', $Name) 120
 $r.Text
