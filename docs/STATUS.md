@@ -1,6 +1,13 @@
 # STATUS
 
-更新：2026-12-17（验证阶段；测试顺序改为 模拟器 → 云真机 → 用户手机）
+更新：2026-12-17 晚（**验证阶段完成**，下一阶段 = 正式开发 M1）
+
+## 当前阶段
+- 验证阶段（V-01~V-21）2026-12-17 收尾。逐项结论、路线结论、被推翻的假设、已知问题：`docs/VERIFICATION-SUMMARY.md`。
+- 路线确认：自建宿主（ArkTS + ArkWeb + N-API + Rust 核心）。Tauri OHOS 分支对照后不采用。
+- 下一阶段：正式开发 M1（能离线记笔记的最小可用版），范围与完成标准草案在 `docs/PLAN.md` §8，等用户确认。
+- 移到开发阶段的真机项：选文件夹、有声音的语音识别、真机性能、用户实机安装、2in1 上的 V-13、V-21 上架预演（等正式版 HAP，只选 1 台优惠机型）。朗读、分享已在第 7 次云调试测过并通过。
+- 第 7 次云调试（2026-12-17 两段会话，免费额度内）：WASM 流式、返回键、OCR、通知、朗读、分享在真机确认；详见 `docs/audit/device/run-07/README.md`。云调试免费额度剩 268 分钟。
 
 ## 已完成
 - 路线 b′ 已确认；docs/ARCHITECTURE.md 与 docs/VERIFICATION-PLAN.md（V-01~V-21）完成
@@ -51,14 +58,14 @@
 - 模拟器当前状态：见文末"模拟器状态"一行
 
 ## 在做
-- 剩下模拟器能做的：平板 / 2in1 镜像上的 V-13（大屏、自由窗口）；V-12 在 NoteGen 编辑器里打字（要先在探针里接上写笔记需要的 fs 命令）
-- 之后：云真机复核（probe8、V-19 demo、caps 的 OCR/语音），再到用户手机
+- 验证阶段收尾：总结文档、STATUS/PLAN 已更新；把工作区并入 fork `cnChenKai/note-gen` 的 `harmony/port` 分支（`ohos/` 子目录），推送前做密钥与个人信息检查
+- 之后：等用户确认 M1 范围，开始正式开发
 
 ## 待用户（只有你能做的，攒在这里）
-1. **V-21 上架预演**：要在 AGC「云测试 → 上架测试」提交 release 包。要你登录，并确认用不用付费（官方：云测试每天赠送 600 分钟，仅优惠机型）。
-2. **云真机复核**：上传 probe8 / V-19 demo / caps 包时要你点上传确认卡片（控制台登录过期时也要你登录）。复核项：WASM 修复、返回键、OCR、语音识别（有麦克风）、文件夹授权、性能（V-14/V-15 只能真机定结论）。
-3. **你的手机（最后一步）**：要申请调试证书 + 调试 Profile，并登记手机 UDID，步骤写在 docs/SIGNING-STEPS.md「三种设备要的签名不一样」。
-4. **V-17 文件夹授权**：模拟器上自动化没选中文件夹；云真机或你的手机上请你手动点一次选择器（我会告诉你点哪里）。
+1. **确认 M1 范围与完成标准**（`docs/PLAN.md` §8）。
+2. **你的手机（M1 结束时）**：要申请调试证书 + 调试 Profile，并登记手机 UDID，步骤写在 docs/SIGNING-STEPS.md「三种设备要的签名不一样」。
+3. **V-17 文件夹授权（M2）**：云真机或你的手机上请你手动点一次选择器（我会告诉你点哪里）。
+4. **V-21 上架预演（有正式版 HAP 时）**：只选 1 台优惠机型（约 310 分钟，在每天 600 分钟免费额度内），提交前再问你。
 
 ## 阻塞
 - 无
@@ -67,8 +74,12 @@
 - 开启 Windows 功能、管理员权限、重启、装 DevEco Studio、登录、付费：都先问
 
 ## 模拟器状态
-- 2026-12-17 13:55：`jb_phone_26` 运行中（用完会关，关后改这一行）
+- 2026-12-17 晚：模拟器已关（没有 Emulator 进程）。实例 `jb_phone_26`、`jb_tablet_26` 保留在 `C:\Users\yxxck\HarmonyOS\emu-instances`
 
-## 已知问题
+## 已知问题（全表与处理办法见 `docs/VERIFICATION-SUMMARY.md` §4，M1 先修前三条）
 - 原型 `harmony/` 还没有 probe8 的返回键处理（onBackPress → accessBackward/backward），移植时要加，否则前端二级页按返回会直接退出
-- 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；V-07/V-08 实现时改为同步方法返回 Promise
+- 原型 `harmony/entry/src/main/ets/pages/Index.ets` 把 `call` 放在 `asyncMethodList`，按官方文档异步方法拿不到返回值（MCP 复核 C3）；改为 `methodList` 返回 Promise
+- 原型 `StoreService` 写文件没有 fsync；按 V-10 改为 临时文件 → fsync → 改名
+- 上游 `isMobileDevice()` 把 `ohos` 一律当手机，平板/2in1 也进手机界面
+- 小艺输入法没有组字（composition）事件，依赖它的上游逻辑不会触发
+- 包体：前端 `web.zip` 已解决；Rust so 约 9.7 MB 不压缩，应用市场下载是否再压缩未验证
